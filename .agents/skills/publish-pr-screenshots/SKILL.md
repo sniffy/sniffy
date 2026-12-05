@@ -51,7 +51,7 @@ Then enable agent internet access and allow:
 | `api.github.com` | `GET`, `POST`, `PATCH` | Resolve the PR and edit its body or create a comment through `gh`. |
 | `github.com` | `GET`, `HEAD` | Resolve repository and commit links used by `gh` and generated Markdown. |
 
-GitHub authentication must already be available to `gh`. Follow `docs/codex-workflow.md` for `GH_TOKEN` persistence and GitHub agent-internet policy.
+GitHub authentication must already be available to `gh`.
 
 See [Cloudinary setup](references/cloudinary-setup.md) for local and cloud examples.
 
