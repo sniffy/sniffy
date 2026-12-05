@@ -135,5 +135,4 @@ architecture reversal.
 9. Require one comprehensive first review against the same proof matrix.
 10. Treat remote branch/PR SHA and actual GitHub state—not local commits, metadata, or summaries—as delivery evidence.
 
-The durable rules from this retrospective live in `AGENTS.md`, `docs/codex-workflow.md`, and the autonomous task issue
-template. This document preserves why those rules exist.
+The engineering rules from this retrospective live in [AGENTS.md](../../AGENTS.md).
