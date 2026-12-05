@@ -69,8 +69,6 @@ api.github.com           GET, POST, PATCH
 github.com               GET, HEAD
 ```
 
-The repository's existing Codex GitHub publication flow may require broader GitHub methods; keep the GitHub policy in `docs/codex-workflow.md` authoritative.
-
 ## Cloudinary preset
 
 Configure the unsigned preset in Cloudinary with at least:

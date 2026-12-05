@@ -27,5 +27,4 @@ These rules apply to files under `.github/` in addition to the repository root i
 - Run the relevant YAML parser, `actionlint`, formatting checks, focused workflow-contract tests, and `git diff --check`.
 - Inspect the exact-head workflow diff and resulting GitHub Actions jobs. A green unrelated PR workflow does not prove a new
   production or scheduled workflow path before that path actually runs.
-- Keep issue templates provider-neutral unless a template is intentionally tied to one product. Executor choice belongs to
-  delivery routing, not to repository engineering policy.
+- Keep issue templates provider-neutral unless a template is intentionally tied to one product.
