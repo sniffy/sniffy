@@ -37,9 +37,8 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -108,9 +107,8 @@ jobs:
           java-version: 11
           distribution: 'temurin'
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -157,9 +155,8 @@ jobs:
           ${JAVA_HOME}/bin/java -version
         shell: bash
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -207,9 +204,8 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -266,9 +262,8 @@ jobs:
           java-version: 17
           distribution: 'temurin'
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -302,9 +297,8 @@ jobs:
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
       - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+        timeout-minutes: 4
+        uses: ./.github/actions/setup-maven
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:

@@ -1,0 +1,32 @@
+name: Set up Maven
+description: Install the pinned Maven distribution for Sniffy's CI builds
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Maven distribution
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/apache-maven-bin.tar.gz
+        key: ${{ runner.os }}-maven-distribution-${{ hashFiles('.github/actions/setup-maven/action.yml') }}
+
+    - name: Install Maven
+      shell: pwsh
+      working-directory: ${{ runner.temp }}
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $version = '3.8.6'
+        $archive = 'apache-maven-bin.tar.gz'
+        if (!(Test-Path -LiteralPath $archive)) {
+          $url = "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$version/apache-maven-$version-bin.tar.gz"
+          curl --fail --no-progress-meter --location --connect-timeout 10 --max-time 60 `
+            --retry 4 --retry-max-time 120 --remove-on-error --output $archive $url
+        }
+
+        # Apache publishes this digest alongside the 3.8.6 binary in archive.apache.org.
+        $sha512 = 'f790857f3b1f90ae8d16281f902c689e4f136ebe584aba45e4b1fa66c80cba826d3e0e52fdd04ed44b4c66f6d3fe3584a057c26dfcac544a60b301e6d0f91c26'
+        if ((Get-FileHash $archive -Algorithm SHA512).Hash -ne $sha512) {
+          throw "SHA-512 mismatch for Maven $version"
+        }
+        tar -xzf $archive
+        Join-Path $PWD "apache-maven-$version/bin" >> $env:GITHUB_PATH
