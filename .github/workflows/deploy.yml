@@ -13,6 +13,8 @@ on:
       - sniffy-ui/packages/theme/**
   release:
     types: [ created ]
+permissions:
+  contents: read
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
   # Keep the existing Wagon HTTP settings effective with Maven 3.9 and newer.
@@ -243,6 +245,9 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
   analyze:
+    permissions:
+      contents: read
+      security-events: write
     needs:
       - smoke-test
     name: Analyze
@@ -276,17 +281,42 @@ jobs:
           MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
+  release-ref:
+    if: github.repository == 'sniffy/sniffy' && github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify protected release tag and reviewed source
+        run: |
+          jq -e -f .github/scripts/maven-release-eligible.jq "$GITHUB_EVENT_PATH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --verify "${GITHUB_REF}^{commit}")" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/develop
+
   deploy:
+    if: github.repository == 'sniffy/sniffy' && github.event_name == 'release' && needs.release-ref.result == 'success'
+    environment: maven-release
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     needs:
+      - release-ref
       - arch-matrix
       - test-ibm-j9
       - test-matrix
       - analyze
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Set up Java for publishing to Maven Central Repository
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
         with:
           java-version: 17
           distribution: 'temurin'
@@ -303,18 +333,12 @@ jobs:
             echo "::error::Publishing requires runner-provided Maven 3.9.x; review the runner image change."
             exit 1
           fi
-      - name: Cache Maven packages
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
       - name: Import GPG key
         id: import_gpg
-        uses: crazy-max/ghaction-import-gpg@v7
+        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
         with:
-          gpg_private_key: ${{ secrets.SIGNING_KEY }}
-          passphrase: ${{ secrets.PASSPHRASE }}
+          gpg_private_key: ${{ secrets.MAVEN_RELEASE_SIGNING_KEY }}
+          passphrase: ${{ secrets.MAVEN_RELEASE_PASSPHRASE }}
       - name: GPG user IDs
         run: |
           echo "fingerprint: ${{ steps.import_gpg.outputs.fingerprint }}"
@@ -328,15 +352,15 @@ jobs:
         env:
           # https://youtrack.jetbrains.com/issue/KT-43894
           MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
-          MAVEN_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
-          MAVEN_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_USERNAME: ${{ secrets.MAVEN_RELEASE_CENTRAL_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_RELEASE_CENTRAL_PASSWORD }}
       - name: Set up Java for publishing to GitHub Packages
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
         with:
           java-version: 17
           distribution: 'temurin'
       - name: Publish to GitHub Packages
-        run: mvn -P github,ci -B clean deploy -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.count=3 -X
+        run: mvn -P github,ci -B clean deploy -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.count=3
         env:
           # https://youtrack.jetbrains.com/issue/KT-43894
           MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
