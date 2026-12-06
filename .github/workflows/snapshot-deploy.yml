@@ -15,6 +15,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: maven-snapshot
   cancel-in-progress: false
@@ -41,6 +45,8 @@ jobs:
       - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
         with:
           maven-version: 3.8.6
+      - name: Test snapshot version guard
+        run: bash .github/scripts/test-snapshot-versions.sh
       - name: Verify all effective reactor versions
         run: bash .github/scripts/check-snapshot-versions.sh
       - name: Build and test without signing credentials
@@ -95,11 +101,11 @@ jobs:
           printf '%s\n' "$SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$EXPECTED_FINGERPRINT" --detach-sign "$work/test.txt"
           gpg --batch --verify "$work/test.txt.sig" "$work/test.txt"
       - name: Build and sign without deployment
-        run: mvn -B verify -P ci -Dgpg.keyname="${EXPECTED_FINGERPRINT}"
+        run: mvn -B install -P ci -Dmaven.repo.local="$RUNNER_TEMP/snapshot-verify-repository" -Dgpg.keyname="$EXPECTED_FINGERPRINT"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
       - name: Verify generated signatures
-        run: bash .github/scripts/verify-snapshot-signatures.sh
+        run: bash .github/scripts/verify-snapshot-signatures.sh "$RUNNER_TEMP/snapshot-verify-repository/io/sniffy"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
 
