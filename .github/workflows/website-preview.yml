@@ -44,15 +44,17 @@ jobs:
         with:
           node-version: 24.18.0
           package-manager-cache: false
+      - name: Install locked ZIP reader
+        run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
       - name: Verify the Website run and stage public assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -B -m unittest discover -s .github/site-preview
+          node --test .github/site-preview/prepare.test.mjs
           site="$RUNNER_TEMP/preview"
           mkdir "$site"
           cp .github/site-preview/wrangler.json "$site/"
-          python3 .github/site-preview/prepare.py "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA" "$site" >> "$GITHUB_STEP_SUMMARY"
+          node .github/site-preview/prepare.mjs "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA" "$site" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate the static Worker offline
         working-directory: ${{ runner.temp }}
         run: |
