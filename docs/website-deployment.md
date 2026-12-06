@@ -34,14 +34,10 @@ a substitute for repeating the preflight during the real cutover.
 | Current public site                        | `http://sniffy.io/` redirects to HTTPS. `https://sniffy.io/` and `/docs/` return 200 from the existing DigitalOcean-backed site; `/sniffy/` returns 404.                                                                                                                                                                       |
 | Preview status                             | There is **no externally reachable PR or project preview**. `preview.sniffy.io` is NXDOMAIN. Reviewable artifacts are verified inside CI or after download; they are not a public deployment.                                                                                                                                  |
 
-This preview state means #669 remains incomplete under the still-operative architecture contract:
-the [production-preparation gate](website-architecture.md#stages-and-gates) requires a
-non-canonical preview, and the
-[#669 acceptance row](website-architecture.md#acceptance-to-proof-matrix) requires its preview URL.
-Internal immutable-artifact verification does not satisfy or supersede those requirements.
-Management#9 must not begin until the sequencing owner either records the required non-canonical
-preview and URL or explicitly revises or waives both architecture requirements. This runbook
-records neither decision.
+The July observation above records the public routing at the time. The
+[preparation gate](website-architecture.md#stages-and-gates) and
+[#669 acceptance matrix](website-architecture.md#acceptance-to-proof-matrix) use the
+[artifact review and rollback rehearsal](#review-and-rehearse-the-ci-artifacts) for entry to management#9.
 
 Google Public DNS and Cloudflare DNS returned the same records above. Before using them as rollback
 values, export the authoritative zone and confirm the current App Platform domain configuration;
@@ -142,7 +138,8 @@ Maven artifact:
 4. Approve the protected `github-pages` environment deployment when required.
 5. Verify the new run reports the expected commit and content digest, then check the deployment
    root, `docs/`, `docs/latest/`, representative documentation and use-case routes, assets,
-   redirects, and the branded 404 below the reported non-canonical Pages base URL.
+   redirects, and the branded 404 at the approved live origin and base path. Use this deployment
+   procedure only with operator authorization. Before cutover, use the HTTP rehearsal below.
 6. Preserve both the failed and restored run URLs in the incident record.
 
 This procedure rebuilds only the deterministic static site from the known-good Git revision and
@@ -151,13 +148,41 @@ publishes it through the isolated Pages workflow. Restoring or changing the cano
 owned by management issue #9 and the architecture contract in
 [`website-architecture.md`](website-architecture.md#rollback-contract).
 
+## Review and rehearse the CI artifacts
+
+Before requesting a management#9 window, attach the following evidence to the change record.
+These steps describe the rehearsal to perform. The historical Pages run above records a deployment;
+it does not record completion of this rehearsal for a future candidate.
+
+1. Select the full intended `develop` SHA. In **Actions → Check Pull Request**, open its
+   `push` run on `develop`. Verify the run SHA, successful Website job and other required checks.
+   Download `sniffy-website-<full SHA>` from that run. Record the run URL, SHA, artifact name,
+   ID and archive digest when available. Compare the downloaded ZIP's SHA-256 with the published
+   digest when supplied; otherwise record the locally computed SHA-256 as such. Keep the ZIP
+   through stabilization. Repeat for a distinct, previously validated known-good revision.
+   Stop if either artifact is unavailable or its identity cannot be verified.
+2. Extract each ZIP into its own directory. From the candidate directory use the bundled
+   [launcher instructions](../sniffy-ui/apps/site/artifact/README.md) and run `node preview.mjs`.
+   Open the printed loopback HTTP URL in a desktop and a mobile browser. Exercise the
+   [required routes and assets](#routes-and-assets), current and archived search, the branded 404
+   and HTTP status, and inspect cache headers, failed requests and console errors. Open both
+   `/docs/latest/` and `/docs/latest/index.html` with the
+   [legacy anchors and expected destinations](../sniffy-ui/apps/site/tests/legacy-docs.spec.ts);
+   check the final path, fragment and target in the browser. Record expected and observed results.
+3. Stop the launcher, switch to the known-good extraction, and run the same command on the same
+   port. Open a fresh browser session, repeat the probes and compare a served asset's SHA-256 with
+   its file in that extraction. Choose a file whose bytes differ between the two revisions when
+   available, so a stale response is detectable. Record the two artifact identities, commands, operator, time,
+   results and pass/hold decision. Hold the window on a mismatch or failed probe. Keep the legacy
+   hosting configuration, DNS export and rollback operator available for the separate live rollback.
+
 ## Future production cutover to `sniffy.io`
 
-**Entry gate:** do not start this procedure while the architecture contract still requires a
-non-canonical preview and preview URL that #669 has not supplied. Before opening a management#9
-change window, the sequencing owner must either satisfy both requirements or explicitly revise or
-waive both occurrences in `website-architecture.md`. A green Pages workflow, downloaded immutable
-artifact, or authorized cutover window is not a substitute for that recorded decision.
+**Entry gate:** the sequencing owner reviews the completed artifact evidence and rehearsal for the
+intended SHA before requesting separate management#9 approval. An external preview URL is optional.
+Local or CI HTTP verifies the built content. Public DNS, real hosting and routing, custom-domain
+ownership, certificates and HTTPS require external checks during the approved window. Record the
+operator's accept/rollback decision against the [abort criteria](#abort-criteria).
 
 Run this section only in an explicitly approved management#9 change window. One operator performs
 the changes while a second operator records evidence and watches the legacy and new origins. Do not
@@ -227,9 +252,9 @@ Complete and attach this evidence before changing anything:
 9. Lower only the records that will change to the approved cutover TTL at least one old-TTL period
    before the window. Record both old and new TTLs. A low TTL reduces future caching; it does not
    flush already cached answers.
-10. Rehearse the content artifact locally over HTTP. Exercise the routes and searches in
-    [Post-cutover verification](#post-cutover-verification), inspect browser console/network errors,
-    and confirm `.sniffy-deployment.json` matches the approved SHA and content digest.
+10. Match the candidate and fallback SHAs to the completed
+    [HTTP rehearsal](#review-and-rehearse-the-ci-artifacts). Verify the Pages deployment manifest
+    separately when the root-base-path artifact is built in the approved window.
 
 Abort preflight if access, domain verification, known-good artifacts, legacy restoration details,
 DNS export, CAA compatibility, or an independent observer is missing.
@@ -483,7 +508,10 @@ Change window
 Approved revisions
 - origin/develop:
 - New-site SHA:
-- Check Pull Request run:
+- Candidate and known-good develop push run URLs / full SHAs:
+- Downloaded CI artifact names / IDs / archive SHA-256 values and digest sources:
+- HTTP launcher commands / base path / desktop and mobile probe results:
+- Same-port rollback rehearsal operator / time / restored asset checksum / pass or hold:
 - Root-base-path Deploy website run:
 - Known-good root-base-path rollback SHA/run:
 - Legacy sniffy.github.io master SHA:
