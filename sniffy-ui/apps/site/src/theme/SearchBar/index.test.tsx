@@ -228,6 +228,30 @@ describe('documentation search bar', () => {
     await waitFor(() => expect(trigger).not.toHaveFocus());
   });
 
+  it('keeps a reopened search active when the previous navigation close event arrives', async () => {
+    HTMLDialogElement.prototype.close = function close() {
+      this.removeAttribute('open');
+    };
+    mocks.loadSearchIndexes.mockResolvedValue([]);
+    mocks.searchIndexes.mockReturnValue(results);
+    render(<SearchBar />);
+
+    const trigger = screen.getByRole('button', { name: 'Search docs' });
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click((await screen.findAllByRole('option'))[0]);
+    expect(dialog).not.toHaveAttribute('open');
+
+    fireEvent.click(trigger);
+    const input = screen.getByRole('combobox');
+    fireEvent.change(input, { target: { value: 'traffic capture' } });
+    // The browser delivers the earlier close event after the new search has opened.
+    fireEvent(dialog, new Event('close'));
+    expect(dialog).toHaveAttribute('open');
+    expect(input).toHaveValue('traffic capture');
+    expect(input).toHaveFocus();
+  });
+
   it('defensively closes and resets search when the current route changes', async () => {
     mocks.loadSearchIndexes.mockResolvedValue([]);
     mocks.searchIndexes.mockImplementation((_indexes, query: string) =>

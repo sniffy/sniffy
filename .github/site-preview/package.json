@@ -1,0 +1,7 @@
+{
+  "name": "sniffy-preview-staging",
+  "private": true,
+  "dependencies": {
+    "yauzl": "3.4.0"
+  }
+}
