@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
@@ -105,7 +105,7 @@ jobs:
       - name: Available platforms
         run: echo ${{ steps.buildx.outputs.platforms }}
       - name: Set up JDK 11
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: 11
           distribution: 'temurin'
@@ -204,7 +204,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
@@ -266,7 +266,7 @@ jobs:
         with:
           languages: ${{ matrix.language }}
       - name: Set up JDK 17 for the complete legacy and modern reactor
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
@@ -324,7 +324,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Set up Java for publishing to Maven Central Repository
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
@@ -357,7 +357,7 @@ jobs:
           MAVEN_USERNAME: ${{ secrets.MAVEN_RELEASE_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_RELEASE_CENTRAL_PASSWORD }}
       - name: Set up Java for publishing to GitHub Packages
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
