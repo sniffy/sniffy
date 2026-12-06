@@ -11,6 +11,8 @@ on:
   pull_request:
     branches-ignore:
       - tag/*
+permissions:
+  contents: read
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
 # TODO: somehow grab test results from the github action
@@ -427,6 +429,9 @@ jobs:
           flags: backend
           use_oidc: true
   analyze:
+    permissions:
+      contents: read
+      security-events: write
     needs:
       - smoke-test
     name: Analyze
