@@ -1,9 +1,15 @@
 name: Preview website PR
 on:
+  workflow_run:
+    workflows: [Check Pull Request]
+    types: [completed]
+  pull_request_target:
+    branches: [develop]
+    types: [closed]
   workflow_dispatch:
     inputs:
       pr:
-        description: Open same-repository PR number
+        description: Same-repository PR number
         required: true
       sha:
         description: Full current PR head SHA
@@ -12,18 +18,86 @@ on:
         description: Successful Check Pull Request run ID for that SHA
         required: true
       publish:
-        description: Publish publicly after the preview environment owner approves
+        description: Publish or clean up a closed PR
         type: boolean
         default: false
 
 permissions: {}
 concurrency:
-  group: website-preview-pr-${{ inputs.pr }}
+  group: website-preview-pr-${{ (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == 'sniffy/sniffy' && github.event.workflow_run.pull_requests[0].base.ref == 'develop' && !github.event.workflow_run.pull_requests[1] && github.event.workflow_run.pull_requests[0].number) || (github.event.pull_request.head.repo.full_name == 'sniffy/sniffy' && github.event.pull_request.number) || (inputs.publish && inputs.pr) || github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  preview:
-    if: github.repository == 'sniffy/sniffy' && github.ref == 'refs/heads/develop' && github.event.repository.default_branch == 'develop'
+  prepare:
+    if: >-
+      github.repository == 'sniffy/sniffy' && github.ref == 'refs/heads/develop' && github.event.repository.default_branch == 'develop' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == 'sniffy/sniffy' && github.event.workflow_run.pull_requests[0].base.ref == 'develop' && !github.event.workflow_run.pull_requests[1]) ||
+       (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == 'sniffy/sniffy'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      mode: ${{ steps.resolve.outputs.mode }}
+      pr: ${{ steps.resolve.outputs.pr }}
+      run: ${{ steps.resolve.outputs.run }}
+      sha: ${{ steps.resolve.outputs.sha }}
+      artifact: ${{ steps.verify.outputs.artifact }}
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.18.0
+          package-manager-cache: false
+      - run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
+      - run: node --test .github/site-preview/*.test.mjs
+      - name: Resolve candidate from trusted event and current PR
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/site-preview/lifecycle.mjs resolve
+      - name: Verify and stage exact CI artifact
+        id: verify
+        if: steps.resolve.outputs.mode == 'publish' || steps.resolve.outputs.mode == 'dry-run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.resolve.outputs.pr }}
+          RUN_ID: ${{ steps.resolve.outputs.run }}
+          SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          node .github/site-preview/lifecycle.mjs verify "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA"
+      - name: Stage the verified artifact
+        if: steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.resolve.outputs.pr }}
+          RUN_ID: ${{ steps.resolve.outputs.run }}
+          SHA: ${{ steps.resolve.outputs.sha }}
+          EXPECTED_ARTIFACT: ${{ steps.verify.outputs.artifact }}
+          EXPECTED_DIGEST: ${{ steps.verify.outputs.digest }}
+        run: |
+          mkdir "$RUNNER_TEMP/preview"
+          cp .github/site-preview/wrangler.json "$RUNNER_TEMP/preview/"
+          node .github/site-preview/prepare.mjs "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA" "$RUNNER_TEMP/preview" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate static Worker offline
+        if: steps.verify.outcome == 'success'
+        working-directory: ${{ runner.temp }}
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npm install --prefix tooling --ignore-scripts --no-audit --no-fund wrangler@4.171.0
+          tooling/node_modules/.bin/wrangler deploy --dry-run --config preview/wrangler.json
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'publish' || needs.prepare.outputs.mode == 'cleanup'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: website-preview
@@ -32,56 +106,137 @@ jobs:
       actions: read
       pull-requests: read
     env:
-      PR: ${{ inputs.pr }}
-      SHA: ${{ inputs.sha }}
-      RUN_ID: ${{ inputs.run_id }}
+      PR: ${{ needs.prepare.outputs.pr }}
+      SHA: ${{ needs.prepare.outputs.sha }}
+      RUN_ID: ${{ needs.prepare.outputs.run }}
+      CF_PREVIEW_SUBDOMAIN: ${{ vars.CF_PREVIEW_SUBDOMAIN }}
       WRANGLER_SEND_METRICS: "false"
+    outputs:
+      stable: ${{ steps.urls.outputs.stable }}
+      exact: ${{ steps.urls.outputs.exact }}
+      deleted: ${{ steps.cleanup.outputs.deleted }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.18.0
           package-manager-cache: false
-      - name: Install locked ZIP reader
-        run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
-      - name: Verify the Website run and stage public assets
+      - run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
+      - name: Reverify and independently stage the same artifact
+        if: needs.prepare.outputs.mode == 'publish'
+        id: verify
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node --test .github/site-preview/prepare.test.mjs
-          site="$RUNNER_TEMP/preview"
-          mkdir "$site"
-          cp .github/site-preview/wrangler.json "$site/"
-          node .github/site-preview/prepare.mjs "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA" "$site" >> "$GITHUB_STEP_SUMMARY"
-      - name: Validate the static Worker offline
-        working-directory: ${{ runner.temp }}
+          node .github/site-preview/lifecycle.mjs verify "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA"
+      - name: Stage the verified artifact
+        if: steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT: ${{ steps.verify.outputs.artifact }}
+          EXPECTED_DIGEST: ${{ steps.verify.outputs.digest }}
         run: |
+          mkdir "$RUNNER_TEMP/preview"
+          cp .github/site-preview/wrangler.json "$RUNNER_TEMP/preview/"
+          node .github/site-preview/prepare.mjs "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA" "$RUNNER_TEMP/preview" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install pinned Wrangler and verify artifact identity
+        if: needs.prepare.outputs.mode == 'publish'
+        working-directory: ${{ runner.temp }}
+        env:
+          VERIFIED_ID: ${{ steps.verify.outputs.artifact }}
+          VERIFIED_DIGEST: ${{ steps.verify.outputs.digest }}
+          EXPECTED_ID: ${{ needs.prepare.outputs.artifact }}
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.digest }}
+        run: |
+          test "$VERIFIED_ID" = "$EXPECTED_ID"
+          test "$VERIFIED_DIGEST" = "$EXPECTED_DIGEST"
           npm install --prefix tooling --ignore-scripts --no-audit --no-fund wrangler@4.171.0
           tooling/node_modules/.bin/wrangler deploy --dry-run --config preview/wrangler.json
-      - name: Recheck the selected PR before publication
-        if: inputs.publish
+      - name: Check current PR and CI again immediately before publish
+        if: needs.prepare.outputs.mode == 'publish'
+        id: current
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/sniffy/sniffy/pulls/$PR" | jq -e --arg sha "$SHA" '
-            .state == "open" and .head.sha == $sha and .base.ref == "develop" and
-            .head.repo.full_name == "sniffy/sniffy" and .head.repo.private == false'
-      - name: Upload a native Worker Preview
-        if: inputs.publish
+        run: node .github/site-preview/lifecycle.mjs verify "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA"
+      - name: Publish isolated native Worker Preview
+        if: needs.prepare.outputs.mode == 'publish'
         working-directory: ${{ runner.temp }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PREVIEW_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PREVIEW_API_TOKEN }}
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/preview-result.ndjson
+          CURRENT_ID: ${{ steps.current.outputs.artifact }}
+          CURRENT_DIGEST: ${{ steps.current.outputs.digest }}
+          EXPECTED_ID: ${{ needs.prepare.outputs.artifact }}
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.digest }}
         run: |
-          : "${CLOUDFLARE_ACCOUNT_ID:?Configure the isolated preview account}"
-          : "${CLOUDFLARE_API_TOKEN:?Configure the preview environment token}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Configure isolated preview account}"
+          : "${CLOUDFLARE_API_TOKEN:?Configure preview token}"
+          [[ "$CF_PREVIEW_SUBDOMAIN" =~ ^[a-z0-9-]+$ ]]
+          test "$CURRENT_ID" = "$EXPECTED_ID"
+          test "$CURRENT_DIGEST" = "$EXPECTED_DIGEST"
           tooling/node_modules/.bin/wrangler preview --name "pr-$PR" --config preview/wrangler.json --ignore-base-config
-          jq -ers --arg name "pr-$PR" '
-            map(select(.type == "preview" and .preview_name == $name and .worker_name == "sniffy-site-preview")) | last |
-            [.preview_urls[], .deployment_urls[]] as $urls |
-            select((.preview_urls | length) == 1 and (.deployment_urls | length) == 1 and
-              ($urls | unique | length) == 2 and all($urls[]; test("^https://[a-z0-9-]+[.][a-z0-9-]+[.]workers[.]dev/?$"))) |
-            "Stable PR preview: " + $urls[0] + "\n\nExact deployment: " + $urls[1]' "$WRANGLER_OUTPUT_FILE_PATH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify both public URLs
+        id: urls
+        if: needs.prepare.outputs.mode == 'publish'
+        env:
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/preview-result.ndjson
+          PREVIEW_INDEX: ${{ runner.temp }}/preview/public/index.html
+        run: node .github/site-preview/lifecycle.mjs urls "$PR"
+      - name: Recheck closed PR
+        id: closed
+        if: needs.prepare.outputs.mode == 'cleanup'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/site-preview/lifecycle.mjs closed "$PR"
+      - name: Remove only this PR Preview
+        id: cleanup
+        if: steps.closed.outputs.closed == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PREVIEW_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PREVIEW_API_TOKEN }}
+        run: |
+          node .github/site-preview/lifecycle.mjs delete "$PR"
+          echo "deleted=true" >> "$GITHUB_OUTPUT"
+
+  comment:
+    needs: [prepare, publish]
+    if: needs.publish.outputs.exact != '' || needs.publish.outputs.deleted == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    env:
+      PR: ${{ needs.prepare.outputs.pr }}
+      SHA: ${{ needs.prepare.outputs.sha }}
+      RUN_ID: ${{ needs.prepare.outputs.run }}
+      CF_PREVIEW_SUBDOMAIN: ${{ vars.CF_PREVIEW_SUBDOMAIN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.18.0
+          package-manager-cache: false
+      - run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
+      - name: Upsert verified Preview links
+        if: needs.publish.outputs.exact != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STABLE: ${{ needs.publish.outputs.stable }}
+          EXACT: ${{ needs.publish.outputs.exact }}
+          EXPECTED_ARTIFACT: ${{ needs.prepare.outputs.artifact }}
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.digest }}
+        run: node .github/site-preview/lifecycle.mjs comment "$PR" "$RUN_ID" "$SHA" "$GITHUB_SHA"
+      - name: Retire bot links for closed PR
+        if: needs.publish.outputs.deleted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/site-preview/lifecycle.mjs retire-comment "$PR"

@@ -13,6 +13,15 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { identify, inspectEntry, stage } from "./prepare.mjs";
+import {
+  resolve,
+  verifyCurrent,
+  isClosed,
+  validateUrls,
+  ownComment,
+  comment,
+  deletePreview,
+} from "./lifecycle.mjs";
 
 const sha = "a".repeat(40);
 const trusted = "b".repeat(40);
@@ -36,6 +45,7 @@ function responses() {
       state: "open",
       base: { ref: "develop", repo, sha: trusted },
       head: { repo, sha },
+      changed_files: 1,
     },
     "actions/runs/9": {
       id: 9,
@@ -47,7 +57,9 @@ function responses() {
       repository: repo,
       head_repository: repo,
       head_sha: sha,
-      pull_requests: [{ number: 7, head: { sha }, base: { sha: trusted } }],
+      pull_requests: [
+        { number: 7, head: { sha }, base: { sha: trusted, ref: "develop" } },
+      ],
     },
     [`contents/${wf}?ref=${sha}`]: { sha },
     [`contents/${wf}?ref=${trusted}`]: { sha },
@@ -66,8 +78,220 @@ function responses() {
       ],
     },
     [artifacts]: { artifacts: [artifact] },
+    "pulls/7/files?per_page=100&page=1": [
+      { filename: "sniffy-ui/apps/site/docs/index.mdx" },
+    ],
+    ["actions/workflows/pr.yml/runs?event=pull_request&head_sha=" +
+    sha +
+    "&per_page=100"]: {
+      total_count: 1,
+      workflow_runs: [{ id: 9 }],
+    },
   });
 }
+
+test("workflow completion resolves only eligible open same-repo candidates; close reconciles live state", () => {
+  const r = responses();
+  const event = {
+    repository: { ...repo, default_branch: "develop" },
+    workflow_run: r["actions/runs/9"],
+  };
+  const get = (path) => r[path];
+  assert.deepEqual(resolve(event, "workflow_run", get), {
+    pr: "7",
+    sha,
+    run: "9",
+    mode: "publish",
+  });
+  for (const mutation of [
+    (e) => {
+      e.workflow_run.run_attempt = 2;
+    },
+    (e) => {
+      e.workflow_run.conclusion = "failure";
+    },
+    (e) => {
+      e.workflow_run.head_repository = { full_name: "fork/sniffy" };
+    },
+    (e) => {
+      e.workflow_run.pull_requests.push(e.workflow_run.pull_requests[0]);
+    },
+    (e) => {
+      e.workflow_run.head_sha = trusted;
+    },
+  ]) {
+    const copy = structuredClone(event);
+    mutation(copy);
+    assert.equal(resolve(copy, "workflow_run", get), null);
+  }
+  assert.throws(() =>
+    resolve(
+      { ...event, repository: { ...repo, full_name: "other/repo" } },
+      "workflow_run",
+      get,
+    ),
+  );
+  const close = {
+    repository: event.repository,
+    action: "closed",
+    pull_request: r["pulls/7"],
+  };
+  assert.equal(resolve(close, "pull_request_target", get), null);
+  r["pulls/7"].state = "closed";
+  assert(isClosed("7", get));
+  assert.deepEqual(resolve(close, "pull_request_target", get), {
+    pr: "7",
+    mode: "cleanup",
+  });
+  assert.deepEqual(resolve(event, "workflow_run", get), {
+    pr: "7",
+    mode: "cleanup",
+  });
+  r["pulls/7"].state = "open";
+  assert(!isClosed("7", get));
+  r["pulls/7"].head.repo = { full_name: "fork/sniffy", private: false };
+  assert.equal(resolve(event, "workflow_run", get), null);
+});
+
+test("verification rejects stale tested base, workflow changes, superseded runs and duplicate artifacts", () => {
+  const r = responses();
+  assert.equal(verifyCurrent("7", "9", sha, trusted, (path) => r[path]).id, 23);
+  for (const mutation of [
+    (r) => {
+      r["pulls/7"].base.sha = sha;
+    },
+    (r) => {
+      r["pulls/7/files?per_page=100&page=1"][0].filename =
+        ".github/workflows/website-preview.yml";
+    },
+    (r) => {
+      r["pulls/7"].changed_files = 2;
+    },
+    (r) => {
+      const list =
+        r[
+          "actions/workflows/pr.yml/runs?event=pull_request&head_sha=" +
+            sha +
+            "&per_page=100"
+        ];
+      list.total_count++;
+      list.workflow_runs.push({ id: 10 });
+    },
+    (r) => {
+      r[artifacts].artifacts.push(artifact);
+    },
+  ]) {
+    const copy = responses();
+    mutation(copy);
+    assert.throws(() =>
+      verifyCurrent("7", "9", sha, trusted, (path) => copy[path]),
+    );
+  }
+});
+
+test("links bind exact expected Worker and account hosts", () => {
+  const result = {
+    type: "preview",
+    worker_name: "sniffy-site-preview",
+    preview_name: "pr-7",
+    preview_urls: ["https://pr-7-sniffy-site-preview.example.workers.dev"],
+    deployment_urls: ["https://abc-sniffy-site-preview.example.workers.dev"],
+  };
+  assert.equal(
+    validateUrls(result, "7", "example").stable,
+    result.preview_urls[0],
+  );
+  for (const url of [
+    "https://abc-sniffy-site-preview.other.workers.dev",
+    result.preview_urls[0],
+    "https://abc-sniffy-site-preview.example.workers.dev/path",
+    "https://other.example.com",
+  ]) {
+    assert.throws(() =>
+      validateUrls({ ...result, deployment_urls: [url] }, "7", "example"),
+    );
+  }
+});
+
+test("comment upsert ignores human lookalikes, updates one bot comment and guards races", () => {
+  const body = "<!-- sniffy-website-preview -->\nold";
+  const bot = {
+    id: 12,
+    user: { id: 41898282, login: "github-actions[bot]" },
+    body,
+  };
+  const human = { id: 19, user: { id: 1, login: "human" }, body };
+  assert.equal(ownComment([human]), undefined);
+  assert.throws(() => ownComment([bot, bot]));
+  const written = [];
+  const write = (...args) => {
+    written.push(args);
+    return true;
+  };
+  comment(
+    "7",
+    "new",
+    () => true,
+    () => [human],
+    write,
+  );
+  assert.equal(written[0][0], "7/comments");
+  assert.equal(written[0][1], "POST");
+  comment(
+    "7",
+    "updated",
+    () => true,
+    () => [human, bot],
+    write,
+  );
+  assert.equal(written[1][0], "comments/12");
+  assert.equal(written[1][1], "PATCH");
+  comment(
+    "7",
+    "stale",
+    () => false,
+    () => [bot],
+    write,
+  );
+  assert.equal(written.length, 2);
+  comment(
+    "7",
+    null,
+    () => true,
+    () => [human, bot],
+    write,
+  );
+  assert.match(written[2][2].body, /removed/);
+  assert(!written[2][2].body.includes("https://"));
+});
+
+test("cleanup targets only derived numeric preview and distinguishes absent from other errors", async () => {
+  const account = "a".repeat(32);
+  const request = async (url, options) => {
+    assert.equal(
+      url,
+      "https://api.cloudflare.com/client/v4/accounts/" +
+        account +
+        "/workers/workers/sniffy-site-preview/previews/pr-7",
+    );
+    assert.equal(options.method, "DELETE");
+    assert.equal(options.redirect, "error");
+    return {
+      ok: false,
+      status: 404,
+      json: async () => ({ errors: [{ code: 10025 }] }),
+    };
+  };
+  await deletePreview("7", account, "fixture", request);
+  await assert.rejects(deletePreview("../7", account, "fixture", request));
+  await assert.rejects(
+    deletePreview("7", account, "fixture", async () => ({
+      ok: false,
+      status: 403,
+      json: async () => ({ errors: [{ code: 10025 }] }),
+    })),
+  );
+});
 
 test("rejects mismatched producer, PR, job and artifact identities", () => {
   for (const change of [
@@ -167,6 +391,15 @@ test("workflow entry point stages verified bytes and provenance through a fixtur
   const site = join(dir, "site");
   await mkdir(site);
   await writeFile(join(dir, "responses.json"), JSON.stringify(responses()));
+  const event = join(dir, "event.json");
+  const outputs = join(dir, "outputs");
+  await writeFile(
+    event,
+    JSON.stringify({
+      repository: { ...repo, default_branch: "develop" },
+      workflow_run: responses()["actions/runs/9"],
+    }),
+  );
   await writeFile(join(dir, "site.zip"), bytes);
   await writeFile(
     join(dir, "gh"),
@@ -185,6 +418,23 @@ else process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/
     [join(import.meta.dirname, "prepare.mjs"), "7", "9", sha, trusted, site],
     { env: { PATH: dir }, encoding: "utf8" },
   );
+  const lifecycle = join(import.meta.dirname, "lifecycle.mjs");
+  const env = {
+    PATH: dir,
+    GITHUB_OUTPUT: outputs,
+    GITHUB_EVENT_PATH: event,
+    GITHUB_EVENT_NAME: "workflow_run",
+  };
+  execFileSync(process.execPath, [lifecycle, "resolve"], { env });
+  execFileSync(
+    process.execPath,
+    [lifecycle, "verify", "7", "9", sha, trusted],
+    { env },
+  );
+  const result = await readFile(outputs, "utf8");
+  assert.match(result, /mode=publish/);
+  assert.match(result, /artifact=23/);
+  assert(result.includes("digest=" + artifact.digest));
   assert.match(summary, /artifact 23/);
   assert.deepEqual((await readdir(join(site, "public"))).sort(), [
     "404.html",
