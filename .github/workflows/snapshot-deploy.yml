@@ -80,7 +80,8 @@ jobs:
           SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
         run: |
-          test -n "$SIGNING_KEY" && test -n "$SIGNING_PASSPHRASE"
+          test -n "$SIGNING_KEY"
+          test -n "$SIGNING_PASSPHRASE"
           [[ "$EXPECTED_FINGERPRINT" =~ ^[0-9A-F]{40}$ ]]
       - name: Import GPG key
         id: gpg
@@ -143,7 +144,8 @@ jobs:
           SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
         run: |
-          test -n "$SIGNING_KEY" && test -n "$SIGNING_PASSPHRASE"
+          test -n "$SIGNING_KEY"
+          test -n "$SIGNING_PASSPHRASE"
           [[ "$EXPECTED_FINGERPRINT" =~ ^[0-9A-F]{40}$ ]]
       - name: Import GPG key
         id: gpg
