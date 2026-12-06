@@ -13,6 +13,8 @@ on:
       - tag/*
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
+  # Keep the existing Wagon HTTP settings effective with Maven 3.9 and newer.
+  MAVEN_ARGS: -Dmaven.resolver.transport=wagon
 # TODO: somehow grab test results from the github action
 jobs:
   frontend:
@@ -201,10 +203,8 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: "temurin"
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -276,10 +276,8 @@ jobs:
         with:
           java-version: 11
           distribution: "temurin"
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -328,10 +326,8 @@ jobs:
           echo "JAVA_HOME=${{ github.workspace }}/ibmjdk" >> "$GITHUB_ENV"
           ${JAVA_HOME}/bin/java -version
         shell: bash
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -340,8 +336,6 @@ jobs:
           restore-keys: ${{ runner.os }}-maven-
       - name: Resolve dependencies
         run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-      - name: Maven Version
-        run: mvn --version
       - name: Build with Maven
         run: mvn -T 1C -B verify --file pom.xml -U -P ci -Dgpg.skip=true -Dmaven.wagon.http.retryHandler.count=3
         # https://youtrack.jetbrains.com/issue/KT-43894
@@ -380,10 +374,8 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: "temurin"
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -443,10 +435,8 @@ jobs:
         with:
           java-version: 17
           distribution: "temurin"
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
