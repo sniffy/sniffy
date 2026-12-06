@@ -1,0 +1,10 @@
+{
+  "name": "sniffy-site-preview",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}
