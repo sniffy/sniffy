@@ -196,8 +196,10 @@ reviewed change, but release success and site availability remain independent fa
 4. **Build the public experience (#663-#668).** Add shell, homepage, and landing system/content. Compare legacy landing
    paths and explicitly map them. The demo remains untouched.
 5. **Prepare production (#669).** Establish independent deployment, immutable artifact identification, smoke checks,
-   observability, permissions, and a rehearsed rollback. Deploy to a non-canonical preview and retain the last known-good
-   legacy revision and new-site artifact.
+   observability, permissions, and a rehearsed rollback. Review the immutable CI artifact for the exact intended
+   `develop` SHA over local or CI HTTP. Record the browser results and rehearse switching back to known-good bytes
+   using the [artifact review procedure](website-deployment.md#review-and-rehearse-the-ci-artifacts).
+   Retain both artifacts and the last known-good legacy revision. No external preview URL is required.
 6. **Cut over (management#9).** In a privileged, scheduled operation, record pre-change DNS/Pages settings and TTLs,
    publish the approved head, move the custom domain as required, and run acceptance probes for canonical host, required
    routes, redirects, assets, anchors, and TLS. Do not modify `demo.sniffy.io`.
@@ -282,7 +284,7 @@ Each issue must add the listed durable proof. A green overall build does not rep
 | #664 | `/` is the approved homepage | Content/CTA tests, link check, accessibility/performance evidence, and desktop/mobile visual review. |
 | #665 | Landing system is reusable and owns `/use-cases/*` | Schema/component tests, representative fixture, invalid-content failure, responsive/accessibility proof, and canonical metadata test. |
 | #666-#668 | Each landing is complete, accurate, and mapped from any legacy equivalent | Maintainer content review, CTA/link tests, canonical route check, visual/a11y proof, and explicit old-route mapping. #666 supplies the MVP landing. |
-| #669 | Site publishes independently and repeatably | Workflow run tied to an immutable SHA, preview URL, permission/concurrency review, cache/404/redirect smoke tests, artifact-release independence proof, and rollback rehearsal. |
+| #669 | Site publishes independently and repeatably | Exact intended develop SHA, CI run URL and artifact identity; local/CI HTTP browser evidence for required routes, legacy redirects and anchors, cache, 404, search and assets; permission/concurrency review, artifact-release independence proof, and recorded rollback rehearsal. |
 | management#9 | Canonical cutover preserves the contract and demo | Signed checklist with before/after DNS and Pages state, timestamps, deployed SHA, TLS/host/route/anchor probes, demo probe, monitoring, and rollback decision. |
 | #670 | Historical versions and provenance are known | Version/path/source/provenance inventory with gaps, checksums or commit references, and normalized-version decisions. |
 | #671 | Sniffy 3.1 archive is immutable and navigable | Content checksum/provenance, `/docs/3.1/` crawl, version-selector tests, noindex/canonical decision, and legacy redirect proof. |
