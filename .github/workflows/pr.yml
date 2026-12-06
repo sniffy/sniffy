@@ -200,6 +200,9 @@ jobs:
     name: Smoke JDK ${{ matrix.java }}, ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v7
+      - name: Test Maven snapshot version guard
+        if: matrix.os == 'ubuntu-26.04' && matrix.java == 8
+        run: bash .github/scripts/test-snapshot-versions.sh
       - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@v6.3.0
         with:
