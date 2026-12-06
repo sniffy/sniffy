@@ -1,0 +1,188 @@
+name: Publish Maven SNAPSHOT
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify signing without uploads, or publish SNAPSHOTs
+        type: choice
+        required: true
+        default: verify-only
+        options:
+          - verify-only
+          - publish-snapshot
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: maven-snapshot
+  cancel-in-progress: false
+
+env:
+  MAVEN_OPTS: -Dkotlin.environment.keepalive=true
+
+jobs:
+  preflight:
+    if: github.repository == 'sniffy/sniffy' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop' && github.ref_protected && github.actor == 'bedrin' && github.triggering_actor == 'bedrin' && (inputs.mode == 'verify-only' || inputs.mode == 'publish-snapshot')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm immutable checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          java-version: 17
+          distribution: temurin
+      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+        with:
+          maven-version: 3.8.6
+      - name: Test snapshot version guard
+        run: bash .github/scripts/test-snapshot-versions.sh
+      - name: Verify all effective reactor versions
+        run: bash .github/scripts/check-snapshot-versions.sh
+      - name: Build and test without signing credentials
+        run: mvn -B verify -P ci -Dgpg.skip=true
+
+  verify-signing:
+    if: inputs.mode == 'verify-only'
+    needs: preflight
+    environment: maven-snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm immutable checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          java-version: 17
+          distribution: temurin
+      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+        with:
+          maven-version: 3.8.6
+      - name: Verify all effective reactor versions
+        run: bash .github/scripts/check-snapshot-versions.sh
+      - name: Require signing credentials and expected public fingerprint
+        env:
+          SIGNING_KEY: ${{ secrets.MAVEN_SNAPSHOT_SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+        run: |
+          test -n "$SIGNING_KEY"
+          test -n "$SIGNING_PASSPHRASE"
+          [[ "$EXPECTED_FINGERPRINT" =~ ^[0-9A-F]{40}$ ]]
+      - name: Import GPG key
+        id: gpg
+        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
+        with:
+          gpg_private_key: ${{ secrets.MAVEN_SNAPSHOT_SIGNING_KEY }}
+          passphrase: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+      - name: Check signing identity and passphrase
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+          IMPORTED_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
+          SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+        run: |
+          test "$IMPORTED_FINGERPRINT" = "$EXPECTED_FINGERPRINT"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          printf 'Sniffy snapshot signing test\n' > "$work/test.txt"
+          printf '%s\n' "$SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$EXPECTED_FINGERPRINT" --detach-sign "$work/test.txt"
+          gpg --batch --verify "$work/test.txt.sig" "$work/test.txt"
+      - name: Build and sign without deployment
+        run: mvn -B install -P ci -Dmaven.repo.local="$RUNNER_TEMP/snapshot-verify-repository" -Dgpg.keyname="$EXPECTED_FINGERPRINT"
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+      - name: Verify generated signatures
+        run: bash .github/scripts/verify-snapshot-signatures.sh "$RUNNER_TEMP/snapshot-verify-repository/io/sniffy"
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+
+  publish:
+    if: inputs.mode == 'publish-snapshot'
+    needs: preflight
+    environment: maven-snapshot
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm immutable checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          java-version: 17
+          distribution: temurin
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+        with:
+          maven-version: 3.8.6
+      - name: Verify all effective reactor versions
+        run: bash .github/scripts/check-snapshot-versions.sh
+      - name: Require signing credentials and expected public fingerprint
+        env:
+          SIGNING_KEY: ${{ secrets.MAVEN_SNAPSHOT_SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+        run: |
+          test -n "$SIGNING_KEY"
+          test -n "$SIGNING_PASSPHRASE"
+          [[ "$EXPECTED_FINGERPRINT" =~ ^[0-9A-F]{40}$ ]]
+      - name: Import GPG key
+        id: gpg
+        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
+        with:
+          gpg_private_key: ${{ secrets.MAVEN_SNAPSHOT_SIGNING_KEY }}
+          passphrase: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+      - name: Check signing identity and passphrase
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+          IMPORTED_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
+          SIGNING_PASSPHRASE: ${{ secrets.MAVEN_SNAPSHOT_PASSPHRASE }}
+        run: |
+          test "$IMPORTED_FINGERPRINT" = "$EXPECTED_FINGERPRINT"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          printf 'Sniffy snapshot signing test\n' > "$work/test.txt"
+          printf '%s\n' "$SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$EXPECTED_FINGERPRINT" --detach-sign "$work/test.txt"
+          gpg --batch --verify "$work/test.txt.sig" "$work/test.txt"
+      - name: Require Central credentials
+        env:
+          MAVEN_USERNAME: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_PASSWORD }}
+        run: test -n "$MAVEN_USERNAME" && test -n "$MAVEN_PASSWORD"
+      - name: Publish to Central SNAPSHOT repository
+        run: mvn -B deploy -P sonatype,ci -Dgpg.keyname="$EXPECTED_FINGERPRINT"
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+          MAVEN_USERNAME: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_PASSWORD }}
+      - name: Set up Java for GitHub Packages
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          java-version: 17
+          distribution: temurin
+      - name: Publish to GitHub Packages
+        run: mvn -B clean deploy -P github,ci -Dgpg.keyname="$EXPECTED_FINGERPRINT"
+        env:
+          EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+          GITHUB_TOKEN: ${{ github.token }}
