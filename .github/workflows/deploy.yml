@@ -17,8 +17,6 @@ permissions:
   contents: read
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
-  # Keep the existing Wagon HTTP settings effective with Maven 3.9 and newer.
-  MAVEN_ARGS: -Dmaven.resolver.transport=wagon
 jobs:
   smoke-test:
     runs-on: ${{ matrix.os }}
@@ -40,33 +38,17 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Maven version
-        run: mvn --version
-      - name: Cache Maven packages
-        uses: actions/cache@v6
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
-      - name: Resolve dependencies
-        run: mvn -T 1C -B de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn -X -T 1C -B de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-        if: matrix.os != 'windows-2025'
-      - name: Resolve dependencies
-        shell: cmd
-        run: .\mvnretry.bat de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-        if: matrix.os == 'windows-2025'
+          dependency-set: ${{ matrix.java }}
       - name: Build with Maven
-        run: mvn -T 1C -B verify --file pom.xml -U -P ci -Dgpg.skip=true -Dmaven.wagon.http.retryHandler.count=3
-        if: matrix.os != 'windows-2025'
+        shell: bash
+        run: mvn -T 1C -B verify -P ci -Dgpg.skip=true
         # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
-      - name: Build with Maven
-        run: mvn -T 1C -B verify --file pom.xml -U -P ci '-Dgpg.skip=true' '-Dmaven.wagon.http.retryHandler.count=3'
-        if: matrix.os == 'windows-2025'
-        # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+        env: &maven-build-env
+          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Xmx1024m -Didea.home.path=${{ runner.temp }} -Didea.ignore.disabled.plugins=true"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -80,6 +62,12 @@ jobs:
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+      - &maven-cache-summary
+        name: Report Maven cache sizes
+        if: always()
+        shell: bash
+        run: bash .github/scripts/maven-cache-summary.sh
+
   arch-matrix:
     runs-on: ubuntu-26.04
     timeout-minutes: 90
@@ -109,36 +97,36 @@ jobs:
         with:
           java-version: 11
           distribution: 'temurin'
-      - name: Maven version
-        run: mvn --version
-      - name: Cache Maven packages
-        uses: actions/cache@v6
+      - name: Set up Maven
+        id: maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
-      - name: Resolve dependencies
-        run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci,qemu || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci,qemu
+          dependency-set: qemu
       - name: Build with Maven
-        run: mvn -T 1C -B clean install --file pom.xml -U -P ci,qemu -Dgpg.skip=true -Dmaven.wagon.http.retryHandler.count=3
-        # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
-      - name: Resolve dependencies for compatibility tests
-        run: mvn -f sniffy-compatibility-tests/pom.xml de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn -f sniffy-compatibility-tests/pom.xml de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-      - run: cp -R ~/.m2/repository ./repository
+        shell: bash
+        run: mvn -T 1C -B clean install -P ci,qemu -Dgpg.skip=true
+        env: *maven-build-env
+      - name: Prefetch dependencies for the emulated build
+        run: mvn -B -f sniffy-compatibility-tests/pom.xml de.qaware.maven:go-offline-maven-plugin:1.2.8:resolve-dependencies -P qemu
       - name: Build with ${{ matrix.platform }} AdoptOpenJDK 11
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ./.github/workflows/Dockerfile.3.8.1-adoptopenjdk-11
+          file: ./.github/workflows/Dockerfile.compatibility
+          build-contexts: |
+            maven=${{ steps.maven.outputs.maven-home }}
+            repository=${{ steps.maven.outputs.repository }}
           platforms: ${{ matrix.platform }}
           #https://github.com/multiarch/qemu-user-static/issues/128
           push: false
+      - *maven-cache-summary
+
   test-ibm-j9:
     needs:
       - smoke-test
     runs-on: ubuntu-26.04
+    timeout-minutes: 45
     name: Test JDK IBM J9 1.8, ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
@@ -156,24 +144,20 @@ jobs:
           echo "JAVA_HOME=${{ github.workspace }}/ibmjdk" >> "$GITHUB_ENV"
           ${JAVA_HOME}/bin/java -version
         shell: bash
-      - name: Maven version
-        run: mvn --version
-      - name: Cache Maven packages
-        uses: actions/cache@v6
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
-      - name: Resolve dependencies
-        run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
+          dependency-set: "8"
       - name: Build with Maven
-        run: mvn -T 1C -B verify --file pom.xml -U -P ci -Dgpg.skip=true -Dmaven.wagon.http.retryHandler.count=3 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
-        # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+        shell: bash
+        run: mvn -T 1C -B verify -P ci -Dgpg.skip=true
+        env: *maven-build-env
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+      - *maven-cache-summary
+
   test-matrix:
     needs:
       - smoke-test
@@ -204,33 +188,17 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Maven version
-        run: mvn --version
-      - name: Cache Maven packages
-        uses: actions/cache@v6
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
-      - name: Resolve dependencies
-        run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-        if: matrix.os != 'windows-2025'
-      - name: Resolve dependencies
-        shell: cmd
-        run: .\mvnretry.bat de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
-        if: matrix.os == 'windows-2025'
+          dependency-set: ${{ matrix.java }}
       - name: Build with Maven
-        run: mvn -T 1C -B clean package --file pom.xml -U -P ci -Dmaven.wagon.http.retryHandler.count=3 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
-        if: matrix.os != 'windows-2025'
+        shell: bash
+        run: mvn -T 1C -B clean package -P ci
         # https://youtrack.jetbrains.com/issue/KT-43894
         env:
-          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
-      - name: Build with Maven
-        run: mvn -T 1C -B clean package --file pom.xml -U -P ci '-Dmaven.wagon.http.retryHandler.count=3' '-Dhttp.keepAlive=false' '-Dmaven.wagon.http.pool=false'
-        if: matrix.os == 'windows-2025'
-        # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ runner.temp }} -Didea.ignore.disabled.plugins=true"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -244,6 +212,8 @@ jobs:
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+      - *maven-cache-summary
+
   analyze:
     permissions:
       contents: read
@@ -252,6 +222,7 @@ jobs:
       - smoke-test
     name: Analyze
     runs-on: ubuntu-26.04
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -264,23 +235,17 @@ jobs:
         with:
           java-version: 17
           distribution: 'temurin'
-      - name: Maven version
-        run: mvn --version
-      - name: Cache Maven packages
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml', '.github/workflows/deploy.yml') }}
-          restore-keys: ${{ runner.os }}-maven-
-      - name: Resolve dependencies
-        run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
       - name: Build with Maven
-        run: mvn -T 1C -B clean install --file pom.xml -U -P ci -Dgpg.skip=true -Dmaven.wagon.http.retryHandler.count=3
-        # https://youtrack.jetbrains.com/issue/KT-43894
-        env:
-          MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+        shell: bash
+        run: mvn -T 1C -B clean install -P ci -Dgpg.skip=true
+        env: *maven-build-env
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
+      - *maven-cache-summary
+
   release-ref:
     if: github.repository == 'sniffy/sniffy' && github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected
     runs-on: ubuntu-24.04
@@ -304,6 +269,7 @@ jobs:
       contents: read
       packages: write
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     needs:
       - release-ref
       - arch-matrix
@@ -323,16 +289,12 @@ jobs:
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
-      - name: Maven version
-        shell: bash
-        run: |
-          version=$(mvn --batch-mode --version)
-          printf '%s\n' "$version"
-          # Review a new major/minor Maven version before using it to publish.
-          if [[ $version != "Apache Maven 3.9."* ]]; then
-            echo "::error::Publishing requires runner-provided Maven 3.9.x; review the runner image change."
-            exit 1
-          fi
+          mvn-server-repository-origins: central:https://central.sonatype.com
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
+        with:
+          cache-scope: release
       - name: Import GPG key
         id: import_gpg
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
@@ -345,13 +307,12 @@ jobs:
           echo "keyid:       ${{ steps.import_gpg.outputs.keyid }}"
           echo "name:        ${{ steps.import_gpg.outputs.name }}"
           echo "email:       ${{ steps.import_gpg.outputs.email }}"
-      - name: Resolve dependencies
-        run: mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci || mvn de.qaware.maven:go-offline-maven-plugin:resolve-dependencies -U -P ci
       - name: Publish to the Maven Central Repository
-        run: mvn -P sonatype,ci -B deploy -Dmaven.wagon.http.retryHandler.count=3
+        timeout-minutes: 40
+        run: mvn -P sonatype,ci -B deploy
         env:
           # https://youtrack.jetbrains.com/issue/KT-43894
-          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ runner.temp }} -Didea.ignore.disabled.plugins=true"
           MAVEN_USERNAME: ${{ secrets.MAVEN_RELEASE_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_RELEASE_CENTRAL_PASSWORD }}
       - name: Set up Java for publishing to GitHub Packages
@@ -359,9 +320,12 @@ jobs:
         with:
           java-version: 17
           distribution: 'temurin'
+          mvn-server-repository-origins: github:https://maven.pkg.github.com
       - name: Publish to GitHub Packages
-        run: mvn -P github,ci -B clean deploy -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.count=3
+        timeout-minutes: 40
+        run: mvn -P github,ci -B clean deploy
         env:
           # https://youtrack.jetbrains.com/issue/KT-43894
-          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+          MAVEN_OPTS: "-Xmx1024m -Didea.home.path=${{ runner.temp }} -Didea.ignore.disabled.plugins=true"
           GITHUB_TOKEN: ${{ github.token }}
+      - *maven-cache-summary

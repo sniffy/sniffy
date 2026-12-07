@@ -41,4 +41,4 @@ If one registry succeeds and the other fails, inspect both before dispatching ag
 
 ## Local guard tests
 
-Run `bash .github/scripts/test-snapshot-versions.sh` (no Maven or credentials needed; uses a fake Maven command and XML fixtures). On a trusted checkout with JDK 17, Maven 3.8.6 and Python 3, run `bash .github/scripts/check-snapshot-versions.sh` to evaluate actual reactor versions. Neither command uploads artifacts.
+Run `bash .github/scripts/test-snapshot-versions.sh` (no Maven or credentials needed; uses a fake Maven command and XML fixtures). On a trusted checkout with JDK 17, the Maven version selected by the project wrapper on PATH and Python 3, run `bash .github/scripts/check-snapshot-versions.sh` to evaluate actual reactor versions. Neither command uploads artifacts.
