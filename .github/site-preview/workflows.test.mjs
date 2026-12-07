@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readdir, readFile } from "node:fs/promises";
 import { parse } from "yaml";
+import { data, Evaluator, Lexer, Parser } from "@actions/expressions";
 
 function triggers(source) {
   const workflow = parse(source);
@@ -37,14 +38,56 @@ test("workflows contain no pull_request_target trigger", async () => {
   }
 });
 
-test("publication and reconciliation share one per-PR job lock, not an approval-held global queue", async () => {
-  const workflow = parse(
+async function previewWorkflow() {
+  return parse(
     await readFile(
       new URL("../workflows/website-preview.yml", import.meta.url),
       "utf8",
     ),
   );
-  assert.equal(workflow.concurrency, undefined);
+}
+
+test("only automatic full sweeps share a workflow slot through cleanup", async () => {
+  const { concurrency } = await previewWorkflow();
+  assert.equal(concurrency["cancel-in-progress"], false);
+  const [, prefix, source] = concurrency.group.match(
+    /^(.*?)\$\{\{([\s\S]+)\}\}$/,
+  );
+  const expr = new Parser(
+    new Lexer(source).lex().tokens,
+    ["github"],
+    [],
+  ).parse();
+  const repository = "sniffy/sniffy";
+  const close = {
+    path: ".github/workflows/website-preview-close.yml",
+    head_repository: { full_name: repository },
+  };
+  function group(event_name, run_id, workflow_run) {
+    const github = { repository, event_name, run_id, event: { workflow_run } };
+    const context = JSON.parse(JSON.stringify({ github }), data.reviver);
+    return prefix + new Evaluator(expr, context).evaluate().coerceString();
+  }
+  const sweep = group("schedule", 1);
+  for (const pull_requests of [undefined, [], [{ number: 7 }, { number: 8 }]]) {
+    assert.equal(group("workflow_run", 2, { ...close, pull_requests }), sweep);
+  }
+  const independent = [
+    group("workflow_dispatch", 3),
+    group("workflow_dispatch", 4),
+    group("workflow_run", 5, { ...close, pull_requests: [{ number: 7 }] }),
+    group("workflow_run", 6, { ...close, pull_requests: [{ number: 8 }] }),
+    group("workflow_run", 7, { ...close, path: ".github/workflows/pr.yml" }),
+    group("workflow_run", 8, {
+      ...close,
+      head_repository: { full_name: "fork/sniffy" },
+    }),
+  ];
+  assert.equal(new Set([sweep, ...independent]).size, independent.length + 1);
+});
+
+test("publication and reconciliation share one per-PR job lock", async () => {
+  const workflow = await previewWorkflow();
   assert.equal(workflow.jobs.inventory.concurrency, undefined);
   assert.equal(workflow.jobs.inventory.environment, "website-preview");
   const job = workflow.jobs.publish;
