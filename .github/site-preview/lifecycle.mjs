@@ -148,9 +148,40 @@ function success(response, body) {
   );
 }
 
+function ownField(object, key) {
+  return object !== null &&
+    typeof object === "object" &&
+    !Array.isArray(object) &&
+    Object.hasOwn(object, key)
+    ? object[key]
+    : undefined;
+}
+
+// Response JSON can only contain these kinds. Missing is distinct from null.
+function jsonKind(value) {
+  if (value === undefined) return "missing";
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "array";
+  return typeof value;
+}
+
+// The existing inventory bound is 100 pages of at most 100 records. Never log
+// arbitrary numbers, strings, nested values or field names from the response.
+function boundedPaginationNumber(value) {
+  return Number.isSafeInteger(value) && value >= 0 && value <= 10_000
+    ? value
+    : undefined;
+}
+
+function paginationField(info, key) {
+  const value = ownField(info, key);
+  return { kind: jsonKind(value), value: boundedPaginationNumber(value) };
+}
+
 // Only emit fixed operation/check labels, a numeric HTTP status, integer error
-// codes and structural booleans. Never attach a response or an exception cause.
-function cfReadFailure(operation, check, response, body) {
+// codes, structural checks and allowlisted list-pagination metadata. Never
+// attach a response or an exception cause.
+function cfReadFailure(operation, check, response, body, pagination) {
   const status =
     Number.isInteger(response?.status) &&
     response.status >= 100 &&
@@ -180,6 +211,32 @@ function cfReadFailure(operation, check, response, body) {
       typeof body?.result_info === "object" &&
       !Array.isArray(body.result_info),
   };
+  if (pagination) {
+    const info = ownField(body, "result_info");
+    const result = ownField(body, "result");
+    structure.envelopeKinds = {
+      success: jsonKind(ownField(body, "success")),
+      errors: jsonKind(ownField(body, "errors")),
+      messages: jsonKind(ownField(body, "messages")),
+      result: jsonKind(result),
+      result_info: jsonKind(info),
+    };
+    structure.pagination = {
+      requestedPage: boundedPaginationNumber(pagination.requestedPage),
+      expectedTotalCount: boundedPaginationNumber(
+        pagination.expectedTotalCount,
+      ),
+      expectedPerPage: boundedPaginationNumber(pagination.expectedPerPage),
+      resultLength: boundedPaginationNumber(
+        Array.isArray(result) ? result.length : undefined,
+      ),
+      page: paginationField(info, "page"),
+      per_page: paginationField(info, "per_page"),
+      total_count: paginationField(info, "total_count"),
+      count: paginationField(info, "count"),
+      total_pages: paginationField(info, "total_pages"),
+    };
+  }
   return `${operation}: ${check} (HTTP status=${status}; Cloudflare error codes=[${codes.join(",")}]; ${JSON.stringify(structure)})`;
 }
 
@@ -189,7 +246,7 @@ async function previewAccount(account, token, subdomain, request = fetch) {
     "Missing isolated preview credentials",
   );
   const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers`;
-  const read = async (url, operation) => {
+  const read = async (url, operation, pagination) => {
     let response;
     try {
       response = await request(url, {
@@ -197,12 +254,28 @@ async function previewAccount(account, token, subdomain, request = fetch) {
         redirect: "error",
       });
     } catch {
-      throw new Error(cfReadFailure(operation, "Request failed"));
+      throw new Error(
+        cfReadFailure(
+          operation,
+          "Request failed",
+          undefined,
+          undefined,
+          pagination,
+        ),
+      );
     }
     try {
       return [response, await response.json()];
     } catch {
-      throw new Error(cfReadFailure(operation, "Invalid JSON", response));
+      throw new Error(
+        cfReadFailure(
+          operation,
+          "Invalid JSON",
+          response,
+          undefined,
+          pagination,
+        ),
+      );
     }
   };
   const [response, body] = await read(
@@ -252,16 +325,28 @@ export async function inventoryPreviews(
   let total, perPage;
   const operation = "workers.previews.list";
   for (let page = 1; page <= 100; page++) {
+    const pagination = {
+      requestedPage: page,
+      expectedTotalCount: total,
+      expectedPerPage: perPage,
+    };
     const [response, body] = await read(
       `${base}?page=${page}&per_page=100&order_by=name&order=asc`,
       operation,
+      pagination,
     );
     assert(
       body !== null &&
         typeof body === "object" &&
         success(response, body) &&
         Array.isArray(body.result),
-      cfReadFailure(operation, "Preview inventory failed", response, body),
+      cfReadFailure(
+        operation,
+        "Preview inventory failed",
+        response,
+        body,
+        pagination,
+      ),
     );
     const info = body.result_info;
     assert(
@@ -271,7 +356,13 @@ export async function inventoryPreviews(
         info.per_page <= 100 &&
         Number.isSafeInteger(info.total_count) &&
         info.total_count >= 0,
-      cfReadFailure(operation, "Incomplete preview pagination", response, body),
+      cfReadFailure(
+        operation,
+        "Incomplete preview pagination",
+        response,
+        body,
+        pagination,
+      ),
     );
     total ??= info.total_count;
     perPage ??= info.per_page;
@@ -294,6 +385,7 @@ export async function inventoryPreviews(
         "Invalid or incomplete preview pagination",
         response,
         body,
+        pagination,
       ),
     );
     for (const item of body.result) {

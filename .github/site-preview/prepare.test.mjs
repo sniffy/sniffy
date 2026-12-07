@@ -977,6 +977,7 @@ test("manual inventory/apply entry point discovers absent marked previews using 
     join(dir, "gh"),
     `#!${process.execPath}
 const fs=require('node:fs');const [, ,cmd,path]=process.argv;
+if(process.env.FIXTURE_FORBID_GITHUB)process.exit(1);
 if(cmd!=='api'||!path.startsWith('repos/sniffy/sniffy/'))process.exit(1);
 const key=path.slice('repos/sniffy/sniffy/'.length);
 process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/responses.json'))[key]));
@@ -993,6 +994,11 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
   else if (url === ${JSON.stringify(cfBase + "/workers/sniffy-site-preview")}) result = {name:'sniffy-site-preview',id:${JSON.stringify(parentId)}};
   else if (url.startsWith(${JSON.stringify(listBase + "?")})) {
     if (process.env.FIXTURE_LIST_FAILURE) return {ok:false,status:403,json:async()=>({success:false,errors:[{code:10000,message:'NEVER-LOG-FIXTURE-PAYLOAD'}],result:null})};
+    if (process.env.FIXTURE_LIST_PAGES) {
+      const body=JSON.parse(process.env.FIXTURE_LIST_PAGES)[Number(new URL(url).searchParams.get('page'))-1];
+      if (!body) throw Error('unexpected fixture page');
+      return {ok:true,status:200,json:async()=>body};
+    }
     result=[]; result_info={page:1,per_page:100,count:0,total_count:0,total_pages:0};
   }
   else throw Error('unexpected fixture URL');
@@ -1068,4 +1074,233 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
     },
   );
   assert.equal(await readFile(outputs, "utf8"), beforeFailure);
+
+  await t.test(
+    "diagnostic-only list envelope and pagination shapes",
+    async () => {
+      const sentinel = "NEVER-LOG-FIXTURE-PAYLOAD";
+      const unknownKey = "NEVER-LOG-UNKNOWN-KEY";
+      const item = { ...preview("pr-7", 7), [unknownKey]: sentinel };
+      const complete = {
+        success: true,
+        errors: [],
+        messages: [],
+        result: [item],
+        result_info: {
+          page: 1,
+          per_page: 1,
+          total_count: 1,
+          count: 1,
+          total_pages: 1,
+          [unknownKey]: sentinel,
+        },
+        [unknownKey]: sentinel,
+      };
+      const first = {
+        ...complete,
+        result: [preview("unrelated-branch", 8)],
+        result_info: {
+          ...complete.result_info,
+          total_count: 2,
+          total_pages: 2,
+        },
+      };
+      const second = {
+        ...complete,
+        result_info: { ...first.result_info, page: 2 },
+      };
+      const invoke = (pages, forbidGitHub = false) =>
+        execFileSync(
+          process.execPath,
+          ["--import", fetchFixture, lifecycle, "discover"],
+          {
+            env: {
+              ...env,
+              FIXTURE_LIST_PAGES: JSON.stringify(pages),
+              ...(forbidGitHub ? { FIXTURE_FORBID_GITHUB: "1" } : {}),
+            },
+            stdio: "pipe",
+          },
+        );
+      // An ordinary complete paginated response still succeeds through the CLI.
+      invoke([first, second]);
+      // Messages are not part of the existing acceptance predicate.
+      invoke([{ ...complete, messages: undefined }]);
+      assert.match(
+        await readFile(summary, "utf8"),
+        /Inventory: 1\n- Candidates: 7/,
+      );
+      assert.match(await readFile(outputs, "utf8"), /prs=\["7"\]\n$/);
+      const beforeOutputs = await readFile(outputs, "utf8");
+      const beforeSummary = await readFile(summary, "utf8");
+
+      const omitted = { ...complete, errors: undefined, messages: undefined };
+      const scenarios = [
+        {
+          pages: [omitted],
+          check: "Preview inventory failed",
+          errorsKind: "missing",
+          messagesKind: "missing",
+        },
+        {
+          pages: [{ ...complete, errors: null, messages: null }],
+          check: "Preview inventory failed",
+          errorsKind: "null",
+          messagesKind: "null",
+        },
+        {
+          pages: [
+            {
+              ...complete,
+              errors: { [unknownKey]: sentinel },
+              messages: sentinel,
+            },
+          ],
+          check: "Preview inventory failed",
+          errorsKind: "object",
+          messagesKind: "string",
+        },
+        {
+          pages: [
+            { ...complete, errors: [{ code: 10000, message: sentinel }] },
+          ],
+          check: "Preview inventory failed",
+          errorsKind: "array",
+          messagesKind: "array",
+          codes: "10000",
+        },
+        {
+          pages: [{ ...complete, result_info: undefined }],
+          check: "Incomplete preview pagination",
+          errorsKind: "array",
+          messagesKind: "array",
+          infoKind: "missing",
+          pagination: Object.fromEntries(
+            ["page", "per_page", "total_count", "count", "total_pages"].map(
+              (key) => [key, { kind: "missing" }],
+            ),
+          ),
+        },
+        {
+          pages: [
+            {
+              ...complete,
+              result_info: {
+                page: sentinel,
+                per_page: false,
+                total_count: 987654321,
+                count: { [unknownKey]: sentinel },
+                total_pages: [sentinel],
+                [unknownKey]: sentinel,
+              },
+            },
+          ],
+          check: "Incomplete preview pagination",
+          errorsKind: "array",
+          messagesKind: "array",
+          pagination: {
+            page: { kind: "string" },
+            per_page: { kind: "boolean" },
+            total_count: { kind: "number" },
+            count: { kind: "object" },
+            total_pages: { kind: "array" },
+          },
+        },
+        {
+          pages: [
+            {
+              ...complete,
+              result_info: {
+                page: null,
+                per_page: -321,
+                total_count: 10_000,
+                count: 99.75,
+                total_pages: 0,
+              },
+            },
+          ],
+          check: "Incomplete preview pagination",
+          errorsKind: "array",
+          messagesKind: "array",
+          pagination: {
+            page: { kind: "null" },
+            per_page: { kind: "number" },
+            total_count: { kind: "number", value: 10_000 },
+            count: { kind: "number" },
+            total_pages: { kind: "number", value: 0 },
+          },
+        },
+        {
+          pages: [
+            first,
+            {
+              ...second,
+              result_info: { ...second.result_info, total_count: 3 },
+            },
+          ],
+          check: "Invalid or incomplete preview pagination",
+          errorsKind: "array",
+          messagesKind: "array",
+          pagination: {
+            total_count: { kind: "number", value: 3 },
+            page: { kind: "number", value: 2 },
+          },
+        },
+      ];
+      for (const scenario of scenarios) {
+        assert.throws(
+          () => invoke(scenario.pages, true),
+          (error) => {
+            assert.equal(error.status, 1);
+            const stderr = error.stderr.toString();
+            const match = stderr.match(
+              /workers\.previews\.list: ([^\n]+?) \(HTTP status=200; Cloudflare error codes=\[([^\]]*)\]; (\{[^\n]*\})\)/,
+            );
+            assert(match, "Expected sanitized list diagnostic");
+            assert.equal(match[1], scenario.check);
+            assert.equal(match[2], scenario.codes ?? "");
+            const structure = JSON.parse(match[3]);
+            assert.deepEqual(structure.envelopeKinds, {
+              success: "boolean",
+              errors: scenario.errorsKind,
+              messages: scenario.messagesKind,
+              result: "array",
+              result_info: scenario.infoKind ?? "object",
+            });
+            const number = (value) => ({ kind: "number", value });
+            const later = scenario.pages.length === 2;
+            assert.deepEqual(structure.pagination, {
+              requestedPage: later ? 2 : 1,
+              ...(later ? { expectedTotalCount: 2, expectedPerPage: 1 } : {}),
+              resultLength: 1,
+              page: number(1),
+              per_page: number(1),
+              total_count: number(later ? 2 : 1),
+              count: number(1),
+              total_pages: number(later ? 2 : 1),
+              ...scenario.pagination,
+            });
+            for (const forbidden of [
+              sentinel,
+              unknownKey,
+              account,
+              parentId,
+              listBase,
+              "fixture-token",
+              "pr-7",
+              item.id,
+              "unrelated-branch",
+              "987654321",
+              "-321",
+              "99.75",
+            ])
+              assert(!stderr.includes(forbidden), `Leaked fixture data`);
+            return true;
+          },
+        );
+        assert.equal(await readFile(outputs, "utf8"), beforeOutputs);
+        assert.equal(await readFile(summary, "utf8"), beforeSummary);
+      }
+    },
+  );
 });
