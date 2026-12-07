@@ -17,6 +17,8 @@ permissions:
   contents: read
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
+  # Keep the existing Wagon HTTP settings effective with Maven 3.9 and newer.
+  MAVEN_ARGS: -Dmaven.resolver.transport=wagon
 jobs:
   smoke-test:
     runs-on: ${{ matrix.os }}
@@ -34,14 +36,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -105,14 +105,12 @@ jobs:
       - name: Available platforms
         run: echo ${{ steps.buildx.outputs.platforms }}
       - name: Set up JDK 11
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: 11
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -158,10 +156,8 @@ jobs:
           echo "JAVA_HOME=${{ github.workspace }}/ibmjdk" >> "$GITHUB_ENV"
           ${JAVA_HOME}/bin/java -version
         shell: bash
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -204,14 +200,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -266,14 +260,12 @@ jobs:
         with:
           languages: ${{ matrix.language }}
       - name: Set up JDK 17 for the complete legacy and modern reactor
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -324,17 +316,23 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Set up Java for publishing to Maven Central Repository
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        shell: bash
+        run: |
+          version=$(mvn --batch-mode --version)
+          printf '%s\n' "$version"
+          # Review a new major/minor Maven version before using it to publish.
+          if [[ $version != "Apache Maven 3.9."* ]]; then
+            echo "::error::Publishing requires runner-provided Maven 3.9.x; review the runner image change."
+            exit 1
+          fi
       - name: Import GPG key
         id: import_gpg
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
@@ -357,7 +355,7 @@ jobs:
           MAVEN_USERNAME: ${{ secrets.MAVEN_RELEASE_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_RELEASE_CENTRAL_PASSWORD }}
       - name: Set up Java for publishing to GitHub Packages
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: 'temurin'
