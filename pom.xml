@@ -39,7 +39,7 @@
         <tomcat.javax.version>9.0.120</tomcat.javax.version>
         <tomcat.servlet5.version>10.0.27</tomcat.servlet5.version>
         <tomcat.servlet6.version>10.1.57</tomcat.servlet6.version>
-        <tomcat.servlet61.version>11.0.24</tomcat.servlet61.version>
+        <tomcat.servlet61.version>11.0.29</tomcat.servlet61.version>
         <jacoco.version>0.8.13</jacoco.version>
 
 
