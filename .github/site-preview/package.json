@@ -4,5 +4,8 @@
   "dependencies": {
     "yaml": "2.8.2",
     "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@actions/expressions": "0.3.62"
   }
 }

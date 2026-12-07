@@ -169,9 +169,15 @@ test("trusted notifier wakes reconciliation without trusting PR association", ()
   assert.deepEqual(resolve(event, "workflow_run", get), { mode: "reconcile" });
   const trustedRun = structuredClone(event.workflow_run);
   trustedRun.pull_requests = [{ number: 7 }];
-  event.workflow_run.pull_requests = [{ number: 999 }];
   const associated = (path) =>
     path === "actions/runs/31" ? trustedRun : responses()[path];
+  for (const associations of [undefined, [], [{ number: 7 }, { number: 8 }]]) {
+    event.workflow_run.pull_requests = associations;
+    assert.deepEqual(resolve(event, "workflow_run", associated), {
+      mode: "reconcile",
+    });
+  }
+  event.workflow_run.pull_requests = [{ number: 999 }];
   assert.deepEqual(resolve(event, "workflow_run", associated), {
     mode: "cleanup",
     pr: "7",

@@ -56,6 +56,9 @@ export function resolve(event, kind, get = api) {
           trustedRun.status === "completed",
         "Notifier identity mismatch",
       );
+      // Runs sharing the automatic sweep slot must cover every pending wake-up,
+      // even if the run API has gained a single association since the event.
+      if (r.pull_requests?.length !== 1) return { mode: "reconcile" };
       const association =
         trustedRun.pull_requests?.length === 1 && trustedRun.pull_requests[0];
       if (association && validId(association.number)) {
