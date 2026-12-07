@@ -115,6 +115,8 @@ jobs:
       - run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
       - name: Discover candidates without mutation
         id: discover
+        # Inventory errors emit only the operation, HTTP status, integer error
+        # codes and structural checks; never dump the Cloudflare response.
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PREVIEW_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PREVIEW_API_TOKEN }}
