@@ -241,6 +241,15 @@ jobs:
         # https://youtrack.jetbrains.com/issue/KT-43894
         env:
           MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.showThreadName=true -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.showThreadName=true -Xmx1024m -Didea.home.path=${{ env.RUNNER_TEMP }} -Didea.ignore.disabled.plugins=true"
+      - name: Upload Maven repository for investigation
+        if: github.event_name == 'pull_request' && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: maven-repository-${{ matrix.java }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: ~/.m2/repository
+          include-hidden-files: true
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         if: always()
         with:
