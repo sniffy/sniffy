@@ -34,8 +34,32 @@ export function resolve(event, kind, get = api) {
     "Unexpected repository",
   );
   let pr, sha, run, publish;
+  if (kind === "schedule") return { mode: "reconcile" };
   if (kind === "workflow_run") {
     const r = event.workflow_run;
+    if (r.path === ".github/workflows/website-preview-close.yml") {
+      // The unprivileged workflow is only a wake-up signal.  In particular, do
+      // not trust its PR association (GitHub may omit it) or any payload data.
+      const trustedRun = get("actions/runs/" + numeric(r.id));
+      assert(
+        r.event === "pull_request" &&
+          r.head_repository?.full_name === repo &&
+          r.repository?.full_name === repo,
+        "Unexpected cleanup notifier",
+      );
+      assert(
+        trustedRun.id === r.id &&
+          trustedRun.path === r.path &&
+          trustedRun.event === r.event &&
+          trustedRun.repository?.full_name === repo,
+        "Notifier identity mismatch",
+      );
+      const association = r.pull_requests?.length === 1 && r.pull_requests[0];
+      return association &&
+        /^[1-9][0-9]{0,15}$/.test(String(association.number))
+        ? { mode: "reconcile", pr: String(association.number) }
+        : { mode: "reconcile" };
+    }
     if (
       r.event !== "pull_request" ||
       r.path !== ".github/workflows/pr.yml" ||
@@ -52,14 +76,16 @@ export function resolve(event, kind, get = api) {
     sha = r.head_sha;
     run = numeric(r.id);
     publish = r.conclusion === "success" && r.run_attempt === 1;
-  } else if (kind === "pull_request_target") {
-    if (event.action !== "closed" || !sameRepo(event.pull_request)) return null;
-    pr = numeric(event.pull_request.number);
   } else if (kind === "workflow_dispatch") {
+    if (event.inputs.mode === "inventory" || event.inputs.mode === "apply")
+      return {
+        mode: "reconcile",
+        apply: event.inputs.mode === "apply" ? "true" : "false",
+      };
     pr = numeric(event.inputs.pr);
     sha = event.inputs.sha;
     run = numeric(event.inputs.run_id);
-    publish = event.inputs.publish === "true" || event.inputs.publish === true;
+    publish = event.inputs.mode === "publish";
   } else return null;
 
   const current = get("pulls/" + pr);
@@ -71,7 +97,6 @@ export function resolve(event, kind, get = api) {
       : null;
   }
   if (
-    kind === "pull_request_target" ||
     current.state !== "open" ||
     !shaPattern.test(sha) ||
     current.head.sha !== sha ||
@@ -79,6 +104,116 @@ export function resolve(event, kind, get = api) {
   )
     return null;
   return { pr, sha, run, mode: publish ? "publish" : "dry-run" };
+}
+
+export async function inventoryPreviews(account, token, request = fetch) {
+  assert(
+    /^[0-9a-f]{32}$/.test(account) && token,
+    "Missing isolated preview credentials",
+  );
+  const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers/workers/${worker}/previews`;
+  const found = [];
+  let cursor;
+  for (let page = 1; page <= 100; page++) {
+    const query = cursor
+      ? `?per_page=100&cursor=${encodeURIComponent(cursor)}`
+      : `?page=${page}&per_page=100`;
+    const response = await request(base + query, {
+      headers: { Authorization: `Bearer ${token}` },
+      redirect: "error",
+    });
+    const body = await response.json();
+    assert(
+      response.ok && body.success === true && Array.isArray(body.result),
+      "Preview inventory failed",
+    );
+    for (const item of body.result) {
+      const name = item?.name ?? item?.preview_name;
+      if (/^pr-[1-9][0-9]{0,15}$/.test(name || "")) found.push(name.slice(3));
+    }
+    const info = body.result_info;
+    assert(info && typeof info === "object", "Incomplete preview pagination");
+    if (Number.isSafeInteger(info.page)) {
+      const totalPages = Number.isSafeInteger(info.total_pages)
+        ? info.total_pages
+        : Math.ceil(info.total_count / info.per_page);
+      assert(
+        info.page === page &&
+          Number.isSafeInteger(totalPages) &&
+          totalPages >= page &&
+          totalPages <= 100,
+        "Invalid preview pagination",
+      );
+      if (page === totalPages) return [...new Set(found)];
+    } else {
+      assert(
+        info.cursor === null || typeof info.cursor === "string",
+        "Invalid preview cursor",
+      );
+      if (!info.cursor) return [...new Set(found)];
+      assert(info.cursor !== cursor, "Repeated preview cursor");
+      cursor = info.cursor;
+    }
+  }
+  throw new Error("Preview inventory exceeds safety bound");
+}
+
+export async function reconcilePreviews({
+  account,
+  token,
+  apply,
+  hints = [],
+  request = fetch,
+  get = api,
+  retire = () => {},
+}) {
+  const inventory = await inventoryPreviews(account, token, request);
+  const ids = [...new Set([...inventory, ...hints.map(numeric)])];
+  const outcome = {
+    inventoried: inventory.length,
+    candidates: [],
+    deleted: [],
+    preserved: [],
+    errors: [],
+  };
+  for (const id of ids) {
+    let current;
+    try {
+      current = get(`pulls/${id}`);
+    } catch (error) {
+      outcome.errors.push(`${id}: GitHub lookup failed`);
+      continue;
+    }
+    if (!sameRepo(current) || current.number !== Number(id)) {
+      outcome.errors.push(`${id}: ambiguous PR identity`);
+      continue;
+    }
+    if (current.state !== "closed") {
+      outcome.preserved.push(id);
+      continue;
+    }
+    outcome.candidates.push(id);
+    if (!apply) continue;
+    try {
+      const fresh = get(`pulls/${id}`);
+      if (
+        !sameRepo(fresh) ||
+        fresh.number !== Number(id) ||
+        fresh.state !== "closed"
+      ) {
+        outcome.preserved.push(id);
+        continue;
+      }
+      await deletePreview(id, account, token, request);
+      // Absence is confirmed by an idempotent second delete before links retire.
+      await deletePreview(id, account, token, request);
+      retire(id);
+      outcome.deleted.push(id);
+    } catch (error) {
+      outcome.errors.push(`${id}: cleanup failed`);
+    }
+  }
+  return outcome;
 }
 
 export function verifyCurrent(pr, run, sha, trusted, get = api) {
@@ -290,6 +425,23 @@ if (import.meta.main) {
       process.env.CLOUDFLARE_ACCOUNT_ID,
       process.env.CLOUDFLARE_API_TOKEN,
     );
+  } else if (command === "reconcile") {
+    const result = await reconcilePreviews({
+      account: process.env.CLOUDFLARE_ACCOUNT_ID,
+      token: process.env.CLOUDFLARE_API_TOKEN,
+      apply: process.env.APPLY === "true",
+      hints: process.env.PR ? [process.env.PR] : [],
+      retire: (id) =>
+        comment(id, null, () => {
+          const current = api("pulls/" + id);
+          return sameRepo(current) && current.state === "closed";
+        }),
+    });
+    appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      `## Preview reconciliation\n\n- Inventory: ${result.inventoried}\n- Candidates: ${result.candidates.join(", ") || "none"}\n- Preserved: ${result.preserved.join(", ") || "none"}\n- Deleted: ${result.deleted.join(", ") || "none"}\n- Errors: ${result.errors.join("; ") || "none"}\n`,
+    );
+    assert(result.errors.length === 0, "Reconciliation completed with errors");
   } else if (command === "urls") {
     const records = readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, "utf8")
       .trim()

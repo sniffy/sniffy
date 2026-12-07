@@ -1,39 +1,38 @@
 name: Preview website PR
 on:
   workflow_run:
-    workflows: [Check Pull Request]
+    workflows: [Check Pull Request, Preview cleanup notification]
     types: [completed]
-  pull_request_target:
-    branches: [develop]
-    types: [closed]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: Inventory only, apply cleanup, or publish one open PR
+        type: choice
+        options: [inventory, apply, publish]
+        default: inventory
       pr:
         description: Same-repository PR number
-        required: true
+        required: false
       sha:
         description: Full current PR head SHA
-        required: true
+        required: false
       run_id:
         description: Successful Check Pull Request run ID for that SHA
-        required: true
-      publish:
-        description: Publish or clean up a closed PR
-        type: boolean
-        default: false
+        required: false
 
 permissions: {}
 concurrency:
-  group: website-preview-pr-${{ (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == 'sniffy/sniffy' && github.event.workflow_run.pull_requests[0].base.ref == 'develop' && !github.event.workflow_run.pull_requests[1] && github.event.workflow_run.pull_requests[0].number) || (github.event.pull_request.head.repo.full_name == 'sniffy/sniffy' && github.event.pull_request.number) || (inputs.publish && inputs.pr) || github.run_id }}
+  group: website-preview-mutations
   cancel-in-progress: false
 
 jobs:
   prepare:
     if: >-
       github.repository == 'sniffy/sniffy' && github.ref == 'refs/heads/develop' && github.event.repository.default_branch == 'develop' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == 'sniffy/sniffy' && github.event.workflow_run.pull_requests[0].base.ref == 'develop' && !github.event.workflow_run.pull_requests[1]) ||
-       (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == 'sniffy/sniffy'))
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
+       github.event_name == 'workflow_run')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -58,7 +57,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --prefix .github/site-preview --ignore-scripts --no-audit --no-fund
       - run: node --test .github/site-preview/*.test.mjs
-      - name: Resolve candidate from trusted event and current PR
+      - name: Resolve candidate or reconciliation wake-up
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,14 +96,14 @@ jobs:
 
   publish:
     needs: prepare
-    if: needs.prepare.outputs.mode == 'publish' || needs.prepare.outputs.mode == 'cleanup'
+    if: needs.prepare.outputs.mode == 'publish' || needs.prepare.outputs.mode == 'cleanup' || needs.prepare.outputs.mode == 'reconcile'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: website-preview
     permissions:
       contents: read
       actions: read
-      pull-requests: read
+      pull-requests: write
     env:
       PR: ${{ needs.prepare.outputs.pr }}
       SHA: ${{ needs.prepare.outputs.sha }}
@@ -201,6 +200,15 @@ jobs:
         run: |
           node .github/site-preview/lifecycle.mjs delete "$PR"
           echo "deleted=true" >> "$GITHUB_OUTPUT"
+      - name: Reconcile native Preview inventory
+        if: needs.prepare.outputs.mode == 'reconcile'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PREVIEW_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PREVIEW_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'apply' }}
+          PR: ${{ needs.prepare.outputs.pr }}
+        run: node .github/site-preview/lifecycle.mjs reconcile
 
   comment:
     needs: [prepare, publish]

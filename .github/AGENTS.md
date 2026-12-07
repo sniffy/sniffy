@@ -28,3 +28,8 @@ These rules apply to files under `.github/` in addition to the repository root i
 - Inspect the exact-head workflow diff and resulting GitHub Actions jobs. A green unrelated PR workflow does not prove a new
   production or scheduled workflow path before that path actually runs.
 - Keep issue templates provider-neutral unless a template is intentionally tied to one product.
+
+## Untrusted pull-request events
+
+- Do not use `pull_request_target`. A `pull_request` relay must remain tokenless, checkout-free, secret-free, and incapable
+  of mutation; privileged follow-up belongs in trusted default-branch `workflow_run` code that revalidates live state.

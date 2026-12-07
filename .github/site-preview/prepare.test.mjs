@@ -21,6 +21,8 @@ import {
   ownComment,
   comment,
   deletePreview,
+  inventoryPreviews,
+  reconcilePreviews,
 } from "./lifecycle.mjs";
 
 const sha = "a".repeat(40);
@@ -131,18 +133,11 @@ test("workflow completion resolves only eligible open same-repo candidates; clos
       get,
     ),
   );
-  const close = {
-    repository: event.repository,
-    action: "closed",
-    pull_request: r["pulls/7"],
-  };
-  assert.equal(resolve(close, "pull_request_target", get), null);
+  assert.deepEqual(resolve({ repository: event.repository }, "schedule", get), {
+    mode: "reconcile",
+  });
   r["pulls/7"].state = "closed";
   assert(isClosed("7", get));
-  assert.deepEqual(resolve(close, "pull_request_target", get), {
-    pr: "7",
-    mode: "cleanup",
-  });
   assert.deepEqual(resolve(event, "workflow_run", get), {
     pr: "7",
     mode: "cleanup",
@@ -151,6 +146,112 @@ test("workflow completion resolves only eligible open same-repo candidates; clos
   assert(!isClosed("7", get));
   r["pulls/7"].head.repo = { full_name: "fork/sniffy", private: false };
   assert.equal(resolve(event, "workflow_run", get), null);
+});
+
+test("trusted notifier wakes reconciliation without trusting PR association", () => {
+  const event = {
+    repository: { ...repo, default_branch: "develop" },
+    workflow_run: {
+      id: 31,
+      path: ".github/workflows/website-preview-close.yml",
+      event: "pull_request",
+      repository: repo,
+      head_repository: repo,
+      pull_requests: [],
+    },
+  };
+  const get = () => event.workflow_run;
+  assert.deepEqual(resolve(event, "workflow_run", get), { mode: "reconcile" });
+  event.workflow_run.head_repository = { full_name: "fork/sniffy" };
+  assert.throws(() => resolve(event, "workflow_run", get));
+});
+
+test("inventory paginates, ignores malformed names, and reconciliation fails closed", async () => {
+  const account = "a".repeat(32);
+  const calls = [];
+  const request = async (url, options) => {
+    calls.push([url, options]);
+    const page = Number(new URL(url).searchParams.get("page"));
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        result:
+          page === 1
+            ? [{ name: "pr-7" }, { name: "production" }, { name: "pr-0" }]
+            : [{ preview_name: "pr-8" }],
+        result_info: { page, total_pages: 2 },
+      }),
+    };
+  };
+  assert.deepEqual(await inventoryPreviews(account, "token", request), [
+    "7",
+    "8",
+  ]);
+  assert.equal(calls.length, 2);
+
+  const inventoryOnly = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      success: true,
+      result: [{ name: "pr-7" }, { name: "pr-8" }],
+      result_info: { page: 1, total_pages: 1 },
+    }),
+  });
+  let lookups = 0;
+  const result = await reconcilePreviews({
+    account,
+    token: "token",
+    apply: false,
+    request: inventoryOnly,
+    get: (path) => {
+      lookups++;
+      if (path === "pulls/8") throw new Error("404");
+      return { ...responses()["pulls/7"], state: "closed" };
+    },
+  });
+  assert.deepEqual(result.candidates, ["7"]);
+  assert.equal(result.deleted.length, 0);
+  assert.equal(result.errors.length, 1);
+  assert.equal(lookups, 2);
+});
+
+test("reconciliation retries an absent hinted preview and comment retirement", async () => {
+  const account = "a".repeat(32);
+  let deletes = 0;
+  let retired = 0;
+  const request = async (_url, options) =>
+    options?.method === "DELETE"
+      ? (deletes++,
+        {
+          ok: false,
+          status: 404,
+          json: async () => ({ errors: [{ code: 10025 }] }),
+        })
+      : {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            success: true,
+            result: [],
+            result_info: { page: 1, total_pages: 1 },
+          }),
+        };
+  const closed = { ...responses()["pulls/7"], state: "closed" };
+  const result = await reconcilePreviews({
+    account,
+    token: "token",
+    apply: true,
+    hints: ["7"],
+    request,
+    get: () => closed,
+    retire: () => retired++,
+  });
+  assert.deepEqual(result.deleted, ["7"]);
+  assert.equal(deletes, 2);
+  assert.equal(retired, 1);
 });
 
 test("verification rejects stale tested base, workflow changes, superseded runs and duplicate artifacts", () => {
