@@ -148,20 +148,67 @@ function success(response, body) {
   );
 }
 
+// Only emit fixed operation/check labels, a numeric HTTP status, integer error
+// codes and structural booleans. Never attach a response or an exception cause.
+function cfReadFailure(operation, check, response, body) {
+  const status =
+    Number.isInteger(response?.status) &&
+    response.status >= 100 &&
+    response.status <= 599
+      ? response.status
+      : "none";
+  const errors = Array.isArray(body?.errors);
+  const codes = errors
+    ? body.errors
+        .slice(0, 20)
+        .map((error) => error?.code)
+        .filter(Number.isSafeInteger)
+    : [];
+  const structure = {
+    httpOk: response?.ok === true,
+    envelopeObject:
+      body !== null && typeof body === "object" && !Array.isArray(body),
+    successTrue: body?.success === true,
+    successFalse: body?.success === false,
+    errorsArray: errors,
+    errorsEmpty: errors && body.errors.length === 0,
+    errorsTruncated: errors && body.errors.length > 20,
+    messagesArray: Array.isArray(body?.messages),
+    resultArray: Array.isArray(body?.result),
+    resultInfoObject:
+      body?.result_info !== null &&
+      typeof body?.result_info === "object" &&
+      !Array.isArray(body.result_info),
+  };
+  return `${operation}: ${check} (HTTP status=${status}; Cloudflare error codes=[${codes.join(",")}]; ${JSON.stringify(structure)})`;
+}
+
 async function previewAccount(account, token, subdomain, request = fetch) {
   assert(
     cfId.test(account) && token && /^[a-z0-9-]+$/.test(subdomain),
     "Missing isolated preview credentials",
   );
   const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers`;
-  const read = async (url) => {
-    const response = await request(url, {
-      headers: { Authorization: `Bearer ${token}` },
-      redirect: "error",
-    });
-    return [response, await response.json()];
+  const read = async (url, operation) => {
+    let response;
+    try {
+      response = await request(url, {
+        headers: { Authorization: `Bearer ${token}` },
+        redirect: "error",
+      });
+    } catch {
+      throw new Error(cfReadFailure(operation, "Request failed"));
+    }
+    try {
+      return [response, await response.json()];
+    } catch {
+      throw new Error(cfReadFailure(operation, "Invalid JSON", response));
+    }
   };
-  const [response, body] = await read(`${base}/subdomain`);
+  const [response, body] = await read(
+    `${base}/subdomain`,
+    "worker-subdomain-get-subdomain",
+  );
   assert(
     success(response, body) && body.result?.subdomain === subdomain,
     "Unexpected preview account subdomain",
@@ -186,6 +233,7 @@ export async function inventoryPreviews(
   );
   const [parentResponse, parent] = await read(
     `${accountBase}/workers/${worker}`,
+    "getWorker",
   );
   // Pinned Wrangler's isWorkerNotFoundError recognizes exactly these codes.
   if (absent(parentResponse, parent, [10007, 10090]))
@@ -202,13 +250,18 @@ export async function inventoryPreviews(
     seenNames = new Set(),
     seenSlugs = new Set();
   let total, perPage;
+  const operation = "workers.previews.list";
   for (let page = 1; page <= 100; page++) {
     const [response, body] = await read(
       `${base}?page=${page}&per_page=100&order_by=name&order=asc`,
+      operation,
     );
     assert(
-      success(response, body) && Array.isArray(body.result),
-      "Preview inventory failed",
+      body !== null &&
+        typeof body === "object" &&
+        success(response, body) &&
+        Array.isArray(body.result),
+      cfReadFailure(operation, "Preview inventory failed", response, body),
     );
     const info = body.result_info;
     assert(
@@ -218,7 +271,7 @@ export async function inventoryPreviews(
         info.per_page <= 100 &&
         Number.isSafeInteger(info.total_count) &&
         info.total_count >= 0,
-      "Incomplete preview pagination",
+      cfReadFailure(operation, "Incomplete preview pagination", response, body),
     );
     total ??= info.total_count;
     perPage ??= info.per_page;
@@ -236,7 +289,12 @@ export async function inventoryPreviews(
           (total === 0 && info.total_pages === 1)) &&
         (info.count === undefined || info.count === body.result.length) &&
         body.result.length === expected,
-      "Invalid or incomplete preview pagination",
+      cfReadFailure(
+        operation,
+        "Invalid or incomplete preview pagination",
+        response,
+        body,
+      ),
     );
     for (const item of body.result) {
       assert(

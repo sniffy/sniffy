@@ -269,6 +269,8 @@ function nativeFixture(
     assert(url.startsWith(listBase + "?"));
     const query = new URL(url).searchParams;
     assert.equal(query.get("per_page"), "100");
+    assert.equal(query.get("order_by"), "name");
+    assert.equal(query.get("order"), "asc");
     const page = Number(query.get("page"));
     const result = items.slice((page - 1) * perPage, page * perPage);
     return cfSuccess(result, {
@@ -348,6 +350,135 @@ test("native inventory uses page/count metadata, validates parent and account, f
       differentSlug.request,
     ),
   );
+});
+
+test("native list failures are redacted and fail closed, including on a later page", async () => {
+  const sentinel = "NEVER-LOG-FIXTURE-PAYLOAD";
+  const failure = (status, body) => ({
+    ok: status === 200,
+    status,
+    json: async () => body,
+  });
+  const scenarios = [
+    [
+      () =>
+        failure(403, {
+          success: false,
+          errors: [
+            {
+              code: 10000,
+              message: sentinel,
+              documentation_url: listBase,
+              source: { pointer: account },
+            },
+            { code: "10001" },
+            { code: 1000.5 },
+            { code: 10002 },
+          ],
+          messages: [{ code: 10003, message: "fixture-token" }],
+          result: { id: parentId, name: "pr-7", payload: sentinel },
+        }),
+      /HTTP status=403; Cloudflare error codes=\[10000,10002\].*"successFalse":true/,
+    ],
+    [
+      () => failure(503, { success: true, errors: [], result: [] }),
+      /HTTP status=503.*"httpOk":false/,
+    ],
+    [
+      () =>
+        failure(200, {
+          success: false,
+          errors: [{ code: 10000, message: sentinel }],
+          result: [],
+        }),
+      /HTTP status=200.*"successFalse":true/,
+    ],
+    [
+      () =>
+        failure(200, {
+          success: true,
+          errors: [{ code: 10000, message: sentinel }],
+          result: [],
+        }),
+      /HTTP status=200.*"errorsEmpty":false/,
+    ],
+    [
+      () => failure(200, { success: true, errors: sentinel, result: [] }),
+      /HTTP status=200.*"errorsArray":false/,
+    ],
+    [
+      () =>
+        failure(200, {
+          success: true,
+          errors: [],
+          result: { private: sentinel },
+        }),
+      /HTTP status=200.*"resultArray":false/,
+    ],
+    [() => failure(200, null), /HTTP status=200.*"envelopeObject":false/],
+    [
+      () =>
+        failure(200, {
+          success: true,
+          errors: [],
+          result: [],
+          result_info: sentinel,
+        }),
+      /Incomplete preview pagination.*"resultInfoObject":false/,
+    ],
+    [
+      () => ({
+        ok: false,
+        status: 502,
+        json: async () => {
+          throw new Error(sentinel);
+        },
+      }),
+      /Invalid JSON.*HTTP status=502/,
+    ],
+    [
+      () => {
+        throw new Error(sentinel);
+      },
+      /Request failed.*HTTP status=none/,
+    ],
+  ];
+  for (const [reply, expected] of scenarios) {
+    const fixture = nativeFixture([preview("pr-7", 7), preview("pr-8", 8)], {
+      perPage: 1,
+    });
+    let listCalls = 0;
+    const request = async (url, options) => {
+      if (url.startsWith(listBase + "?") && ++listCalls === 2) return reply();
+      return fixture.request(url, options);
+    };
+    await assert.rejects(
+      discoverPreviews({
+        account,
+        token: "fixture-token",
+        subdomain: "fixture",
+        request,
+        get: () => assert.fail("Incomplete inventory must not consult GitHub"),
+      }),
+      (error) => {
+        assert.match(error.message, /^workers\.previews\.list:/);
+        assert.match(error.message, expected);
+        for (const forbidden of [
+          sentinel,
+          account,
+          parentId,
+          listBase,
+          "fixture-token",
+          "pr-7",
+        ])
+          assert(!error.stack.includes(forbidden));
+        assert.equal(error.cause, undefined);
+        return true;
+      },
+    );
+    assert.equal(listCalls, 2);
+    assert(!fixture.calls.some(([, method]) => method === "DELETE"));
+  }
 });
 
 const oldMarked = {
@@ -860,7 +991,10 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
   let result, result_info;
   if (url === ${JSON.stringify(cfBase + "/subdomain")}) result = {subdomain:'fixture'};
   else if (url === ${JSON.stringify(cfBase + "/workers/sniffy-site-preview")}) result = {name:'sniffy-site-preview',id:${JSON.stringify(parentId)}};
-  else if (url.startsWith(${JSON.stringify(listBase + "?")})) {result=[]; result_info={page:1,per_page:100,count:0,total_count:0,total_pages:0};}
+  else if (url.startsWith(${JSON.stringify(listBase + "?")})) {
+    if (process.env.FIXTURE_LIST_FAILURE) return {ok:false,status:403,json:async()=>({success:false,errors:[{code:10000,message:'NEVER-LOG-FIXTURE-PAYLOAD'}],result:null})};
+    result=[]; result_info={page:1,per_page:100,count:0,total_count:0,total_pages:0};
+  }
   else throw Error('unexpected fixture URL');
   return {ok:true,status:200,json:async()=>({success:true,errors:[],messages:[],result,result_info})};
 };`,
@@ -904,4 +1038,34 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
     { env },
   );
   assert.match(await readFile(outputs, "utf8"), /absent=true\ndeleted=false/);
+  const beforeFailure = await readFile(outputs, "utf8");
+  assert.throws(
+    () =>
+      execFileSync(
+        process.execPath,
+        ["--import", fetchFixture, lifecycle, "discover"],
+        {
+          env: { ...env, FIXTURE_LIST_FAILURE: "1" },
+          stdio: "pipe",
+        },
+      ),
+    (error) => {
+      const stderr = error.stderr.toString();
+      assert.equal(error.status, 1);
+      assert.match(
+        stderr,
+        /workers\.previews\.list: Preview inventory failed.*HTTP status=403; Cloudflare error codes=\[10000\]/,
+      );
+      for (const forbidden of [
+        "NEVER-LOG-FIXTURE-PAYLOAD",
+        account,
+        parentId,
+        listBase,
+        "fixture-token",
+      ])
+        assert(!stderr.includes(forbidden));
+      return true;
+    },
+  );
+  assert.equal(await readFile(outputs, "utf8"), beforeFailure);
 });
