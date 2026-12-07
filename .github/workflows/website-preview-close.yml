@@ -8,8 +8,8 @@ permissions: {}
 
 jobs:
   notify:
-    if: github.event.pull_request.number == 0
+    if: github.event.pull_request.head.repo.full_name == 'sniffy/sniffy'
     runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:
-      - run: echo "This job is intentionally skipped; workflow completion is the notification."
+      - run: echo "Preview reconciliation requested."

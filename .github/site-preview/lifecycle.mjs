@@ -20,7 +20,7 @@ function numeric(value) {
 function sameRepo(pr) {
   return (
     pr?.base?.ref === "develop" &&
-    [pr.head.repo, pr.base.repo].every(
+    [pr.head?.repo, pr.base?.repo].every(
       (r) => r?.full_name === repo && r.private === false,
     )
   );
@@ -51,14 +51,24 @@ export function resolve(event, kind, get = api) {
         trustedRun.id === r.id &&
           trustedRun.path === r.path &&
           trustedRun.event === r.event &&
-          trustedRun.repository?.full_name === repo,
+          trustedRun.repository?.full_name === repo &&
+          trustedRun.head_repository?.full_name === repo &&
+          trustedRun.status === "completed",
         "Notifier identity mismatch",
       );
-      const association = r.pull_requests?.length === 1 && r.pull_requests[0];
-      return association &&
-        /^[1-9][0-9]{0,15}$/.test(String(association.number))
-        ? { mode: "reconcile", pr: String(association.number) }
-        : { mode: "reconcile" };
+      const association =
+        trustedRun.pull_requests?.length === 1 && trustedRun.pull_requests[0];
+      if (association && validId(association.number)) {
+        const pr = numeric(association.number);
+        try {
+          const current = get("pulls/" + pr);
+          if (sameRepo(current) && current.number === Number(pr))
+            return { mode: "cleanup", pr };
+        } catch {
+          // A missing/ambiguous association is never a deletion instruction.
+        }
+      }
+      return { mode: "reconcile" };
     }
     if (
       r.event !== "pull_request" ||
@@ -77,6 +87,11 @@ export function resolve(event, kind, get = api) {
     run = numeric(r.id);
     publish = r.conclusion === "success" && r.run_attempt === 1;
   } else if (kind === "workflow_dispatch") {
+    if (event.inputs.mode === "apply" && event.inputs.pr) {
+      const pr = numeric(event.inputs.pr);
+      if (isClosed(pr, get)) return { mode: "cleanup", pr };
+      return null;
+    }
     if (event.inputs.mode === "inventory" || event.inputs.mode === "apply")
       return {
         mode: "reconcile",
@@ -106,73 +121,195 @@ export function resolve(event, kind, get = api) {
   return { pr, sha, run, mode: publish ? "publish" : "dry-run" };
 }
 
-export async function inventoryPreviews(account, token, request = fetch) {
+function validId(value) {
+  return (
+    /^[1-9][0-9]{0,15}$/.test(String(value)) &&
+    Number.isSafeInteger(Number(value))
+  );
+}
+
+const cfId = /^[0-9a-f]{32}$/;
+
+function absent(response, body, codes) {
+  return (
+    response.status === 404 &&
+    body.success === false &&
+    body.errors?.length === 1 &&
+    codes.includes(body.errors[0].code)
+  );
+}
+
+function success(response, body) {
+  return (
+    response.ok &&
+    body.success === true &&
+    Array.isArray(body.errors) &&
+    body.errors.length === 0
+  );
+}
+
+async function previewAccount(account, token, subdomain, request = fetch) {
   assert(
-    /^[0-9a-f]{32}$/.test(account) && token,
+    cfId.test(account) && token && /^[a-z0-9-]+$/.test(subdomain),
     "Missing isolated preview credentials",
   );
-  const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers/workers/${worker}/previews`;
-  const found = [];
-  let cursor;
-  for (let page = 1; page <= 100; page++) {
-    const query = cursor
-      ? `?per_page=100&cursor=${encodeURIComponent(cursor)}`
-      : `?page=${page}&per_page=100`;
-    const response = await request(base + query, {
+  const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers`;
+  const read = async (url) => {
+    const response = await request(url, {
       headers: { Authorization: `Bearer ${token}` },
       redirect: "error",
     });
-    const body = await response.json();
+    return [response, await response.json()];
+  };
+  const [response, body] = await read(`${base}/subdomain`);
+  assert(
+    success(response, body) && body.result?.subdomain === subdomain,
+    "Unexpected preview account subdomain",
+  );
+  return { base, read };
+}
+
+// Native Workers Preview schema: cloudflare/api-schemas@4f22ea7c0d279a3b0e4903c04b851d383fc10771,
+// workers.previews.list (page/per_page, result array, workers_api-response-collection).
+// Use immutable IDs returned by the fixed, verified parent, not name/slug lookup for deletion.
+export async function inventoryPreviews(
+  account,
+  token,
+  subdomain,
+  request = fetch,
+) {
+  const { base: accountBase, read } = await previewAccount(
+    account,
+    token,
+    subdomain,
+    request,
+  );
+  const [parentResponse, parent] = await read(
+    `${accountBase}/workers/${worker}`,
+  );
+  // Pinned Wrangler's isWorkerNotFoundError recognizes exactly these codes.
+  if (absent(parentResponse, parent, [10007, 10090]))
+    return { previews: new Map() };
+  assert(
+    success(parentResponse, parent) &&
+      parent.result?.name === worker &&
+      cfId.test(parent.result.id),
+    "Unexpected preview Worker",
+  );
+  const base = `${accountBase}/workers/${parent.result.id}/previews`;
+  const previews = new Map();
+  const seenIds = new Set(),
+    seenNames = new Set(),
+    seenSlugs = new Set();
+  let total, perPage;
+  for (let page = 1; page <= 100; page++) {
+    const [response, body] = await read(
+      `${base}?page=${page}&per_page=100&order_by=name&order=asc`,
+    );
     assert(
-      response.ok && body.success === true && Array.isArray(body.result),
+      success(response, body) && Array.isArray(body.result),
       "Preview inventory failed",
     );
-    for (const item of body.result) {
-      const name = item?.name ?? item?.preview_name;
-      if (/^pr-[1-9][0-9]{0,15}$/.test(name || "")) found.push(name.slice(3));
-    }
     const info = body.result_info;
-    assert(info && typeof info === "object", "Incomplete preview pagination");
-    if (Number.isSafeInteger(info.page)) {
-      const totalPages = Number.isSafeInteger(info.total_pages)
-        ? info.total_pages
-        : Math.ceil(info.total_count / info.per_page);
+    assert(
+      info?.page === page &&
+        Number.isSafeInteger(info.per_page) &&
+        info.per_page >= 1 &&
+        info.per_page <= 100 &&
+        Number.isSafeInteger(info.total_count) &&
+        info.total_count >= 0,
+      "Incomplete preview pagination",
+    );
+    total ??= info.total_count;
+    perPage ??= info.per_page;
+    const pages = Math.ceil(total / perPage);
+    const expected = Math.min(
+      perPage,
+      Math.max(0, total - (page - 1) * perPage),
+    );
+    assert(
+      info.total_count === total &&
+        info.per_page === perPage &&
+        pages <= 100 &&
+        (info.total_pages === undefined ||
+          info.total_pages === pages ||
+          (total === 0 && info.total_pages === 1)) &&
+        (info.count === undefined || info.count === body.result.length) &&
+        body.result.length === expected,
+      "Invalid or incomplete preview pagination",
+    );
+    for (const item of body.result) {
       assert(
-        info.page === page &&
-          Number.isSafeInteger(totalPages) &&
-          totalPages >= page &&
-          totalPages <= 100,
-        "Invalid preview pagination",
+        cfId.test(item?.id) &&
+          typeof item.name === "string" &&
+          typeof item.slug === "string" &&
+          !seenIds.has(item.id) &&
+          !seenNames.has(item.name) &&
+          !seenSlugs.has(item.slug),
+        "Ambiguous Preview inventory",
       );
-      if (page === totalPages) return [...new Set(found)];
-    } else {
-      assert(
-        info.cursor === null || typeof info.cursor === "string",
-        "Invalid preview cursor",
-      );
-      if (!info.cursor) return [...new Set(found)];
-      assert(info.cursor !== cursor, "Repeated preview cursor");
-      cursor = info.cursor;
+      seenIds.add(item.id);
+      seenNames.add(item.name);
+      seenSlugs.add(item.slug);
+      // A similarly named/slugged unrelated resource is never a deletion target.
+      if (item.name.startsWith("pr-") && validId(item.name.slice(3))) {
+        assert(item.slug === item.name, "Unexpected Preview slug");
+        previews.set(item.name.slice(3), item.id);
+      }
     }
+    if (page >= pages) return { base, previews };
   }
   throw new Error("Preview inventory exceeds safety bound");
 }
 
-export async function reconcilePreviews({
+export function markedCommentIds(get = api) {
+  const ids = new Set();
+  for (let page = 1; page <= 100; page++) {
+    const batch = get(
+      `issues/comments?per_page=100&page=${page}&sort=created&direction=asc`,
+    );
+    assert(
+      Array.isArray(batch) && batch.length <= 100,
+      "Incomplete GitHub comment inventory",
+    );
+    for (const c of batch) {
+      if (!ownComment([c]) || !c.body.includes("[Latest PR preview]("))
+        continue;
+      const match =
+        /^https:\/\/api\.github\.com\/repos\/sniffy\/sniffy\/issues\/([1-9][0-9]*)$/.exec(
+          c.issue_url,
+        );
+      assert(match && validId(match[1]), "Ambiguous marked comment issue");
+      ids.add(match[1]);
+    }
+    if (batch.length < 100) return [...ids];
+  }
+  throw new Error(
+    "GitHub comment inventory exceeds safety bound; use targeted manual apply",
+  );
+}
+
+export async function discoverPreviews({
   account,
   token,
-  apply,
+  subdomain,
   hints = [],
   request = fetch,
   get = api,
-  retire = () => {},
 }) {
-  const inventory = await inventoryPreviews(account, token, request);
-  const ids = [...new Set([...inventory, ...hints.map(numeric)])];
+  const { previews } = await inventoryPreviews(
+    account,
+    token,
+    subdomain,
+    request,
+  );
+  const marked = markedCommentIds(get);
+  const ids = [
+    ...new Set([...previews.keys(), ...marked, ...hints.map(numeric)]),
+  ];
   const outcome = {
-    inventoried: inventory.length,
+    inventoried: previews.size,
     candidates: [],
-    deleted: [],
     preserved: [],
     errors: [],
   };
@@ -188,32 +325,108 @@ export async function reconcilePreviews({
       outcome.errors.push(`${id}: ambiguous PR identity`);
       continue;
     }
-    if (current.state !== "closed") {
+    if (current.state === "open" && previews.has(id)) {
       outcome.preserved.push(id);
       continue;
     }
-    outcome.candidates.push(id);
-    if (!apply) continue;
-    try {
-      const fresh = get(`pulls/${id}`);
-      if (
-        !sameRepo(fresh) ||
-        fresh.number !== Number(id) ||
-        fresh.state !== "closed"
-      ) {
-        outcome.preserved.push(id);
-        continue;
-      }
-      await deletePreview(id, account, token, request);
-      // Absence is confirmed by an idempotent second delete before links retire.
-      await deletePreview(id, account, token, request);
-      retire(id);
-      outcome.deleted.push(id);
-    } catch (error) {
-      outcome.errors.push(`${id}: cleanup failed`);
-    }
+    if (current.state === "closed" || current.state === "open")
+      outcome.candidates.push(id);
+    else outcome.errors.push(`${id}: unexpected PR state`);
   }
+  assert(
+    outcome.candidates.length <= 256,
+    "Candidate count exceeds matrix bound",
+  );
   return outcome;
+}
+
+// Called only within the same PR's mutation job, after approval and lock acquisition.
+export async function reconcileOne({
+  pr,
+  account,
+  token,
+  subdomain,
+  request = fetch,
+  get = api,
+}) {
+  pr = numeric(pr);
+  const { base, previews } = await inventoryPreviews(
+    account,
+    token,
+    subdomain,
+    request,
+  );
+  const current = get(`pulls/${pr}`);
+  assert(
+    sameRepo(current) && current.number === Number(pr),
+    "Ambiguous PR identity",
+  );
+  assert(["closed", "open"].includes(current.state), "Unexpected PR state");
+  if (!previews.has(pr)) return { absent: true, deleted: false };
+  if (current.state !== "closed") return { absent: false, deleted: false };
+  // This lookup follows complete inventory and immediately precedes mutation.
+  if (!isClosed(pr, get)) return { absent: false, deleted: false };
+  await deletePreview(base, previews.get(pr), token, request);
+  const confirmed = await inventoryPreviews(account, token, subdomain, request);
+  assert(!confirmed.previews.has(pr), "Preview absence not confirmed");
+  return { absent: true, deleted: true };
+}
+
+// A pending same-PR job can be replaced. Every surviving job derives the latest
+// eligible publication from authoritative state, not from its wake-up hint.
+export function selectPublication(pr, get = api) {
+  pr = numeric(pr);
+  const current = get(`pulls/${pr}`);
+  assert(
+    sameRepo(current) && current.number === Number(pr),
+    "Ambiguous PR identity",
+  );
+  if (current.state !== "open") return null;
+  const sha = current.head.sha;
+  assert(shaPattern.test(sha), "Invalid current head");
+  const runs = get(
+    `actions/workflows/pr.yml/runs?event=pull_request&head_sha=${sha}&per_page=100`,
+  );
+  assert(
+    Number.isSafeInteger(runs.total_count) &&
+      runs.total_count <= 100 &&
+      runs.workflow_runs.length === runs.total_count,
+    "Ambiguous run history",
+  );
+  if (!runs.total_count) return null;
+  const run = runs.workflow_runs.reduce((a, b) =>
+    Number(numeric(a.id)) > Number(numeric(b.id)) ? a : b,
+  );
+  const producer = get(`actions/runs/${numeric(run.id)}`);
+  if (
+    producer.status !== "completed" ||
+    producer.conclusion !== "success" ||
+    producer.run_attempt !== 1
+  )
+    return null;
+  if (!postReopen(pr, producer, get)) return null;
+  return { sha, run: numeric(run.id) };
+}
+
+// Do not republish a pre-close run for a reopened PR. Timeline is authoritative.
+function postReopen(pr, producer, get) {
+  let reopened = 0;
+  for (let page = 1; page <= 100; page++) {
+    const events = get(`issues/${pr}/timeline?per_page=100&page=${page}`);
+    assert(
+      Array.isArray(events) && events.length <= 100,
+      "Incomplete PR timeline",
+    );
+    for (const e of events)
+      if (e.event === "reopened") {
+        const time = Date.parse(e.created_at);
+        assert(Number.isFinite(time), "Invalid reopen timestamp");
+        reopened = Math.max(reopened, time);
+      }
+    if (events.length < 100) break;
+    assert(page < 100, "PR timeline exceeds safety bound");
+  }
+  return !reopened || Date.parse(producer.created_at) >= reopened;
 }
 
 export function verifyCurrent(pr, run, sha, trusted, get = api) {
@@ -257,6 +470,7 @@ export function verifyCurrent(pr, run, sha, trusted, get = api) {
     runs.workflow_runs.some((r) => r.id === Number(run)),
     "Run missing from producer history",
   );
+  assert(postReopen(pr, producer, get), "CI predates PR reopen");
   const fresh = get("pulls/" + pr);
   assert(
     sameRepo(fresh) &&
@@ -328,6 +542,20 @@ export function ownComment(comments) {
   return matches[0];
 }
 
+function readOwnComment(pr, get) {
+  const comments = [];
+  for (let page = 1; page <= 100; page++) {
+    const batch = get("issues/" + pr + "/comments?per_page=100&page=" + page);
+    assert(
+      Array.isArray(batch) && batch.length <= 100,
+      "Incomplete comment inventory",
+    );
+    comments.push(...batch);
+    if (batch.length < 100) return ownComment(comments);
+  }
+  throw new Error("Comment inventory too large");
+}
+
 export function comment(
   pr,
   body,
@@ -347,52 +575,44 @@ export function comment(
       { input: JSON.stringify(payload), stdio: ["pipe", "ignore", "ignore"] },
     ).status === 0,
 ) {
-  const comments = [];
-  for (let page = 1; page <= 100; page++) {
-    const batch = get("issues/" + pr + "/comments?per_page=100&page=" + page);
-    comments.push(...batch);
-    if (batch.length < 100) break;
-    assert(page < 100, "Comment inventory too large");
-  }
-  const old = ownComment(comments);
-  if ((!body && !old) || !guard()) return;
+  const old = readOwnComment(pr, get);
+  if (
+    (!body && (!old || old.body === marker + "\n" + retiredMessage)) ||
+    !guard()
+  )
+    return;
   const path = old ? "comments/" + numeric(old.id) : pr + "/comments";
   assert(
     write(path, old ? "PATCH" : "POST", {
-      body:
-        marker +
-        "\n" +
-        (body ||
-          "Website preview removed. A reopened PR needs fresh successful CI."),
+      body: marker + "\n" + (body || retiredMessage),
     }),
     "Could not update preview comment",
   );
 }
 
-export async function deletePreview(pr, account, token, request = fetch) {
+const retiredMessage =
+  "Website preview removed. A reopened PR needs fresh successful CI.";
+
+export async function deletePreview(base, id, token, request = fetch) {
   assert(
-    /^[0-9a-f]{32}$/.test(account) && token,
-    "Missing isolated preview credentials",
+    /^https:\/\/api\.cloudflare\.com\/client\/v4\/accounts\/[0-9a-f]{32}\/workers\/workers\/[0-9a-f]{32}\/previews$/.test(
+      base,
+    ) &&
+      cfId.test(id) &&
+      token,
+    "Invalid verified Preview identity",
   );
-  const url =
-    "https://api.cloudflare.com/client/v4/accounts/" +
-    account +
-    "/workers/workers/" +
-    worker +
-    "/previews/pr-" +
-    numeric(pr);
+  const url = `${base}/${id}`;
   const response = await request(url, {
     method: "DELETE",
     headers: { Authorization: "Bearer " + token },
     redirect: "error",
   });
   const result = await response.json();
-  if (response.ok && result.success === true) return;
+  if (success(response, result)) return;
   // Wrangler 4.171.0 uses 10025 for a missing Preview.
   assert(
-    response.status === 404 &&
-      result.errors?.length === 1 &&
-      [10025, 10007, 10090].includes(result.errors[0].code),
+    absent(response, result, [10025, 10007, 10090]),
     "Preview deletion failed",
   );
 }
@@ -413,35 +633,69 @@ if (import.meta.main) {
       JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH)),
       process.env.GITHUB_EVENT_NAME,
     );
-    if (result) output(result);
+    if (result)
+      output({
+        ...result,
+        ...(result.pr ? { prs: JSON.stringify([result.pr]) } : {}),
+      });
   } else if (command === "verify") {
     const a = verifyCurrent(pr, run, sha, trusted);
     output({ artifact: a.id, digest: a.digest });
-  } else if (command === "closed") {
-    output({ closed: isClosed(pr) });
-  } else if (command === "delete") {
-    await deletePreview(
-      pr,
+  } else if (command === "select") {
+    const selected = selectPublication(pr);
+    if (selected) {
+      const old =
+        process.env.PRESERVED === "true" ? readOwnComment(pr, api) : null;
+      if (
+        !old?.body.startsWith(
+          `${marker}\nWebsite preview for ${selected.sha}\n`,
+        ) ||
+        !old.body.includes(
+          `[Validated CI run](https://github.com/${repo}/actions/runs/${selected.run})`,
+        )
+      )
+        output(selected);
+    }
+  } else if (command === "state") {
+    const current = api("pulls/" + numeric(pr));
+    assert(
+      sameRepo(current) &&
+        current.number === Number(pr) &&
+        ["open", "closed"].includes(current.state),
+      "Ambiguous PR identity or state",
+    );
+    output({ state: current.state });
+  } else if (command === "account") {
+    await previewAccount(
       process.env.CLOUDFLARE_ACCOUNT_ID,
       process.env.CLOUDFLARE_API_TOKEN,
+      process.env.CF_PREVIEW_SUBDOMAIN,
     );
-  } else if (command === "reconcile") {
-    const result = await reconcilePreviews({
+  } else if (command === "reconcile-one") {
+    const result = await reconcileOne({
+      pr,
       account: process.env.CLOUDFLARE_ACCOUNT_ID,
       token: process.env.CLOUDFLARE_API_TOKEN,
-      apply: process.env.APPLY === "true",
+      subdomain: process.env.CF_PREVIEW_SUBDOMAIN,
+    });
+    output(result);
+    appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      `PR ${pr}: ${result.deleted ? "Deleted; absence confirmed" : result.absent ? "Already absent" : "Preserved"}\n`,
+    );
+  } else if (command === "discover") {
+    const result = await discoverPreviews({
+      account: process.env.CLOUDFLARE_ACCOUNT_ID,
+      token: process.env.CLOUDFLARE_API_TOKEN,
+      subdomain: process.env.CF_PREVIEW_SUBDOMAIN,
       hints: process.env.PR ? [process.env.PR] : [],
-      retire: (id) =>
-        comment(id, null, () => {
-          const current = api("pulls/" + id);
-          return sameRepo(current) && current.state === "closed";
-        }),
     });
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `## Preview reconciliation\n\n- Inventory: ${result.inventoried}\n- Candidates: ${result.candidates.join(", ") || "none"}\n- Preserved: ${result.preserved.join(", ") || "none"}\n- Deleted: ${result.deleted.join(", ") || "none"}\n- Errors: ${result.errors.join("; ") || "none"}\n`,
+      `## Preview reconciliation\n\n- Inventory: ${result.inventoried}\n- Candidates: ${result.candidates.join(", ") || "none"}\n- Preserved: ${result.preserved.join(", ") || "none"}\n- Errors: ${result.errors.join("; ") || "none"}\n`,
     );
     assert(result.errors.length === 0, "Reconciliation completed with errors");
+    output({ prs: JSON.stringify(result.candidates) });
   } else if (command === "urls") {
     const records = readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, "utf8")
       .trim()
@@ -505,6 +759,9 @@ if (import.meta.main) {
   } else if (command === "retire-comment") {
     // Deletion already succeeded. Even if reopened mid-delete, retire the dead links.
     // Publication cannot run concurrently with this comment job.
-    comment(pr, null, () => sameRepo(api("pulls/" + numeric(pr))));
+    comment(pr, null, () => {
+      const current = api("pulls/" + numeric(pr));
+      return sameRepo(current) && current.number === Number(pr);
+    });
   } else throw new Error("Unknown command");
 }
