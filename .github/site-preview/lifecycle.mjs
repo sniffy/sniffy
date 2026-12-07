@@ -338,7 +338,14 @@ export async function inventoryPreviews(
     assert(
       body !== null &&
         typeof body === "object" &&
-        success(response, body) &&
+        !Array.isArray(body) &&
+        (success(response, body) ||
+          // List Previews returned explicit null/null metadata in a successful
+          // live response (run 47809624401), unlike the published array schema.
+          (response.ok &&
+            ownField(body, "success") === true &&
+            ownField(body, "errors") === null &&
+            ownField(body, "messages") === null)) &&
         Array.isArray(body.result),
       cfReadFailure(
         operation,
