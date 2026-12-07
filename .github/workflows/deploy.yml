@@ -17,6 +17,8 @@ permissions:
   contents: read
 env:
   MAVEN_OPTS: -Dkotlin.environment.keepalive=true
+  # Keep the existing Wagon HTTP settings effective with Maven 3.9 and newer.
+  MAVEN_ARGS: -Dmaven.resolver.transport=wagon
 jobs:
   smoke-test:
     runs-on: ${{ matrix.os }}
@@ -38,10 +40,8 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -109,10 +109,8 @@ jobs:
         with:
           java-version: 11
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -158,10 +156,8 @@ jobs:
           echo "JAVA_HOME=${{ github.workspace }}/ibmjdk" >> "$GITHUB_ENV"
           ${JAVA_HOME}/bin/java -version
         shell: bash
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -208,10 +204,8 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -270,10 +264,8 @@ jobs:
         with:
           java-version: 17
           distribution: 'temurin'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        run: mvn --version
       - name: Cache Maven packages
         uses: actions/cache@v6
         with:
@@ -331,10 +323,16 @@ jobs:
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
-        with:
-          maven-version: 3.8.6
+      - name: Maven version
+        shell: bash
+        run: |
+          version=$(mvn --batch-mode --version)
+          printf '%s\n' "$version"
+          # Review a new major/minor Maven version before using it to publish.
+          if [[ $version != "Apache Maven 3.9."* ]]; then
+            echo "::error::Publishing requires runner-provided Maven 3.9.x; review the runner image change."
+            exit 1
+          fi
       - name: Import GPG key
         id: import_gpg
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
