@@ -1,38 +1,39 @@
 var SniffyProfiler = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	//#region \0rolldown/runtime.js
+	// \0rolldown/runtime.js
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) __defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
-		if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-		return target;
+		if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
-		if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
-			if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-				get: ((k) => from[k]).bind(null, key),
-				enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-			});
+		if (from && typeof from === "object" || typeof from === "function") {
+			for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
+				__defProp(to, key, {
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
+				});
+			}
 		}
 		return to;
 	};
-	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
+	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-	//#endregion
-	//#region node_modules/scheduler/cjs/scheduler.production.js
+	// node_modules/scheduler/cjs/scheduler.production.js
 	/**
 	* @license React
 	* scheduler.production.js
@@ -253,7 +254,7 @@ var SniffyProfiler = (function(exports) {
 					timeout = 250;
 					break;
 				case 5:
-					timeout = 1073741823;
+					timeout = 0x3fffffff;
 					break;
 				case 4:
 					timeout = 1e4;
@@ -286,13 +287,11 @@ var SniffyProfiler = (function(exports) {
 			};
 		};
 	}));
-	//#endregion
-	//#region node_modules/scheduler/index.js
+	// node_modules/scheduler/index.js
 	var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_scheduler_production();
 	}));
-	//#endregion
-	//#region node_modules/react/cjs/react.production.js
+	// node_modules/react/cjs/react.production.js
 	/**
 	* @license React
 	* react.production.js
@@ -667,13 +666,11 @@ var SniffyProfiler = (function(exports) {
 		};
 		exports.version = "19.2.8";
 	}));
-	//#endregion
-	//#region node_modules/react/index.js
+	// node_modules/react/index.js
 	var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_production();
 	}));
-	//#endregion
-	//#region node_modules/react-dom/cjs/react-dom.production.js
+	// node_modules/react-dom/cjs/react-dom.production.js
 	/**
 	* @license React
 	* react-dom.production.js
@@ -814,8 +811,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		exports.version = "19.2.8";
 	}));
-	//#endregion
-	//#region node_modules/react-dom/index.js
+	// node_modules/react-dom/index.js
 	var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		function checkDCE() {
 			if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -828,8 +824,7 @@ var SniffyProfiler = (function(exports) {
 		checkDCE();
 		module.exports = require_react_dom_production();
 	}));
-	//#endregion
-	//#region node_modules/react-dom/cjs/react-dom-client.production.js
+	// node_modules/react-dom/cjs/react-dom-client.production.js
 	/**
 	* @license React
 	* react-dom-client.production.js
@@ -1251,10 +1246,10 @@ var SniffyProfiler = (function(exports) {
 				case 16777216:
 				case 33554432: return lanes & 62914560;
 				case 67108864: return 67108864;
-				case 134217728: return 134217728;
+				case 0x8000000: return 0x8000000;
 				case 268435456: return 268435456;
 				case 536870912: return 536870912;
-				case 1073741824: return 0;
+				case 0x40000000: return 0;
 				default: return lanes;
 			}
 		}
@@ -1263,7 +1258,7 @@ var SniffyProfiler = (function(exports) {
 			if (0 === pendingLanes) return 0;
 			var nextLanes = 0, suspendedLanes = root.suspendedLanes, pingedLanes = root.pingedLanes;
 			root = root.warmLanes;
-			var nonIdlePendingLanes = pendingLanes & 134217727;
+			var nonIdlePendingLanes = pendingLanes & 0x7ffffff;
 			0 !== nonIdlePendingLanes ? (pendingLanes = nonIdlePendingLanes & ~suspendedLanes, 0 !== pendingLanes ? nextLanes = getHighestPriorityLanes(pendingLanes) : (pingedLanes &= nonIdlePendingLanes, 0 !== pingedLanes ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = nonIdlePendingLanes & ~root, 0 !== rootHasPendingCommit && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))))) : (nonIdlePendingLanes = pendingLanes & ~suspendedLanes, 0 !== nonIdlePendingLanes ? nextLanes = getHighestPriorityLanes(nonIdlePendingLanes) : 0 !== pingedLanes ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = pendingLanes & ~root, 0 !== rootHasPendingCommit && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))));
 			return 0 === nextLanes ? 0 : 0 !== wipLanes && wipLanes !== nextLanes && 0 === (wipLanes & suspendedLanes) && (suspendedLanes = nextLanes & -nextLanes, rootHasPendingCommit = wipLanes & -wipLanes, suspendedLanes >= rootHasPendingCommit || 32 === suspendedLanes && 0 !== (rootHasPendingCommit & 4194048)) ? wipLanes : nextLanes;
 		}
@@ -1299,10 +1294,10 @@ var SniffyProfiler = (function(exports) {
 				case 16777216:
 				case 33554432: return -1;
 				case 67108864:
-				case 134217728:
+				case 0x8000000:
 				case 268435456:
 				case 536870912:
-				case 1073741824: return -1;
+				case 0x40000000: return -1;
 				default: return -1;
 			}
 		}
@@ -1350,7 +1345,7 @@ var SniffyProfiler = (function(exports) {
 			root.suspendedLanes &= ~spawnedLane;
 			var spawnedLaneIndex = 31 - clz32(spawnedLane);
 			root.entangledLanes |= spawnedLane;
-			root.entanglements[spawnedLaneIndex] = root.entanglements[spawnedLaneIndex] | 1073741824 | entangledLanes & 261930;
+			root.entanglements[spawnedLaneIndex] = root.entanglements[spawnedLaneIndex] | 0x40000000 | entangledLanes & 261930;
 		}
 		function markRootEntangled(root, entangledLanes) {
 			var rootEntangledLanes = root.entangledLanes |= entangledLanes;
@@ -1397,7 +1392,7 @@ var SniffyProfiler = (function(exports) {
 					lane = 128;
 					break;
 				case 268435456:
-					lane = 134217728;
+					lane = 0x8000000;
 					break;
 				default: lane = 0;
 			}
@@ -1405,7 +1400,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function lanesToEventPriority(lanes) {
 			lanes &= -lanes;
-			return 2 < lanes ? 8 < lanes ? 0 !== (lanes & 134217727) ? 32 : 268435456 : 8 : 2;
+			return 2 < lanes ? 8 < lanes ? 0 !== (lanes & 0x7ffffff) ? 32 : 268435456 : 8 : 2;
 		}
 		function resolveUpdatePriority() {
 			var updatePriority = ReactDOMSharedInternals.p;
@@ -3045,8 +3040,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function resolveLazy(lazyType) {
 			try {
-				var init = lazyType._init;
-				return init(lazyType._payload);
+				return (0, lazyType._init)(lazyType._payload);
 			} catch (x) {
 				if (null !== x && "object" === typeof x && "function" === typeof x.then) throw suspendedThenable = x, SuspenseException;
 				throw x;
@@ -4212,7 +4206,7 @@ var SniffyProfiler = (function(exports) {
 			return prevState;
 		}
 		function mountDeferredValueImpl(hook, value, initialValue) {
-			if (void 0 === initialValue || 0 !== (renderLanes & 1073741824) && 0 === (workInProgressRootRenderLanes & 261930)) return hook.memoizedState = value;
+			if (void 0 === initialValue || 0 !== (renderLanes & 0x40000000) && 0 === (workInProgressRootRenderLanes & 261930)) return hook.memoizedState = value;
 			hook.memoizedState = initialValue;
 			hook = requestDeferredLane();
 			currentlyRenderingFiber.lanes |= hook;
@@ -4222,7 +4216,7 @@ var SniffyProfiler = (function(exports) {
 		function updateDeferredValueImpl(hook, prevValue, value, initialValue) {
 			if (objectIs(value, prevValue)) return value;
 			if (null !== currentTreeHiddenStackCursor.current) return hook = mountDeferredValueImpl(hook, value, initialValue), objectIs(hook, prevValue) || (didReceiveUpdate = !0), hook;
-			if (0 === (renderLanes & 42) || 0 !== (renderLanes & 1073741824) && 0 === (workInProgressRootRenderLanes & 261930)) return didReceiveUpdate = !0, hook.memoizedState = value;
+			if (0 === (renderLanes & 42) || 0 !== (renderLanes & 0x40000000) && 0 === (workInProgressRootRenderLanes & 261930)) return didReceiveUpdate = !0, hook.memoizedState = value;
 			hook = requestDeferredLane();
 			currentlyRenderingFiber.lanes |= hook;
 			workInProgressRootSkippedLanes |= hook;
@@ -4252,8 +4246,7 @@ var SniffyProfiler = (function(exports) {
 		function noop() {}
 		function startHostTransition(formFiber, pendingState, action, formData) {
 			if (5 !== formFiber.tag) throw Error(formatProdErrorMessage(476));
-			var queue = ensureFormComponentIsStateful(formFiber).queue;
-			startTransition(formFiber, queue, pendingState, sharedNotPendingObject, null === action ? noop : function() {
+			startTransition(formFiber, ensureFormComponentIsStateful(formFiber).queue, pendingState, sharedNotPendingObject, null === action ? noop : function() {
 				requestFormReset$1(formFiber);
 				return action(formData);
 			});
@@ -4708,8 +4701,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function logUncaughtError(root, errorInfo) {
 			try {
-				var onUncaughtError = root.onUncaughtError;
-				onUncaughtError(errorInfo.value, { componentStack: errorInfo.stack });
+				(0, root.onUncaughtError)(errorInfo.value, { componentStack: errorInfo.stack });
 			} catch (e$74) {
 				setTimeout(function() {
 					throw e$74;
@@ -4718,8 +4710,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function logCaughtError(root, boundary, errorInfo) {
 			try {
-				var onCaughtError = root.onCaughtError;
-				onCaughtError(errorInfo.value, {
+				(0, root.onCaughtError)(errorInfo.value, {
 					componentStack: errorInfo.stack,
 					errorBoundary: 1 === boundary.tag ? boundary.stateNode : null
 				});
@@ -6995,7 +6986,7 @@ var SniffyProfiler = (function(exports) {
 		var workInProgressRootDidIncludeRecursiveRenderUpdate = !1;
 		var globalMostRecentFallbackTime = 0;
 		var globalMostRecentTransitionTime = 0;
-		var workInProgressRootRenderTargetTime = Infinity;
+		var workInProgressRootRenderTargetTime = 1e400;
 		var workInProgressTransitions = null;
 		var legacyErrorBoundariesThatAlreadyFailed = null;
 		var pendingEffectsStatus = 0;
@@ -7235,7 +7226,7 @@ var SniffyProfiler = (function(exports) {
 		function renderDidSuspendDelayIfPossible() {
 			workInProgressRootExitStatus = 4;
 			workInProgressRootDidSkipSuspendedSiblings || (workInProgressRootRenderLanes & 4194048) !== workInProgressRootRenderLanes && null !== suspenseHandlerStackCursor.current || (workInProgressRootIsPrerendering = !0);
-			0 === (workInProgressRootSkippedLanes & 134217727) && 0 === (workInProgressRootInterleavedUpdatedLanes & 134217727) || null === workInProgressRoot || markRootSuspended(workInProgressRoot, workInProgressRootRenderLanes, workInProgressDeferredLane, !1);
+			0 === (workInProgressRootSkippedLanes & 0x7ffffff) && 0 === (workInProgressRootInterleavedUpdatedLanes & 0x7ffffff) || null === workInProgressRoot || markRootSuspended(workInProgressRoot, workInProgressRootRenderLanes, workInProgressDeferredLane, !1);
 		}
 		function renderRootSync(root, lanes, shouldYieldForPrerendering) {
 			var prevExecutionContext = executionContext;
@@ -7761,7 +7752,7 @@ var SniffyProfiler = (function(exports) {
 								var suspendedLanes = root$170.suspendedLanes, pingedLanes = root$170.pingedLanes;
 								JSCompiler_inline_result = (1 << 31 - clz32(42 | syncTransitionLanes) + 1) - 1;
 								JSCompiler_inline_result &= pendingLanes & ~(suspendedLanes & ~pingedLanes);
-								JSCompiler_inline_result = JSCompiler_inline_result & 201326741 ? JSCompiler_inline_result & 201326741 | 1 : JSCompiler_inline_result ? JSCompiler_inline_result | 2 : 0;
+								JSCompiler_inline_result = JSCompiler_inline_result & 0xc000095 ? JSCompiler_inline_result & 0xc000095 | 1 : JSCompiler_inline_result ? JSCompiler_inline_result | 2 : 0;
 							}
 							0 !== JSCompiler_inline_result && (didPerformSomeWork = !0, performSyncWorkOnRoot(root$170, JSCompiler_inline_result));
 						} else JSCompiler_inline_result = workInProgressRootRenderLanes, JSCompiler_inline_result = getNextLanes(root$170, root$170 === workInProgressRoot ? JSCompiler_inline_result : 0, null !== root$170.cancelPendingCommit || -1 !== root$170.timeoutHandle), 0 === (JSCompiler_inline_result & 3) || checkIfRootIsPrerendering(root$170, JSCompiler_inline_result) || (didPerformSomeWork = !0, performSyncWorkOnRoot(root$170, JSCompiler_inline_result));
@@ -10045,8 +10036,7 @@ var SniffyProfiler = (function(exports) {
 		ReactDOMHydrationRoot.prototype.render = ReactDOMRoot.prototype.render = function(children) {
 			var root = this._internalRoot;
 			if (null === root) throw Error(formatProdErrorMessage(409));
-			var current = root.current;
-			updateContainerImpl(current, requestUpdateLane(), children, root, null, null);
+			updateContainerImpl(root.current, requestUpdateLane(), children, root, null, null);
 		};
 		ReactDOMHydrationRoot.prototype.unmount = ReactDOMRoot.prototype.unmount = function() {
 			var root = this._internalRoot;
@@ -10111,8 +10101,7 @@ var SniffyProfiler = (function(exports) {
 			return new ReactDOMRoot(options);
 		};
 	}));
-	//#endregion
-	//#region apps/profiler/src/styles.css?inline
+	// apps/profiler/src/styles.css?inline
 	var import_client = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		function checkDCE() {
 			if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10126,8 +10115,7 @@ var SniffyProfiler = (function(exports) {
 		module.exports = require_react_dom_client_production();
 	})))();
 	var styles_default = "/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */\n@layer properties {\n  @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {\n    *, :before, :after, ::backdrop {\n      --tw-space-y-reverse: 0;\n      --tw-border-style: solid;\n      --tw-font-weight: initial;\n      --tw-tracking: initial;\n      --tw-shadow: 0 0 #0000;\n      --tw-shadow-color: initial;\n      --tw-shadow-alpha: 100%;\n      --tw-inset-shadow: 0 0 #0000;\n      --tw-inset-shadow-color: initial;\n      --tw-inset-shadow-alpha: 100%;\n      --tw-ring-color: initial;\n      --tw-ring-shadow: 0 0 #0000;\n      --tw-inset-ring-color: initial;\n      --tw-inset-ring-shadow: 0 0 #0000;\n      --tw-ring-inset: initial;\n      --tw-ring-offset-width: 0px;\n      --tw-ring-offset-color: #fff;\n      --tw-ring-offset-shadow: 0 0 #0000;\n      --tw-blur: initial;\n      --tw-brightness: initial;\n      --tw-contrast: initial;\n      --tw-grayscale: initial;\n      --tw-hue-rotate: initial;\n      --tw-invert: initial;\n      --tw-opacity: initial;\n      --tw-saturate: initial;\n      --tw-sepia: initial;\n      --tw-drop-shadow: initial;\n      --tw-drop-shadow-color: initial;\n      --tw-drop-shadow-alpha: 100%;\n      --tw-drop-shadow-size: initial;\n      --tw-outline-style: solid;\n    }\n  }\n}\n\n@layer theme {\n  :root, :host {\n    --spacing: .25rem;\n    --container-2xl: 42rem;\n    --container-3xl: 48rem;\n    --container-6xl: 72rem;\n    --text-xs: .75rem;\n    --text-xs--line-height: calc(1 / .75);\n    --text-sm: .875rem;\n    --text-sm--line-height: calc(1.25 / .875);\n    --text-base: 1rem;\n    --text-base--line-height: calc(1.5 / 1);\n    --text-2xl: 1.5rem;\n    --text-2xl--line-height: calc(2 / 1.5);\n    --font-weight-medium: 500;\n    --font-weight-semibold: 600;\n    --tracking-wide: .025em;\n    --animate-spin: spin 1s linear infinite;\n    --default-transition-duration: .15s;\n    --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);\n    --default-font-family: var(--sniffy-font-sans);\n    --default-mono-font-family: var(--sniffy-font-mono);\n  }\n}\n\n@layer base {\n  *, :after, :before, ::backdrop {\n    box-sizing: border-box;\n    border: 0 solid;\n    margin: 0;\n    padding: 0;\n  }\n\n  ::file-selector-button {\n    box-sizing: border-box;\n    border: 0 solid;\n    margin: 0;\n    padding: 0;\n  }\n\n  html, :host {\n    -webkit-text-size-adjust: 100%;\n    tab-size: 4;\n    line-height: 1.5;\n    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");\n    font-feature-settings: var(--default-font-feature-settings, normal);\n    font-variation-settings: var(--default-font-variation-settings, normal);\n    -webkit-tap-highlight-color: transparent;\n  }\n\n  hr {\n    height: 0;\n    color: inherit;\n    border-top-width: 1px;\n  }\n\n  abbr:where([title]) {\n    -webkit-text-decoration: underline dotted;\n    text-decoration: underline dotted;\n  }\n\n  h1, h2, h3, h4, h5, h6 {\n    font-size: inherit;\n    font-weight: inherit;\n  }\n\n  a {\n    color: inherit;\n    -webkit-text-decoration: inherit;\n    -webkit-text-decoration: inherit;\n    -webkit-text-decoration: inherit;\n    text-decoration: inherit;\n  }\n\n  b, strong {\n    font-weight: bolder;\n  }\n\n  code, kbd, samp, pre {\n    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);\n    font-feature-settings: var(--default-mono-font-feature-settings, normal);\n    font-variation-settings: var(--default-mono-font-variation-settings, normal);\n    font-size: 1em;\n  }\n\n  small {\n    font-size: 80%;\n  }\n\n  sub, sup {\n    vertical-align: baseline;\n    font-size: 75%;\n    line-height: 0;\n    position: relative;\n  }\n\n  sub {\n    bottom: -.25em;\n  }\n\n  sup {\n    top: -.5em;\n  }\n\n  table {\n    text-indent: 0;\n    border-color: inherit;\n    border-collapse: collapse;\n  }\n\n  :-moz-focusring:where(:not(iframe)) {\n    outline: auto;\n  }\n\n  progress {\n    vertical-align: baseline;\n  }\n\n  summary {\n    display: list-item;\n  }\n\n  ol, ul, menu {\n    list-style: none;\n  }\n\n  img, svg, video, canvas, audio, iframe, embed, object {\n    vertical-align: middle;\n    display: block;\n  }\n\n  img, video {\n    max-width: 100%;\n    height: auto;\n  }\n\n  button, input, select, optgroup, textarea {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    opacity: 1;\n    background-color: #0000;\n    border-radius: 0;\n  }\n\n  ::file-selector-button {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    opacity: 1;\n    background-color: #0000;\n    border-radius: 0;\n  }\n\n  :where(select:is([multiple], [size])) optgroup {\n    font-weight: bolder;\n  }\n\n  :where(select:is([multiple], [size])) optgroup option {\n    padding-inline-start: 20px;\n  }\n\n  ::file-selector-button {\n    margin-inline-end: 4px;\n  }\n\n  ::placeholder {\n    opacity: 1;\n  }\n\n  @supports (not ((-webkit-appearance: -apple-pay-button))) or (contain-intrinsic-size: 1px) {\n    ::placeholder {\n      color: currentColor;\n    }\n\n    @supports (color: color-mix(in lab, red, red)) {\n      ::placeholder {\n        color: color-mix(in oklab, currentcolor 50%, transparent);\n      }\n    }\n  }\n\n  textarea {\n    resize: vertical;\n  }\n\n  ::-webkit-search-decoration {\n    -webkit-appearance: none;\n  }\n\n  ::-webkit-date-and-time-value {\n    min-height: 1lh;\n    text-align: inherit;\n  }\n\n  ::-webkit-datetime-edit {\n    display: inline-flex;\n  }\n\n  ::-webkit-datetime-edit-fields-wrapper {\n    padding: 0;\n  }\n\n  ::-webkit-datetime-edit {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-year-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-month-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-day-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-hour-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-minute-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-second-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-millisecond-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-meridiem-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-calendar-picker-indicator {\n    line-height: 1;\n  }\n\n  :-moz-ui-invalid {\n    box-shadow: none;\n  }\n\n  button, input:where([type=\"button\"], [type=\"reset\"], [type=\"submit\"]) {\n    appearance: button;\n  }\n\n  ::file-selector-button {\n    appearance: button;\n  }\n\n  ::-webkit-inner-spin-button {\n    height: auto;\n  }\n\n  ::-webkit-outer-spin-button {\n    height: auto;\n  }\n\n  [hidden]:where(:not([hidden=\"until-found\"])) {\n    display: none !important;\n  }\n}\n\n@layer components;\n\n@layer utilities {\n  .collapse {\n    visibility: collapse;\n  }\n\n  .invisible {\n    visibility: hidden;\n  }\n\n  .visible {\n    visibility: visible;\n  }\n\n  .absolute {\n    position: absolute;\n  }\n\n  .fixed {\n    position: fixed;\n  }\n\n  .relative {\n    position: relative;\n  }\n\n  .static {\n    position: static;\n  }\n\n  .inset-0 {\n    inset: 0;\n  }\n\n  .z-50 {\n    z-index: 50;\n  }\n\n  .container {\n    width: 100%;\n  }\n\n  @media (min-width: 40rem) {\n    .container {\n      max-width: 40rem;\n    }\n  }\n\n  @media (min-width: 48rem) {\n    .container {\n      max-width: 48rem;\n    }\n  }\n\n  @media (min-width: 64rem) {\n    .container {\n      max-width: 64rem;\n    }\n  }\n\n  @media (min-width: 80rem) {\n    .container {\n      max-width: 80rem;\n    }\n  }\n\n  @media (min-width: 96rem) {\n    .container {\n      max-width: 96rem;\n    }\n  }\n\n  .m-4 {\n    margin: calc(var(--spacing) * 4);\n  }\n\n  .mx-3 {\n    margin-inline: calc(var(--spacing) * 3);\n  }\n\n  .mx-auto {\n    margin-inline: auto;\n  }\n\n  .my-2 {\n    margin-block: calc(var(--spacing) * 2);\n  }\n\n  .mt-3 {\n    margin-top: calc(var(--spacing) * 3);\n  }\n\n  .mt-8 {\n    margin-top: calc(var(--spacing) * 8);\n  }\n\n  .mr-auto {\n    margin-right: auto;\n  }\n\n  .mb-4 {\n    margin-bottom: calc(var(--spacing) * 4);\n  }\n\n  .mb-6 {\n    margin-bottom: calc(var(--spacing) * 6);\n  }\n\n  .mb-8 {\n    margin-bottom: calc(var(--spacing) * 8);\n  }\n\n  .block {\n    display: block;\n  }\n\n  .contents {\n    display: contents;\n  }\n\n  .flex {\n    display: flex;\n  }\n\n  .grid {\n    display: grid;\n  }\n\n  .hidden {\n    display: none;\n  }\n\n  .inline {\n    display: inline;\n  }\n\n  .inline-flex {\n    display: inline-flex;\n  }\n\n  .table {\n    display: table;\n  }\n\n  .size-8 {\n    width: calc(var(--spacing) * 8);\n    height: calc(var(--spacing) * 8);\n  }\n\n  .size-9 {\n    width: calc(var(--spacing) * 9);\n    height: calc(var(--spacing) * 9);\n  }\n\n  .size-10 {\n    width: calc(var(--spacing) * 10);\n    height: calc(var(--spacing) * 10);\n  }\n\n  .size-12 {\n    width: calc(var(--spacing) * 12);\n    height: calc(var(--spacing) * 12);\n  }\n\n  .h-6 {\n    height: calc(var(--spacing) * 6);\n  }\n\n  .min-h-0 {\n    min-height: 0;\n  }\n\n  .min-h-9 {\n    min-height: calc(var(--spacing) * 9);\n  }\n\n  .min-h-screen {\n    min-height: 100vh;\n  }\n\n  .w-9 {\n    width: calc(var(--spacing) * 9);\n  }\n\n  .w-14 {\n    width: calc(var(--spacing) * 14);\n  }\n\n  .w-20 {\n    width: calc(var(--spacing) * 20);\n  }\n\n  .w-28 {\n    width: calc(var(--spacing) * 28);\n  }\n\n  .w-36 {\n    width: calc(var(--spacing) * 36);\n  }\n\n  .w-40 {\n    width: calc(var(--spacing) * 40);\n  }\n\n  .w-52 {\n    width: calc(var(--spacing) * 52);\n  }\n\n  .w-64 {\n    width: calc(var(--spacing) * 64);\n  }\n\n  .w-full {\n    width: 100%;\n  }\n\n  .max-w-2xl {\n    max-width: var(--container-2xl);\n  }\n\n  .max-w-3xl {\n    max-width: var(--container-3xl);\n  }\n\n  .max-w-6xl {\n    max-width: var(--container-6xl);\n  }\n\n  .max-w-full {\n    max-width: 100%;\n  }\n\n  .min-w-0 {\n    min-width: 0;\n  }\n\n  .min-w-16 {\n    min-width: calc(var(--spacing) * 16);\n  }\n\n  .min-w-52 {\n    min-width: calc(var(--spacing) * 52);\n  }\n\n  .min-w-64 {\n    min-width: calc(var(--spacing) * 64);\n  }\n\n  .flex-1 {\n    flex: 1;\n  }\n\n  .shrink-0 {\n    flex-shrink: 0;\n  }\n\n  .border-collapse {\n    border-collapse: collapse;\n  }\n\n  .grid-cols-4 {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n\n  .flex-col {\n    flex-direction: column;\n  }\n\n  .flex-wrap {\n    flex-wrap: wrap;\n  }\n\n  .place-items-center {\n    place-items: center;\n  }\n\n  .items-center {\n    align-items: center;\n  }\n\n  .items-end {\n    align-items: flex-end;\n  }\n\n  .items-stretch {\n    align-items: stretch;\n  }\n\n  .justify-between {\n    justify-content: space-between;\n  }\n\n  .justify-center {\n    justify-content: center;\n  }\n\n  .gap-0\\.5 {\n    gap: calc(var(--spacing) * .5);\n  }\n\n  .gap-1\\.5 {\n    gap: calc(var(--spacing) * 1.5);\n  }\n\n  .gap-2 {\n    gap: calc(var(--spacing) * 2);\n  }\n\n  .gap-3 {\n    gap: calc(var(--spacing) * 3);\n  }\n\n  .gap-4 {\n    gap: calc(var(--spacing) * 4);\n  }\n\n  :where(.space-y-2 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  :where(.space-y-3 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  :where(.space-y-4 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  .truncate {\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    overflow: hidden;\n  }\n\n  .overflow-auto {\n    overflow: auto;\n  }\n\n  .overflow-hidden {\n    overflow: hidden;\n  }\n\n  .overflow-x-auto {\n    overflow-x: auto;\n  }\n\n  .rounded-full {\n    border-radius: 3.40282e38px;\n  }\n\n  .rounded-lg {\n    border-radius: var(--sniffy-radius-lg);\n  }\n\n  .rounded-md {\n    border-radius: var(--sniffy-radius);\n  }\n\n  .border {\n    border-style: var(--tw-border-style);\n    border-width: 1px;\n  }\n\n  .border-t {\n    border-top-style: var(--tw-border-style);\n    border-top-width: 1px;\n  }\n\n  .border-r {\n    border-right-style: var(--tw-border-style);\n    border-right-width: 1px;\n  }\n\n  .border-b {\n    border-bottom-style: var(--tw-border-style);\n    border-bottom-width: 1px;\n  }\n\n  .border-b-2 {\n    border-bottom-style: var(--tw-border-style);\n    border-bottom-width: 2px;\n  }\n\n  .border-l {\n    border-left-style: var(--tw-border-style);\n    border-left-width: 1px;\n  }\n\n  .border-border {\n    border-color: var(--sniffy-border);\n  }\n\n  .border-danger, .border-danger\\/40 {\n    border-color: var(--sniffy-danger);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .border-danger\\/40 {\n      border-color: color-mix(in oklab, var(--sniffy-danger) 40%, transparent);\n    }\n  }\n\n  .border-network\\/40 {\n    border-color: var(--sniffy-network);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .border-network\\/40 {\n      border-color: color-mix(in oklab, var(--sniffy-network) 40%, transparent);\n    }\n  }\n\n  .border-transparent {\n    border-color: #0000;\n  }\n\n  .bg-accent {\n    background-color: var(--sniffy-accent);\n  }\n\n  .bg-canvas {\n    background-color: var(--sniffy-canvas);\n  }\n\n  .bg-surface {\n    background-color: var(--sniffy-surface);\n  }\n\n  .bg-surface-raised {\n    background-color: var(--sniffy-surface-raised);\n  }\n\n  .bg-transparent {\n    background-color: #0000;\n  }\n\n  .fill-surface-raised {\n    fill: var(--sniffy-surface-raised);\n  }\n\n  .p-0 {\n    padding: 0;\n  }\n\n  .p-2 {\n    padding: calc(var(--spacing) * 2);\n  }\n\n  .p-3 {\n    padding: calc(var(--spacing) * 3);\n  }\n\n  .p-4 {\n    padding: calc(var(--spacing) * 4);\n  }\n\n  .p-5 {\n    padding: calc(var(--spacing) * 5);\n  }\n\n  .px-2 {\n    padding-inline: calc(var(--spacing) * 2);\n  }\n\n  .px-3 {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .px-4 {\n    padding-inline: calc(var(--spacing) * 4);\n  }\n\n  .py-0\\.5 {\n    padding-block: calc(var(--spacing) * .5);\n  }\n\n  .py-1 {\n    padding-block: var(--spacing);\n  }\n\n  .py-1\\.5 {\n    padding-block: calc(var(--spacing) * 1.5);\n  }\n\n  .py-2 {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .py-4 {\n    padding-block: calc(var(--spacing) * 4);\n  }\n\n  .py-8 {\n    padding-block: calc(var(--spacing) * 8);\n  }\n\n  .text-center {\n    text-align: center;\n  }\n\n  .text-left {\n    text-align: left;\n  }\n\n  .font-mono {\n    font-family: var(--sniffy-font-mono);\n  }\n\n  .text-2xl {\n    font-size: var(--text-2xl);\n    line-height: var(--tw-leading, var(--text-2xl--line-height));\n  }\n\n  .text-base {\n    font-size: var(--text-base);\n    line-height: var(--tw-leading, var(--text-base--line-height));\n  }\n\n  .text-sm {\n    font-size: var(--text-sm);\n    line-height: var(--tw-leading, var(--text-sm--line-height));\n  }\n\n  .text-xs {\n    font-size: var(--text-xs);\n    line-height: var(--tw-leading, var(--text-xs--line-height));\n  }\n\n  .font-medium {\n    --tw-font-weight: var(--font-weight-medium);\n    font-weight: var(--font-weight-medium);\n  }\n\n  .font-semibold {\n    --tw-font-weight: var(--font-weight-semibold);\n    font-weight: var(--font-weight-semibold);\n  }\n\n  .tracking-\\[0\\.12em\\] {\n    --tw-tracking: .12em;\n    letter-spacing: .12em;\n  }\n\n  .tracking-\\[0\\.18em\\] {\n    --tw-tracking: .18em;\n    letter-spacing: .18em;\n  }\n\n  .whitespace-pre-wrap {\n    white-space: pre-wrap;\n  }\n\n  .text-\\[var\\(--sniffy-accent-foreground\\)\\] {\n    color: var(--sniffy-accent-foreground);\n  }\n\n  .text-accent {\n    color: var(--sniffy-accent);\n  }\n\n  .text-danger {\n    color: var(--sniffy-danger);\n  }\n\n  .text-exception {\n    color: var(--sniffy-exception);\n  }\n\n  .text-foreground {\n    color: var(--sniffy-foreground);\n  }\n\n  .text-info {\n    color: var(--sniffy-info);\n  }\n\n  .text-muted {\n    color: var(--sniffy-foreground-muted);\n  }\n\n  .text-network {\n    color: var(--sniffy-network);\n  }\n\n  .text-sql {\n    color: var(--sniffy-sql);\n  }\n\n  .text-success {\n    color: var(--sniffy-success);\n  }\n\n  .text-warning {\n    color: var(--sniffy-warning);\n  }\n\n  .uppercase {\n    text-transform: uppercase;\n  }\n\n  .underline {\n    text-decoration-line: underline;\n  }\n\n  .shadow-\\[var\\(--sniffy-shadow\\)\\] {\n    --tw-shadow: var(--sniffy-shadow);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .shadow-lg {\n    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .shadow-sm {\n    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .blur {\n    --tw-blur: blur(8px);\n    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );\n  }\n\n  .filter {\n    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );\n  }\n\n  .transition {\n    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .transition-transform {\n    transition-property: transform, translate, scale, rotate;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .outline-none {\n    --tw-outline-style: none;\n    outline-style: none;\n  }\n\n  .last\\:border-0:last-child {\n    border-style: var(--tw-border-style);\n    border-width: 0;\n  }\n\n  .last\\:border-r-0:last-child {\n    border-right-style: var(--tw-border-style);\n    border-right-width: 0;\n  }\n\n  @media (hover: hover) {\n    .hover\\:bg-surface-hover:hover {\n      background-color: var(--sniffy-surface-hover);\n    }\n  }\n\n  .focus-visible\\:outline-2:focus-visible {\n    outline-style: var(--tw-outline-style);\n    outline-width: 2px;\n  }\n\n  .focus-visible\\:outline-offset-2:focus-visible {\n    outline-offset: 2px;\n  }\n\n  .focus-visible\\:outline-focus:focus-visible {\n    outline-color: var(--sniffy-focus);\n  }\n\n  .disabled\\:cursor-not-allowed:disabled {\n    cursor: not-allowed;\n  }\n\n  .disabled\\:opacity-50:disabled {\n    opacity: .5;\n  }\n\n  .data-\\[active\\]\\:border-accent[data-active] {\n    border-color: var(--sniffy-accent);\n  }\n\n  .data-\\[active\\]\\:text-accent[data-active] {\n    color: var(--sniffy-accent);\n  }\n\n  .data-\\[ending-style\\]\\:h-0[data-ending-style] {\n    height: 0;\n  }\n\n  .data-\\[panel-open\\]\\:rotate-180[data-panel-open] {\n    rotate: 180deg;\n  }\n\n  .data-\\[starting-style\\]\\:h-0[data-starting-style] {\n    height: 0;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    .motion-safe\\:animate-spin {\n      animation: var(--animate-spin);\n    }\n  }\n\n  @media (min-width: 40rem) {\n    .sm\\:px-8 {\n      padding-inline: calc(var(--spacing) * 8);\n    }\n  }\n\n  .\\[\\&_tbody_tr\\]\\:border-t tbody tr {\n    border-top-style: var(--tw-border-style);\n    border-top-width: 1px;\n  }\n\n  .\\[\\&_tbody_tr\\]\\:border-border tbody tr {\n    border-color: var(--sniffy-border);\n  }\n\n  .\\[\\&_tbody_tr\\]\\:transition-colors tbody tr {\n    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .\\[\\&_tbody_tr\\:hover\\]\\:bg-surface-hover\\/40 tbody tr:hover {\n    background-color: var(--sniffy-surface-hover);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .\\[\\&_tbody_tr\\:hover\\]\\:bg-surface-hover\\/40 tbody tr:hover {\n      background-color: color-mix(in oklab, var(--sniffy-surface-hover) 40%, transparent);\n    }\n  }\n\n  .\\[\\&_td\\]\\:h-14 td {\n    height: calc(var(--spacing) * 14);\n  }\n\n  .\\[\\&_td\\]\\:px-3 td {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .\\[\\&_td\\]\\:py-2 td {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .\\[\\&_th\\]\\:h-10 th {\n    height: calc(var(--spacing) * 10);\n  }\n\n  .\\[\\&_th\\]\\:bg-surface-raised th {\n    background-color: var(--sniffy-surface-raised);\n  }\n\n  .\\[\\&_th\\]\\:px-3 th {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .\\[\\&_th\\]\\:py-2 th {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .\\[\\&_th\\]\\:text-xs th {\n    font-size: var(--text-xs);\n    line-height: var(--tw-leading, var(--text-xs--line-height));\n  }\n\n  .\\[\\&_th\\]\\:font-medium th {\n    --tw-font-weight: var(--font-weight-medium);\n    font-weight: var(--font-weight-medium);\n  }\n\n  .\\[\\&_th\\]\\:tracking-wide th {\n    --tw-tracking: var(--tracking-wide);\n    letter-spacing: var(--tracking-wide);\n  }\n\n  .\\[\\&_th\\]\\:text-muted th {\n    color: var(--sniffy-foreground-muted);\n  }\n\n  .\\[\\&_th\\]\\:uppercase th {\n    text-transform: uppercase;\n  }\n}\n\n:root, :host, .sniffy-theme {\n  --sniffy-space-1: .25rem;\n  --sniffy-space-2: .5rem;\n  --sniffy-space-3: .75rem;\n  --sniffy-space-4: 1rem;\n  --sniffy-space-6: 1.5rem;\n  --sniffy-radius-sm: .375rem;\n  --sniffy-radius: .625rem;\n  --sniffy-radius-lg: .875rem;\n  --sniffy-shadow: 0 18px 50px #00000073;\n  --sniffy-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  --sniffy-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  --sniffy-density: 1;\n}\n\n:root, :host, .sniffy-theme, .sniffy-theme-dark, [data-theme=\"dark\"], :host(.sniffy-theme-dark) {\n  color-scheme: dark;\n  --sniffy-canvas: #090e17;\n  --sniffy-surface: #111927;\n  --sniffy-surface-raised: #172235;\n  --sniffy-surface-hover: #1e2b40;\n  --sniffy-foreground: #eef4ff;\n  --sniffy-foreground-muted: #9babc3;\n  --sniffy-border: #2c3b52;\n  --sniffy-focus: #8cc8ff;\n  --sniffy-accent: #4ca6ff;\n  --sniffy-accent-foreground: #04111e;\n  --sniffy-success: #54d89a;\n  --sniffy-warning: #ffc45c;\n  --sniffy-danger: #ff7d8a;\n  --sniffy-info: #7bc8ff;\n  --sniffy-sql: #d7a6ff;\n  --sniffy-network: #67d9d0;\n  --sniffy-exception: #ff8e9b;\n}\n\n.sniffy-switch {\n  border: 1px solid var(--sniffy-border);\n  background: var(--sniffy-surface-hover);\n  cursor: pointer;\n  border-radius: 999px;\n  flex: none;\n  align-items: center;\n  width: 44px;\n  height: 24px;\n  padding: 2px;\n  transition: background-color .16s, border-color .16s, box-shadow .16s;\n  display: inline-flex;\n  position: relative;\n  box-shadow: inset 0 0 0 1px #0000002e;\n}\n\n.sniffy-switch:hover:not(:disabled) {\n  border-color: var(--sniffy-foreground-muted);\n}\n\n.sniffy-switch[data-checked] {\n  border-color: var(--sniffy-accent);\n  background: var(--sniffy-accent);\n  box-shadow: inset 0 0 0 1px #04111e29;\n}\n\n.sniffy-switch:focus-visible {\n  outline: 2px solid var(--sniffy-focus);\n  outline-offset: 2px;\n}\n\n.sniffy-switch:disabled {\n  cursor: not-allowed;\n  opacity: .5;\n}\n\n.sniffy-switch-thumb {\n  background: var(--sniffy-foreground);\n  border-radius: 50%;\n  width: 18px;\n  height: 18px;\n  transition: transform .16s;\n  display: block;\n  transform: translateX(0);\n  box-shadow: 0 1px 3px #00000073;\n}\n\n.sniffy-switch[data-checked] .sniffy-switch-thumb {\n  background: var(--sniffy-accent-foreground);\n  transform: translateX(20px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sniffy-switch, .sniffy-switch-thumb {\n    transition-duration: .01ms;\n  }\n}\n\n:host {\n  all: initial !important;\n  z-index: 2147483647 !important;\n  box-sizing: border-box !important;\n  color-scheme: dark !important;\n  isolation: isolate !important;\n  display: block !important;\n  position: fixed !important;\n  inset: auto 12px 12px auto !important;\n}\n\n#sniffy-root, #sniffy-root *, #sniffy-root :before, #sniffy-root :after {\n  box-sizing: border-box;\n}\n\n#sniffy-root {\n  all: initial;\n  color: var(--sniffy-foreground);\n  font: 14px/1.4 var(--sniffy-font-sans);\n  letter-spacing: normal;\n  text-align: left;\n  --spacing: 4px;\n  --text-xs: 12px;\n  --text-sm: 14px;\n  --text-base: 16px;\n  --text-2xl: 24px;\n  --sniffy-space-1: 4px;\n  --sniffy-space-2: 8px;\n  --sniffy-space-3: 12px;\n  --sniffy-space-4: 16px;\n  --sniffy-space-6: 24px;\n  --sniffy-radius-sm: 6px;\n  --sniffy-radius: 10px;\n  --sniffy-radius-lg: 14px;\n  display: block;\n}\n\n.sniffy-shell {\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 8px;\n  display: flex;\n}\n\n.sniffy-panel {\n  width: min(760px, 100vw - 24px);\n  height: min(540px, 100vh - 24px);\n}\n\n.sniffy-panel[data-maximized=\"true\"] {\n  width: calc(100vw - 24px);\n  height: calc(100vh - 24px);\n}\n\n.sniffy-scroll {\n  scrollbar-color: var(--sniffy-border) transparent;\n}\n\n.sniffy-widget {\n  min-height: 50px;\n}\n\n.sniffy-brand-trigger {\n  opacity: 1;\n  flex: 0 0 40px;\n  width: 40px;\n  transition: flex-basis .18s, width .18s, opacity .16s, background-color .18s, color .18s, transform .18s;\n}\n\n.sniffy-brand-trigger[data-visible=\"false\"] {\n  opacity: 0;\n  pointer-events: none;\n  flex-basis: 0;\n  width: 0;\n}\n\n.sniffy-brand-trigger[data-updating=\"true\"] {\n  background: #4ca6ff2e;\n  background: var(--sniffy-accent);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-brand-trigger[data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-accent) 18%, transparent);\n  }\n}\n\n.sniffy-brand-trigger[data-updating=\"true\"] {\n  color: var(--sniffy-focus);\n  transform: scale(1.04);\n}\n\n.sniffy-counter-tray {\n  opacity: 0;\n  pointer-events: none;\n  transform-origin: 100%;\n  max-width: 0;\n  height: 48px;\n  transition: max-width .18s, opacity .16s, transform .18s;\n  overflow: hidden;\n  transform: translateX(8px);\n}\n\n.sniffy-counter-tray[data-expanded=\"true\"] {\n  opacity: 1;\n  pointer-events: auto;\n  max-width: 360px;\n  transform: translateX(0);\n}\n\n.sniffy-counter {\n  transition: background-color .18s, color .18s, transform .18s;\n}\n\n.sniffy-counter[data-updating=\"true\"] {\n  background: #4ca6ff2e;\n  background: var(--sniffy-accent);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-counter[data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-accent) 18%, transparent);\n  }\n}\n\n.sniffy-counter[data-updating=\"true\"] {\n  color: var(--sniffy-accent);\n  transform: scale(1.025);\n}\n\n.sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n  background: #ff7d8a2e;\n  background: var(--sniffy-danger);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-danger) 18%, transparent);\n  }\n}\n\n.sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n  color: var(--sniffy-danger);\n}\n\n.hljs-keyword, .hljs-built_in, .hljs-type {\n  color: #d7a6ff;\n}\n\n.hljs-string, .hljs-title {\n  color: #8ee6b8;\n}\n\n.hljs-number, .hljs-literal {\n  color: #ffc45c;\n}\n\n.hljs-comment {\n  color: #7688a2;\n}\n\n@media (max-width: 640px) {\n  :host {\n    inset: auto 6px 6px !important;\n  }\n\n  .sniffy-panel, .sniffy-panel[data-maximized=\"true\"] {\n    width: calc(100vw - 12px);\n    height: calc(100vh - 12px);\n  }\n\n  .sniffy-summary > div {\n    flex-direction: column;\n    gap: 1px;\n  }\n\n  .sniffy-summary > div > span:nth-child(2) {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sniffy-counter-tray, .sniffy-counter, .sniffy-brand-trigger, #sniffy-root *, #sniffy-root :before, #sniffy-root :after {\n    scroll-behavior: auto !important;\n    transition-duration: .01ms !important;\n    animation-duration: .01ms !important;\n    animation-iteration-count: 1 !important;\n  }\n\n  .sniffy-counter[data-updating=\"true\"], .sniffy-brand-trigger[data-updating=\"true\"] {\n    transform: none;\n  }\n}\n\n@property --tw-space-y-reverse {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0;\n}\n\n@property --tw-border-style {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: solid;\n}\n\n@property --tw-font-weight {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-tracking {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-inset-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-inset-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-inset-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-ring-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-ring-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-inset-ring-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-inset-ring-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-ring-inset {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-ring-offset-width {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 0;\n}\n\n@property --tw-ring-offset-color {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: #fff;\n}\n\n@property --tw-ring-offset-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-blur {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-brightness {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-contrast {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-grayscale {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-hue-rotate {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-invert {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-opacity {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-saturate {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-sepia {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-drop-shadow-size {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-outline-style {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: solid;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n";
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10137,8 +10125,7 @@ var SniffyProfiler = (function(exports) {
 	var mergeClasses = (...classes) => classes.filter((className, index, array) => {
 		return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
 	}).join(" ").trim();
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10146,8 +10133,7 @@ var SniffyProfiler = (function(exports) {
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10155,8 +10141,7 @@ var SniffyProfiler = (function(exports) {
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10167,8 +10152,7 @@ var SniffyProfiler = (function(exports) {
 		const camelCase = toCamelCase(string);
 		return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/defaultAttributes.mjs
+	// node_modules/lucide-react/dist/esm/defaultAttributes.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10186,8 +10170,7 @@ var SniffyProfiler = (function(exports) {
 		strokeLinecap: "round",
 		strokeLinejoin: "round"
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10198,8 +10181,7 @@ var SniffyProfiler = (function(exports) {
 		for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
 		return false;
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/context.mjs
+	// node_modules/lucide-react/dist/esm/context.mjs
 	var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 	/**
 	* @license lucide-react v1.27.0 - ISC
@@ -10209,8 +10191,7 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var LucideContext = (0, import_react.createContext)({});
 	var useLucideContext = () => (0, import_react.useContext)(LucideContext);
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/Icon.mjs
+	// node_modules/lucide-react/dist/esm/Icon.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10232,8 +10213,7 @@ var SniffyProfiler = (function(exports) {
 			...rest
 		}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]);
 	});
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+	// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10951,7 +10931,7 @@ var SniffyProfiler = (function(exports) {
 			const match = re && re.exec(lexeme);
 			return match && match.index === 0;
 		}
-		var BACKREF_RE = /\[(?:[^\\\]]|\\.)*\]|\(\??|\\([1-9][0-9]*)|\\./;
+		var BACKREF_RE = new RegExp(either(/\[(?:[^\\\]]|\\.)*\]/, /\(\?<(?![=!])[^>]+>/, /\(\?'[^']+'/, /\(\??/, /\\([1-9][0-9]*)/, /\\./));
 		/**
 		* @param {(string | RegExp)[]} regexps
 		* @param {{joinWith: string}} opts
@@ -10975,7 +10955,7 @@ var SniffyProfiler = (function(exports) {
 					if (match[0][0] === "\\" && match[1]) out += "\\" + String(Number(match[1]) + offset);
 					else {
 						out += match[0];
-						if (match[0] === "(") numCaptures++;
+						if (match[0] === "(" || /^\(\?[<']/.test(match[0])) numCaptures++;
 					}
 				}
 				return out;
@@ -11517,11 +11497,13 @@ var SniffyProfiler = (function(exports) {
 					const m = this.getMatcher(this.regexIndex);
 					m.lastIndex = this.lastIndex;
 					let result = m.exec(s);
-					if (this.resumingScanAtSamePosition()) if (result && result.index === this.lastIndex);
-					else {
-						const m2 = this.getMatcher(0);
-						m2.lastIndex = this.lastIndex + 1;
-						result = m2.exec(s);
+					if (this.resumingScanAtSamePosition()) {
+						if (result && result.index === this.lastIndex);
+						else {
+							const m2 = this.getMatcher(0);
+							m2.lastIndex = this.lastIndex + 1;
+							result = m2.exec(s);
+						}
 					}
 					if (result) {
 						this.regexIndex += result.position + 1;
@@ -11670,7 +11652,7 @@ var SniffyProfiler = (function(exports) {
 			if (Object.isFrozen(mode)) return inherit$1(mode);
 			return mode;
 		}
-		var version = "11.11.1";
+		var version = "11.12.0";
 		var HTMLInjectionError = class extends Error {
 			constructor(reason, html) {
 				super(reason);
@@ -12058,7 +12040,8 @@ var SniffyProfiler = (function(exports) {
 						if (processed !== NO_MATCH) return processed;
 					}
 					if (match.type === "illegal" && lexeme === "") {
-						modeBuffer += "\n";
+						if (match.index === codeToHighlight.length);
+						else modeBuffer += "\n";
 						return 1;
 					}
 					if (iterations > 1e5 && iterations > match.index * 3) throw /* @__PURE__ */ new Error("potential infinite loop, way more iterations than matches");
@@ -12432,8 +12415,7 @@ var SniffyProfiler = (function(exports) {
 		highlight.HighlightJS = highlight;
 		highlight.default = highlight;
 	})))())).default;
-	//#endregion
-	//#region node_modules/highlight.js/es/languages/sql.js
+	// node_modules/highlight.js/es/languages/sql.js
 	function sql(hljs) {
 		const regex = hljs.regex;
 		const COMMENT_MODE = hljs.COMMENT("--", "$");
@@ -13055,8 +13037,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		};
 	}
-	//#endregion
-	//#region node_modules/highlight.js/es/languages/java.js
+	// node_modules/highlight.js/es/languages/java.js
 	var decimalDigits = "[0-9](_*[0-9])*";
 	var frac = `\\.(${decimalDigits})`;
 	var hexDigits = "[0-9a-fA-F](_*[0-9a-fA-F])*";
@@ -13096,7 +13077,9 @@ var SniffyProfiler = (function(exports) {
 	function java(hljs) {
 		const regex = hljs.regex;
 		const JAVA_IDENT_RE = "[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*";
-		const GENERIC_IDENT_RE = JAVA_IDENT_RE + recurRegex("(?:<[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*~~~(?:\\s*,\\s*[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*~~~)*>)?", /~~~/g, 2);
+		const ARRAY_BRACKETS_OPTIONAL_RE = "(?:(?:\\s*\\[\\s*])+)?";
+		const TYPE_ARG_RE = "(?:\\?(?:\\s+(?:extends|super)\\s+[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*<@@@>(?:(?:\\s*\\[\\s*])+)?)?|[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*<@@@>(?:(?:\\s*\\[\\s*])+)?)";
+		const TYPE_ARGS_OPTIONAL_RE = recurRegex("(?:\\s*<\\s*" + TYPE_ARG_RE + "(?:\\s*,\\s*" + TYPE_ARG_RE + ")*\\s*>)?", /<@@@>/g, 2);
 		const KEYWORDS = {
 			keyword: [
 				"synchronized",
@@ -13163,7 +13146,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		const ANNOTATION = {
 			className: "meta",
-			begin: "@[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*",
+			begin: "@" + JAVA_IDENT_RE,
 			contains: [{
 				begin: /\(/,
 				end: /\)/,
@@ -13226,17 +13209,22 @@ var SniffyProfiler = (function(exports) {
 					scope: "keyword"
 				},
 				{
+					beginKeywords: "new throw return else yield assert",
+					relevance: 0
+				},
+				{
 					begin: [
-						regex.concat(/(?!else)/, JAVA_IDENT_RE),
-						/\s+/,
 						JAVA_IDENT_RE,
-						/\s+/,
+						regex.concat(TYPE_ARGS_OPTIONAL_RE, ARRAY_BRACKETS_OPTIONAL_RE, /\s+/),
+						JAVA_IDENT_RE,
+						ARRAY_BRACKETS_OPTIONAL_RE,
+						/\s*/,
 						/=(?!=)/
 					],
 					className: {
 						1: "type",
 						3: "variable",
-						5: "operator"
+						6: "operator"
 					}
 				},
 				{
@@ -13256,16 +13244,16 @@ var SniffyProfiler = (function(exports) {
 					]
 				},
 				{
-					beginKeywords: "new throw return else",
-					relevance: 0
-				},
-				{
 					begin: [
-						"(?:" + GENERIC_IDENT_RE + "\\s+)",
-						hljs.UNDERSCORE_IDENT_RE,
+						JAVA_IDENT_RE,
+						regex.concat(TYPE_ARGS_OPTIONAL_RE, ARRAY_BRACKETS_OPTIONAL_RE, /\s+/),
+						JAVA_IDENT_RE,
 						/\s*(?=\()/
 					],
-					className: { 2: "title.function" },
+					className: {
+						1: "type",
+						3: "title.function"
+					},
 					keywords: KEYWORDS,
 					contains: [
 						{
@@ -13291,8 +13279,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		};
 	}
-	//#endregion
-	//#region packages/api/src/index.ts
+	// packages/api/src/index.ts
 	function normalizeBaseUrl(baseUrl) {
 		return baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
 	}
@@ -13360,8 +13347,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/safeReact.mjs
+	// node_modules/@base-ui/utils/safeReact.mjs
 	/**
 	* A clone of the React namespace for reading APIs that may be missing in older
 	* supported React versions. Bundlers can rewrite direct `React.someNewApi`
@@ -13371,8 +13357,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://github.com/mui/material-ui/issues/41190#issuecomment-2040873379
 	*/
 	var SafeReact = { ...import_react };
-	//#endregion
-	//#region node_modules/@base-ui/utils/useRefWithInit.mjs
+	// node_modules/@base-ui/utils/useRefWithInit.mjs
 	var UNINITIALIZED = {};
 	/**
 	* A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -13386,8 +13371,7 @@ var SniffyProfiler = (function(exports) {
 		if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 		return ref;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useStableCallback.mjs
+	// node_modules/@base-ui/utils/useStableCallback.mjs
 	var useInsertionEffect = SafeReact.useInsertionEffect;
 	var useSafeInsertionEffect = useInsertionEffect && useInsertionEffect !== SafeReact.useLayoutEffect ? useInsertionEffect : (fn) => fn();
 	/**
@@ -13421,8 +13405,7 @@ var SniffyProfiler = (function(exports) {
 		return stable;
 	}
 	function assertNotCalled() {}
-	//#endregion
-	//#region node_modules/@base-ui/utils/formatErrorMessage.mjs
+	// node_modules/@base-ui/utils/formatErrorMessage.mjs
 	/**
 	* Creates a formatErrorMessage function with a custom URL and prefix.
 	* @param baseUrl - The base URL for the error page (e.g., 'https://base-ui.com/production-error')
@@ -13447,8 +13430,7 @@ var SniffyProfiler = (function(exports) {
 	*   ...
 	*/
 	var formatErrorMessage = createFormatErrorMessage("https://base-ui.com/production-error", "Base UI");
-	//#endregion
-	//#region node_modules/@base-ui/utils/useMergedRefs.mjs
+	// node_modules/@base-ui/utils/useMergedRefs.mjs
 	/**
 	* Merges refs into a single memoized callback ref or `null`.
 	* This makes sure multiple refs are updated together and have the same value.
@@ -13511,10 +13493,7 @@ var SniffyProfiler = (function(exports) {
 							if (typeof refCleanup === "function") cleanupCallbacks[i] = refCleanup;
 							break;
 						}
-						case "object":
-							ref.current = instance;
-							break;
-						default:
+						case "object": ref.current = instance;
 					}
 				}
 				forkRef.cleanup = () => {
@@ -13528,24 +13507,19 @@ var SniffyProfiler = (function(exports) {
 								else ref(null);
 								break;
 							}
-							case "object":
-								ref.current = null;
-								break;
-							default:
+							case "object": ref.current = null;
 						}
 					}
 				};
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/reactVersion.mjs
+	// node_modules/@base-ui/utils/reactVersion.mjs
 	var majorVersion = parseInt("19.2.8", 10);
 	function isReactVersionAtLeast(reactVersionToCheck) {
 		return majorVersion >= reactVersionToCheck;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/getReactElementRef.mjs
+	// node_modules/@base-ui/utils/getReactElementRef.mjs
 	/**
 	* Extracts the `ref` from a React element, handling different React versions.
 	*/
@@ -13555,8 +13529,7 @@ var SniffyProfiler = (function(exports) {
 		const propsWithRef = reactElement.props;
 		return (isReactVersionAtLeast(19) ? propsWithRef === null || propsWithRef === void 0 ? void 0 : propsWithRef.ref : reactElement.ref) ?? null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/mergeObjects.mjs
+	// node_modules/@base-ui/utils/mergeObjects.mjs
 	function mergeObjects(a, b) {
 		if (a && !b) return a;
 		if (!a && b) return b;
@@ -13565,13 +13538,11 @@ var SniffyProfiler = (function(exports) {
 			...b
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/empty.mjs
+	// node_modules/@base-ui/utils/empty.mjs
 	function NOOP() {}
 	var EMPTY_ARRAY$1 = Object.freeze([]);
 	var EMPTY_OBJECT = Object.freeze({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
+	// node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
 	function getStateAttributesProps(state, customMapping) {
 		const props = {};
 		for (const key in state) {
@@ -13586,8 +13557,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		return props;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveClassName.mjs
+	// node_modules/@base-ui/react/utils/resolveClassName.mjs
 	/**
 	* If the provided className is a string, it will be returned as is.
 	* Otherwise, the function will call the className function with the state as the first argument.
@@ -13598,8 +13568,7 @@ var SniffyProfiler = (function(exports) {
 	function resolveClassName(className, state) {
 		return typeof className === "function" ? className(state) : className;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveStyle.mjs
+	// node_modules/@base-ui/react/utils/resolveStyle.mjs
 	/**
 	* If the provided style is an object, it will be returned as is.
 	* Otherwise, the function will call the style function with the state as the first argument.
@@ -13610,8 +13579,7 @@ var SniffyProfiler = (function(exports) {
 	function resolveStyle(style, state) {
 		return typeof style === "function" ? style(state) : style;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/merge-props/mergeProps.mjs
+	// node_modules/@base-ui/react/merge-props/mergeProps.mjs
 	var EMPTY_PROPS = {};
 	/**
 	* Merges multiple sets of React props. It follows the Object.assign pattern where the rightmost object's fields overwrite
@@ -13761,8 +13729,7 @@ var SniffyProfiler = (function(exports) {
 	function isSyntheticEvent(event) {
 		return event != null && typeof event === "object" && "nativeEvent" in event;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useRenderElement.mjs
+	// node_modules/@base-ui/react/internals/useRenderElement.mjs
 	/**
 	* Renders a Base UI element.
 	*
@@ -13787,13 +13754,15 @@ var SniffyProfiler = (function(exports) {
 		const stateProps = enabled ? getStateAttributesProps(state, stateAttributesMapping) : EMPTY_OBJECT;
 		const resolvedProps = enabled && props ? resolveRenderFunctionProps(props) : void 0;
 		const outProps = enabled ? mergeObjects(stateProps, resolvedProps) ?? {} : EMPTY_OBJECT;
-		if (typeof document !== "undefined") if (!enabled) useMergedRefs(null, null);
-		else if (Array.isArray(ref)) outProps.ref = useMergedRefsN([
-			outProps.ref,
-			getReactElementRef(renderProp),
-			...ref
-		]);
-		else outProps.ref = useMergedRefs(outProps.ref, getReactElementRef(renderProp), ref);
+		if (typeof document !== "undefined") {
+			if (!enabled) useMergedRefs(null, null);
+			else if (Array.isArray(ref)) outProps.ref = useMergedRefsN([
+				outProps.ref,
+				getReactElementRef(renderProp),
+				...ref
+			]);
+			else outProps.ref = useMergedRefs(outProps.ref, getReactElementRef(renderProp), ref);
+		}
 		if (!enabled) return EMPTY_OBJECT;
 		if (className !== void 0) outProps.className = mergeClassNames(outProps.className, className);
 		if (style !== void 0) outProps.style = mergeObjects(outProps.style, style);
@@ -13831,8 +13800,7 @@ var SniffyProfiler = (function(exports) {
 		});
 		return /*#__PURE__*/ import_react.createElement(Tag, props);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useControlled.mjs
+	// node_modules/@base-ui/utils/useControlled.mjs
 	function useControlled({ controlled, default: defaultProp, name, state = "value" }) {
 		const { current: isControlled } = import_react.useRef(controlled !== void 0);
 		const [valueState, setValue] = import_react.useState(defaultProp);
@@ -13840,8 +13808,7 @@ var SniffyProfiler = (function(exports) {
 			if (!isControlled) setValue(newValue);
 		}, [])];
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useId.mjs
+	// node_modules/@base-ui/utils/useId.mjs
 	var globalId = 0;
 	function useGlobalId(idOverride, prefix = "mui") {
 		const [defaultId, setDefaultId] = import_react.useState(idOverride);
@@ -13868,8 +13835,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		return useGlobalId(idOverride, prefix);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useBaseUiId.mjs
+	// node_modules/@base-ui/react/internals/useBaseUiId.mjs
 	/**
 	* Wraps `useId` and prefixes generated `id`s with `base-ui-`
 	* @param {string | undefined} idOverride overrides the generated id when provided
@@ -13878,8 +13844,7 @@ var SniffyProfiler = (function(exports) {
 	function useBaseUiId(idOverride) {
 		return useId$1(idOverride, "base-ui");
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/reason-parts.mjs
+	// node_modules/@base-ui/react/internals/reason-parts.mjs
 	var none = "none";
 	var triggerPress = "trigger-press";
 	var triggerHover = "trigger-hover";
@@ -13898,8 +13863,7 @@ var SniffyProfiler = (function(exports) {
 	var missing = "missing";
 	var initial = "initial";
 	var imperativeAction = "imperative-action";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
+	// node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
 	/**
 	* Maps a change `reason` string to the corresponding native event type.
 	*/
@@ -13944,12 +13908,10 @@ var SniffyProfiler = (function(exports) {
 			...custom
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
+	// node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
 	var noop = () => {};
 	var useIsoLayoutEffect = typeof document !== "undefined" ? import_react.useLayoutEffect : noop;
-	//#endregion
-	//#region node_modules/@base-ui/utils/useOnMount.mjs
+	// node_modules/@base-ui/utils/useOnMount.mjs
 	var EMPTY$3 = [];
 	/**
 	* A React.useEffect equivalent that runs once, when the component is mounted.
@@ -13957,8 +13919,7 @@ var SniffyProfiler = (function(exports) {
 	function useOnMount(fn) {
 		import_react.useEffect(fn, EMPTY$3);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/typeof.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
 	function _typeof(o) {
 		"@babel/helpers - typeof";
 		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
@@ -13967,26 +13928,23 @@ var SniffyProfiler = (function(exports) {
 			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
 		}, _typeof(o);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/toPrimitive.js
-	function toPrimitive(t, r) {
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
+	function toPrimitive(t, e) {
 		if ("object" != _typeof(t) || !t) return t;
-		var e = t[Symbol.toPrimitive];
-		if (void 0 !== e) {
-			var i = e.call(t, r || "default");
+		var r;
+		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+			var i = r.call(t, e || "default");
 			if ("object" != _typeof(i)) return i;
 			throw new TypeError("@@toPrimitive must return a primitive value.");
 		}
-		return ("string" === r ? String : Number)(t);
+		return ("string" === e ? String : Number)(t);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/toPropertyKey.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
 	function toPropertyKey(t) {
 		var i = toPrimitive(t, "string");
 		return "symbol" == _typeof(i) ? i : i + "";
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/defineProperty.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
 	function _defineProperty(e, r, t) {
 		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
 			value: t,
@@ -13995,8 +13953,7 @@ var SniffyProfiler = (function(exports) {
 			writable: !0
 		}) : e[r] = t, e;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useAnimationFrame.mjs
+	// node_modules/@base-ui/utils/useAnimationFrame.mjs
 	/** Unlike `setTimeout`, rAF doesn't guarantee a positive integer return value, so we can't have
 	* a monomorphic `uint` type with `0` meaning empty.
 	* See warning note at:
@@ -14083,8 +14040,7 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useTransitionStatus.mjs
+	// node_modules/@base-ui/react/internals/useTransitionStatus.mjs
 	/**
 	* Provides a status string for CSS animations.
 	* @param open - a boolean that determines if the element is open.
@@ -14144,8 +14100,7 @@ var SniffyProfiler = (function(exports) {
 			transitionStatus
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/useCollapsibleRoot.mjs
+	// node_modules/@base-ui/react/collapsible/root/useCollapsibleRoot.mjs
 	function useCollapsibleRoot(parameters) {
 		const { open: openParam, defaultOpen, onOpenChange, disabled } = parameters;
 		const [open, setOpen] = useControlled({
@@ -14187,16 +14142,14 @@ var SniffyProfiler = (function(exports) {
 			transitionStatus
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
+	// node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
 	var CollapsibleRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useCollapsibleRootContext() {
 		const context = import_react.useContext(CollapsibleRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(15));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/internals/stateAttributesMapping.mjs
 	var TransitionStatusDataAttributes = /*#__PURE__*/ function(TransitionStatusDataAttributes) {
 		/**
 		* Present when the component is animating in.
@@ -14215,8 +14168,7 @@ var SniffyProfiler = (function(exports) {
 		if (value === "ending") return ENDING_HOOK;
 		return null;
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs
 	var CollapsiblePanelDataAttributes = function(CollapsiblePanelDataAttributes) {
 		/**
 		* Present when the collapsible panel is open.
@@ -14236,8 +14188,7 @@ var SniffyProfiler = (function(exports) {
 		CollapsiblePanelDataAttributes[CollapsiblePanelDataAttributes["endingStyle"] = TransitionStatusDataAttributes.endingStyle] = "endingStyle";
 		return CollapsiblePanelDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/trigger/CollapsibleTriggerDataAttributes.mjs
+	// node_modules/@base-ui/react/collapsible/trigger/CollapsibleTriggerDataAttributes.mjs
 	var CollapsibleTriggerDataAttributes = /*#__PURE__*/ function(CollapsibleTriggerDataAttributes) {
 		/**
 		* Present when the collapsible panel is open.
@@ -14245,16 +14196,14 @@ var SniffyProfiler = (function(exports) {
 		CollapsibleTriggerDataAttributes["panelOpen"] = "data-panel-open";
 		return CollapsibleTriggerDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/collapsibleOpenStateMapping.mjs
+	// node_modules/@base-ui/react/utils/collapsibleOpenStateMapping.mjs
 	var PANEL_OPEN_HOOK = { [CollapsiblePanelDataAttributes.open]: "" };
 	var PANEL_CLOSED_HOOK = { [CollapsiblePanelDataAttributes.closed]: "" };
 	var triggerOpenStateMapping$1 = { open(value) {
 		if (value) return { [CollapsibleTriggerDataAttributes.panelOpen]: "" };
 		return null;
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/collapsible/root/stateAttributesMapping.mjs
 	var collapsibleStateAttributesMapping = {
 		open(value) {
 			if (value) return PANEL_OPEN_HOOK;
@@ -14262,8 +14211,7 @@ var SniffyProfiler = (function(exports) {
 		},
 		...transitionStatusMapping
 	};
-	//#endregion
-	//#region node_modules/react/cjs/react-jsx-runtime.production.js
+	// node_modules/react/cjs/react-jsx-runtime.production.js
 	/**
 	* @license React
 	* react-jsx-runtime.production.js
@@ -14297,8 +14245,7 @@ var SniffyProfiler = (function(exports) {
 		exports.jsx = jsxProd;
 		exports.jsxs = jsxProd;
 	}));
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/CollapsibleRoot.mjs
+	// node_modules/@base-ui/react/collapsible/root/CollapsibleRoot.mjs
 	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_jsx_runtime_production();
 	})))();
@@ -14346,8 +14293,7 @@ var SniffyProfiler = (function(exports) {
 			children: element
 		});
 	});
-	//#endregion
-	//#region node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+	// node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
 	function hasWindow() {
 		return typeof window !== "undefined";
 	}
@@ -14459,16 +14405,14 @@ var SniffyProfiler = (function(exports) {
 	function getFrameElement(win) {
 		return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
+	// node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
 	var CompositeRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useCompositeRootContext(optional = false) {
 		const context = import_react.useContext(CompositeRootContext);
 		if (context === void 0 && !optional) throw new Error(formatErrorMessage(16));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
+	// node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
 	function useFocusableWhenDisabled(parameters) {
 		const { focusableWhenDisabled, disabled, composite = false, tabIndex: tabIndexProp = 0, isNativeButton } = parameters;
 		const isFocusableComposite = composite && focusableWhenDisabled !== false;
@@ -14494,8 +14438,7 @@ var SniffyProfiler = (function(exports) {
 			tabIndexProp
 		]) };
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/use-button/useButton.mjs
+	// node_modules/@base-ui/react/internals/use-button/useButton.mjs
 	function useButton(parameters = {}) {
 		const { disabled = false, focusableWhenDisabled, tabIndex = 0, native: isNativeButton = true, composite: compositeProp } = parameters;
 		const elementRef = import_react.useRef(null);
@@ -14600,8 +14543,7 @@ var SniffyProfiler = (function(exports) {
 	function isValidLinkElement(elem) {
 		return Boolean((elem === null || elem === void 0 ? void 0 : elem.tagName) === "A" && (elem === null || elem === void 0 ? void 0 : elem.href));
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/trigger/CollapsibleTrigger.mjs
+	// node_modules/@base-ui/react/collapsible/trigger/CollapsibleTrigger.mjs
 	var stateAttributesMapping$5 = {
 		...triggerOpenStateMapping$1,
 		...transitionStatusMapping
@@ -14635,8 +14577,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: stateAttributesMapping$5
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/addEventListener.mjs
+	// node_modules/@base-ui/utils/addEventListener.mjs
 	/**
 	* Adds an event listener and returns a cleanup function to remove it.
 	*/
@@ -14646,8 +14587,7 @@ var SniffyProfiler = (function(exports) {
 			target.removeEventListener(type, listener, options);
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useValueAsRef.mjs
+	// node_modules/@base-ui/utils/useValueAsRef.mjs
 	/**
 	* Untracks the provided value by turning it into a ref to remove its reactivity.
 	*
@@ -14669,13 +14609,11 @@ var SniffyProfiler = (function(exports) {
 		};
 		return latest;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/owner.mjs
+	// node_modules/@base-ui/utils/owner.mjs
 	function ownerDocument(node) {
 		return (node === null || node === void 0 ? void 0 : node.ownerDocument) || document;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveRef.mjs
+	// node_modules/@base-ui/react/utils/resolveRef.mjs
 	/**
 	* If the provided argument is a ref object, returns its `current` value.
 	* Otherwise, returns the argument itself.
@@ -14684,8 +14622,7 @@ var SniffyProfiler = (function(exports) {
 		if (maybeRef == null) return maybeRef;
 		return "current" in maybeRef ? maybeRef.current : maybeRef;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+	// node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
 	var import_react_dom = /* @__PURE__ */ __toESM(require_react_dom(), 1);
 	/**
 	* Executes a function once all animations have finished on the provided element.
@@ -14743,8 +14680,7 @@ var SniffyProfiler = (function(exports) {
 			frame.request(exec);
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
+	// node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
 	/**
 	* Calls the provided function when the CSS open/close animation or transition completes.
 	*/
@@ -14766,8 +14702,7 @@ var SniffyProfiler = (function(exports) {
 			runOnceAnimationsFinish
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/useCollapsiblePanel.mjs
+	// node_modules/@base-ui/react/collapsible/panel/useCollapsiblePanel.mjs
 	var EMPTY_DIMENSIONS = {
 		height: void 0,
 		width: void 0
@@ -15034,8 +14969,7 @@ var SniffyProfiler = (function(exports) {
 			restoreLayoutStyles();
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelCssVars.mjs
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelCssVars.mjs
 	var CollapsiblePanelCssVars = /*#__PURE__*/ function(CollapsiblePanelCssVars) {
 		/**
 		* The collapsible panel's height.
@@ -15049,8 +14983,7 @@ var SniffyProfiler = (function(exports) {
 		CollapsiblePanelCssVars["collapsiblePanelWidth"] = "--collapsible-panel-width";
 		return CollapsiblePanelCssVars;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanel.mjs
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanel.mjs
 	/**
 	* A panel with the collapsible contents.
 	* Renders a `<div>` element.
@@ -15108,8 +15041,7 @@ var SniffyProfiler = (function(exports) {
 		if (!shouldRender) return null;
 		return element;
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/useForcedRerendering.mjs
+	// node_modules/@base-ui/utils/useForcedRerendering.mjs
 	/**
 	* Returns a function that forces a rerender.
 	*/
@@ -15119,8 +15051,7 @@ var SniffyProfiler = (function(exports) {
 			setState({});
 		}, []);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/visuallyHidden.mjs
+	// node_modules/@base-ui/utils/visuallyHidden.mjs
 	var visuallyHiddenBase = {
 		clipPath: "inset(50%)",
 		overflow: "hidden",
@@ -15141,8 +15072,7 @@ var SniffyProfiler = (function(exports) {
 		...visuallyHiddenBase,
 		position: "absolute"
 	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/shared.mjs
+	// node_modules/@base-ui/utils/platform/shared.mjs
 	/**
 	* Reads `navigator.userAgent` / `navigator.platform` (legacy but universally
 	* supported) into a normalized shape. In development, prefers the modern
@@ -15168,8 +15098,7 @@ var SniffyProfiler = (function(exports) {
 	var { userAgent, platform: platform$1, maxTouchPoints } = readRawData();
 	var lowerUserAgent = userAgent.toLowerCase();
 	var lowerPlatform = platform$1.toLowerCase();
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/os.mjs
+	// node_modules/@base-ui/utils/platform/os.mjs
 	/** iPhone, iPad (including iPadOS 13+ reporting as macOS), iPod. */
 	var ios = /^i(os$|p)/.test(lowerPlatform) || lowerPlatform === "macintel" && maxTouchPoints > 1;
 	/** Android phones, tablets, and embedded Android browsers. */
@@ -15179,24 +15108,20 @@ var SniffyProfiler = (function(exports) {
 	var mac = !ios && lowerPlatform.startsWith("mac");
 	lowerPlatform.startsWith("win");
 	!android && /^(linux|chrome os)/.test(lowerPlatform);
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/engine.mjs
+	// node_modules/@base-ui/utils/platform/engine.mjs
 	var _CSS$supports;
 	var _CSS;
 	/** WebKit: Safari, all iOS browsers, GNOME Web. Excludes Blink. */
 	var webkit = typeof CSS !== "undefined" && !!((_CSS$supports = (_CSS = CSS).supports) === null || _CSS$supports === void 0 ? void 0 : _CSS$supports.call(_CSS, "-webkit-backdrop-filter:none"));
 	!webkit && lowerUserAgent.includes("firefox");
 	!webkit && lowerUserAgent.includes("chrom");
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/env.mjs
+	// node_modules/@base-ui/utils/platform/env.mjs
 	/** Running in jsdom or HappyDOM (used by unit tests). */
 	var jsdom = /jsdom|happydom/.test(lowerUserAgent);
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
 	var FOCUSABLE_ATTRIBUTE = "data-base-ui-focusable";
 	var TYPEABLE_SELECTOR = "input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/shadowDom.mjs
+	// node_modules/@base-ui/react/internals/shadowDom.mjs
 	function activeElement(doc) {
 		var _element$shadowRoot;
 		let element = doc.activeElement;
@@ -15221,8 +15146,7 @@ var SniffyProfiler = (function(exports) {
 		if ("composedPath" in event) return event.composedPath()[0];
 		return event.target;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
 	function isTargetInsideEnabledTrigger(target, triggerElements) {
 		if (!isElement(target)) return false;
 		const targetElement = target;
@@ -15253,16 +15177,14 @@ var SniffyProfiler = (function(exports) {
 			return true;
 		}
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
 	function getNodeChildren(nodes, id, onlyOpenChildren = true) {
 		return nodes.filter((node) => node.parentId === id).flatMap((child) => {
 			var _child$context;
 			return [...!onlyOpenChildren || ((_child$context = child.context) === null || _child$context === void 0 ? void 0 : _child$context.open) ? [child] : [], ...getNodeChildren(nodes, child.id, onlyOpenChildren)];
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
 	function stopEvent(event) {
 		event.preventDefault();
 		event.stopPropagation();
@@ -15279,8 +15201,7 @@ var SniffyProfiler = (function(exports) {
 		const type = event.type;
 		return type === "click" || type === "mousedown" || type === "keydown" || type === "keyup";
 	}
-	//#endregion
-	//#region node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+	// node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
 	/**
 	* Custom positioning reference element.
 	* @see https://floating-ui.com/docs/virtual-elements
@@ -15408,8 +15329,7 @@ var SniffyProfiler = (function(exports) {
 			y
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
 	function isIndexOutOfListBounds(list, index) {
 		return index < 0 || index >= list.length;
 	}
@@ -15445,16 +15365,14 @@ var SniffyProfiler = (function(exports) {
 		if (typeof element.checkVisibility === "function") return element.checkVisibility();
 		return styles.display !== "none" && styles.display !== "contents";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
+	// node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
 	var NumberFieldRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useNumberFieldRootContext() {
 		const context = import_react.useContext(NumberFieldRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(43));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
+	// node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
 	var FieldControlDataAttributes = /*#__PURE__*/ function(FieldControlDataAttributes) {
 		/**
 		* Present when the field is disabled.
@@ -15486,8 +15404,7 @@ var SniffyProfiler = (function(exports) {
 		FieldControlDataAttributes["focused"] = "data-focused";
 		return FieldControlDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-constants/constants.mjs
+	// node_modules/@base-ui/react/internals/field-constants/constants.mjs
 	var DEFAULT_VALIDITY_STATE = {
 		badInput: false,
 		customError: false,
@@ -15517,8 +15434,7 @@ var SniffyProfiler = (function(exports) {
 		if (value) return { [FieldControlDataAttributes.valid]: "" };
 		return { [FieldControlDataAttributes.invalid]: "" };
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
+	// node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
 	var DEFAULT_FIELD_ROOT_CONTEXT = {
 		invalid: void 0,
 		name: void 0,
@@ -15560,8 +15476,7 @@ var SniffyProfiler = (function(exports) {
 		if (context.setValidityData === NOOP && !optional) throw new Error(formatErrorMessage(28));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/form-context/FormContext.mjs
+	// node_modules/@base-ui/react/internals/form-context/FormContext.mjs
 	var FormContext = /*#__PURE__*/ import_react.createContext({
 		formRef: { current: { fields: /* @__PURE__ */ new Map() } },
 		errors: {},
@@ -15572,8 +15487,7 @@ var SniffyProfiler = (function(exports) {
 	function useFormContext() {
 		return import_react.useContext(FormContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
+	// node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
 	/**
 	* A context for providing [labelable elements](https://html.spec.whatwg.org/multipage/forms.html#category-label)\
 	* with an accessible name (label) and description.
@@ -15590,8 +15504,7 @@ var SniffyProfiler = (function(exports) {
 	function useLabelableContext() {
 		return import_react.useContext(LabelableContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
+	// node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
 	function useLabelableId(params = {}) {
 		const { id, implicit = false, controlRef } = params;
 		const { controlId, registerControlId } = useLabelableContext();
@@ -15641,22 +15554,19 @@ var SniffyProfiler = (function(exports) {
 		}, [unregisterControlId]);
 		return controlId ?? defaultId;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
 	var stateAttributesMapping$4 = {
 		inputValue: () => null,
 		value: () => null,
 		...fieldValidityMapping
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/stringifyLocale.mjs
+	// node_modules/@base-ui/react/utils/stringifyLocale.mjs
 	function stringifyLocale(locale) {
 		if (Array.isArray(locale)) return locale.map((value) => stringifyLocale(value)).join(",");
 		if (locale == null) return "";
 		return String(locale);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/formatNumber.mjs
+	// node_modules/@base-ui/react/utils/formatNumber.mjs
 	var cache = /* @__PURE__ */ new Map();
 	function getFormatter(locale, options) {
 		const optionsString = JSON.stringify({
@@ -15673,8 +15583,7 @@ var SniffyProfiler = (function(exports) {
 		if (value == null) return "";
 		return getFormatter(locale, options).format(value);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/parse.mjs
+	// node_modules/@base-ui/react/number-field/utils/parse.mjs
 	var HAN_NUMERALS = [
 		"零",
 		"〇",
@@ -15911,13 +15820,11 @@ var SniffyProfiler = (function(exports) {
 		if (!Number.isFinite(num)) return null;
 		return num;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/clamp.mjs
+	// node_modules/@base-ui/react/internals/clamp.mjs
 	function clamp(val, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER) {
 		return Math.max(min, Math.min(val, max));
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/validate.mjs
+	// node_modules/@base-ui/react/number-field/utils/validate.mjs
 	var STEP_EPSILON_FACTOR = 1e-10;
 	var MAX_FLOATING_POINT_CLEANUP_DELTA = 1e-10;
 	function hasNumberFormatRoundingOptions(format) {
@@ -15952,17 +15859,13 @@ var SniffyProfiler = (function(exports) {
 	function toValidatedNumber(value, { step, minWithDefault, maxWithDefault, minWithZeroDefault, format, snapOnStep, small, clamp: shouldClamp }) {
 		if (value === null) return value;
 		let nextValue = value;
-		if (step != null && snapOnStep && step !== 0) {
-			const base = small || minWithDefault === Number.MIN_SAFE_INTEGER ? minWithZeroDefault : minWithDefault;
-			nextValue = snapToStep(nextValue, base, step, small ? "nearest" : "directional");
-		}
+		if (step != null && snapOnStep && step !== 0) nextValue = snapToStep(nextValue, small || minWithDefault === Number.MIN_SAFE_INTEGER ? minWithZeroDefault : minWithDefault, step, small ? "nearest" : "directional");
 		if (shouldClamp) nextValue = clamp(nextValue, minWithDefault, maxWithDefault);
 		if (step == null && !hasNumberFormatRoundingOptions(format)) return nextValue;
 		const roundedValue = removeFloatingPointErrors(nextValue, format);
 		return shouldClamp ? clamp(roundedValue, minWithDefault, maxWithDefault) : roundedValue;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
+	// node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
 	/**
 	* Groups all parts of the number field and manages its state.
 	* Renders a `<div>` element.
@@ -16221,8 +16124,7 @@ var SniffyProfiler = (function(exports) {
 			})]
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
+	// node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
 	/**
 	* Groups the input with the increment and decrement buttons.
 	* Renders a `<div>` element.
@@ -16239,8 +16141,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: stateAttributesMapping$4
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/useTimeout.mjs
+	// node_modules/@base-ui/utils/useTimeout.mjs
 	var EMPTY$1 = 0;
 	var Timeout = class Timeout {
 		constructor() {
@@ -16280,8 +16181,7 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useInterval.mjs
+	// node_modules/@base-ui/utils/useInterval.mjs
 	var EMPTY = 0;
 	var Interval = class Interval extends Timeout {
 		constructor(..._args) {
@@ -16314,8 +16214,7 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/usePressAndHold.mjs
+	// node_modules/@base-ui/react/internals/usePressAndHold.mjs
 	var DEFAULT_TICK_DELAY = 60;
 	var DEFAULT_START_DELAY = 400;
 	var DEFAULT_SCROLL_DISTANCE = 8;
@@ -16446,8 +16345,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/useNumberFieldButton.mjs
+	// node_modules/@base-ui/react/number-field/root/useNumberFieldButton.mjs
 	var SELECT_NONE_STYLE = {
 		WebkitUserSelect: "none",
 		userSelect: "none"
@@ -16522,8 +16420,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
+	// node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
 	/**
 	* Shared implementation for the increment and decrement stepper buttons. They differ only in the
 	* direction they step and the boundary (`max` vs `min`) at which they become disabled.
@@ -16569,8 +16466,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: stateAttributesMapping$4
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
+	// node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
 	/**
 	* A stepper button that increases the field value when clicked.
 	* Renders a `<button>` element.
@@ -16580,8 +16476,7 @@ var SniffyProfiler = (function(exports) {
 	var NumberFieldIncrement = /*#__PURE__*/ import_react.forwardRef(function NumberFieldIncrement(componentProps, forwardedRef) {
 		return useNumberFieldStepperButton(componentProps, forwardedRef, true);
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
+	// node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
 	/**
 	* A stepper button that decreases the field value when clicked.
 	* Renders a `<button>` element.
@@ -16591,8 +16486,7 @@ var SniffyProfiler = (function(exports) {
 	var NumberFieldDecrement = /*#__PURE__*/ import_react.forwardRef(function NumberFieldDecrement(componentProps, forwardedRef) {
 		return useNumberFieldStepperButton(componentProps, forwardedRef, false);
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
+	// node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
 	function useRegisterFieldControl(controlRef, id, value, getFormValueOverride, enabled = true, name) {
 		const { registerFieldControl } = useFieldRootContext();
 		const sourceRef = import_react.useRef(null);
@@ -16620,8 +16514,7 @@ var SniffyProfiler = (function(exports) {
 			value
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useValueChanged.mjs
+	// node_modules/@base-ui/react/internals/useValueChanged.mjs
 	function useValueChanged(value, onChange) {
 		const valueRef = import_react.useRef(value);
 		const onChangeCallback = useStableCallback(onChange);
@@ -16633,8 +16526,7 @@ var SniffyProfiler = (function(exports) {
 			valueRef.current = value;
 		}, [value]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
+	// node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
 	var NAVIGATE_KEYS = /* @__PURE__ */ new Set([
 		"Backspace",
 		"Delete",
@@ -16850,8 +16742,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: stateAttributesMapping$4
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/mergeCleanups.mjs
+	// node_modules/@base-ui/utils/mergeCleanups.mjs
 	/**
 	* Combines multiple cleanup functions into a single cleanup function.
 	*/
@@ -16863,16 +16754,14 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
+	// node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
 	var SwitchRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useSwitchRootContext() {
 		const context = import_react.useContext(SwitchRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(63));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRootDataAttributes.mjs
+	// node_modules/@base-ui/react/switch/root/SwitchRootDataAttributes.mjs
 	var SwitchRootDataAttributes = /*#__PURE__*/ function(SwitchRootDataAttributes) {
 		/**
 		* Present when the switch is checked.
@@ -16920,8 +16809,7 @@ var SniffyProfiler = (function(exports) {
 		SwitchRootDataAttributes["focused"] = "data-focused";
 		return SwitchRootDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/switch/stateAttributesMapping.mjs
 	var stateAttributesMapping$3 = {
 		...fieldValidityMapping,
 		checked(value) {
@@ -16929,8 +16817,7 @@ var SniffyProfiler = (function(exports) {
 			return { [SwitchRootDataAttributes.unchecked]: "" };
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
+	// node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
 	/**
 	* @internal
 	*/
@@ -16962,8 +16849,7 @@ var SniffyProfiler = (function(exports) {
 		const labels = labelSource.labels;
 		return labels && labels[0];
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
+	// node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
 	/**
 	* Represents the switch itself.
 	* Renders a `<span>` element and a hidden `<input>` beside.
@@ -17114,8 +17000,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/thumb/SwitchThumb.mjs
+	// node_modules/@base-ui/react/switch/thumb/SwitchThumb.mjs
 	/**
 	* The movable part of the switch that indicates whether the switch is on or off.
 	* Renders a `<span>`.
@@ -17131,8 +17016,7 @@ var SniffyProfiler = (function(exports) {
 			props: elementProps
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
+	// node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
 	var CompositeListContext = /*#__PURE__*/ import_react.createContext({
 		register: () => {},
 		unregister: () => {},
@@ -17145,8 +17029,7 @@ var SniffyProfiler = (function(exports) {
 	function useCompositeListContext() {
 		return import_react.useContext(CompositeListContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
+	// node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
 	/**
 	* Provides context for a list of items in a composite component.
 	* @internal
@@ -17266,8 +17149,7 @@ var SniffyProfiler = (function(exports) {
 		if (position & Node.DOCUMENT_POSITION_PRECEDING || position & Node.DOCUMENT_POSITION_CONTAINS) return 1;
 		return 0;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs
+	// node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs
 	/**
 	* @internal
 	*/
@@ -17277,8 +17159,7 @@ var SniffyProfiler = (function(exports) {
 		if (context === void 0) throw new Error(formatErrorMessage(64));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs
+	// node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs
 	var TabsRootDataAttributes = /*#__PURE__*/ function(TabsRootDataAttributes) {
 		/**
 		* Indicates the direction of the activation (based on the previous active tab).
@@ -17292,11 +17173,9 @@ var SniffyProfiler = (function(exports) {
 		TabsRootDataAttributes["orientation"] = "data-orientation";
 		return TabsRootDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs
 	var tabsStateAttributesMapping = { tabActivationDirection: (dir) => ({ [TabsRootDataAttributes.activationDirection]: dir }) };
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRoot.mjs
+	// node_modules/@base-ui/react/tabs/root/TabsRoot.mjs
 	/**
 	* Groups the tabs and the corresponding panels.
 	* Renders a `<div>` element.
@@ -17507,11 +17386,9 @@ var SniffyProfiler = (function(exports) {
 		}
 		return "none";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/constants.mjs
+	// node_modules/@base-ui/react/internals/composite/constants.mjs
 	var ACTIVE_COMPOSITE_ITEM = "data-composite-item-active";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
+	// node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
 	var IndexGuessBehavior = /*#__PURE__*/ function(IndexGuessBehavior) {
 		IndexGuessBehavior[IndexGuessBehavior["None"] = 0] = "None";
 		IndexGuessBehavior[IndexGuessBehavior["GuessFromOrder"] = 1] = "GuessFromOrder";
@@ -17582,8 +17459,7 @@ var SniffyProfiler = (function(exports) {
 			index
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
+	// node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
 	function useCompositeItem(params = {}) {
 		const { highlightItemOnHover, highlightedIndex, onHighlightedIndexChange } = useCompositeRootContext();
 		const { ref, index } = useCompositeListItem(params);
@@ -17607,16 +17483,14 @@ var SniffyProfiler = (function(exports) {
 			index
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/list/TabsListContext.mjs
+	// node_modules/@base-ui/react/tabs/list/TabsListContext.mjs
 	var TabsListContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTabsListContext() {
 		const context = import_react.useContext(TabsListContext);
 		if (context === void 0) throw new Error(formatErrorMessage(65));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/tab/TabsTab.mjs
+	// node_modules/@base-ui/react/tabs/tab/TabsTab.mjs
 	/**
 	* An individual interactive tab button that toggles the corresponding panel.
 	* Renders a `<button>` element.
@@ -17729,8 +17603,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: tabsStateAttributesMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/getCssDimensions.mjs
+	// node_modules/@base-ui/react/utils/getCssDimensions.mjs
 	function getCssDimensions$1(element) {
 		const css = getComputedStyle$1(element);
 		let width = parseFloat(css.width) || 0;
@@ -17747,8 +17620,7 @@ var SniffyProfiler = (function(exports) {
 			height
 		};
 	}
-	//#endregion
-	//#region node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
+	// node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
 	/**
 	* @license React
 	* use-sync-external-store-shim.production.js
@@ -17807,13 +17679,11 @@ var SniffyProfiler = (function(exports) {
 		var shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 		exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 	}));
-	//#endregion
-	//#region node_modules/use-sync-external-store/shim/index.js
+	// node_modules/use-sync-external-store/shim/index.js
 	var require_shim = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_use_sync_external_store_shim_production();
 	}));
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useIsHydrating.mjs
+	// node_modules/@base-ui/react/utils/useIsHydrating.mjs
 	var import_shim = require_shim();
 	function subscribe() {
 		return NOOP;
@@ -17831,8 +17701,7 @@ var SniffyProfiler = (function(exports) {
 	function useIsHydrating() {
 		return (0, import_shim.useSyncExternalStore)(subscribe, getSnapshot, getServerSnapshot);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs
+	// node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs
 	var TabsIndicatorCssVars = /*#__PURE__*/ function(TabsIndicatorCssVars) {
 		/**
 		* Indicates the distance on the left side from the parent's container if the tab is active.
@@ -17866,8 +17735,7 @@ var SniffyProfiler = (function(exports) {
 		TabsIndicatorCssVars["activeTabHeight"] = "--active-tab-height";
 		return TabsIndicatorCssVars;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
+	// node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
 	/**
 	* @internal
 	*/
@@ -17879,8 +17747,7 @@ var SniffyProfiler = (function(exports) {
 	function useCSPContext() {
 		return import_react.useContext(CSPContext) ?? DEFAULT_CSP_CONTEXT_VALUE;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs
+	// node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs
 	var stateAttributesMapping$2 = {
 		...tabsStateAttributesMapping,
 		activeTabPosition: () => null,
@@ -17978,14 +17845,12 @@ var SniffyProfiler = (function(exports) {
 			suppressHydrationWarning: true
 		})] });
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/inertValue.mjs
+	// node_modules/@base-ui/utils/inertValue.mjs
 	function inertValue(value) {
 		if (isReactVersionAtLeast(19)) return value;
 		return value ? "true" : void 0;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs
+	// node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs
 	var TabsPanelDataAttributes = function(TabsPanelDataAttributes) {
 		/**
 		* Indicates the index of the tab panel.
@@ -18015,8 +17880,7 @@ var SniffyProfiler = (function(exports) {
 		TabsPanelDataAttributes[TabsPanelDataAttributes["endingStyle"] = TransitionStatusDataAttributes.endingStyle] = "endingStyle";
 		return TabsPanelDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs
+	// node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs
 	var stateAttributesMapping$1 = {
 		...tabsStateAttributesMapping,
 		...transitionStatusMapping
@@ -18089,13 +17953,11 @@ var SniffyProfiler = (function(exports) {
 		if (!(keepMounted || mounted)) return null;
 		return element;
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/isElementDisabled.mjs
+	// node_modules/@base-ui/utils/isElementDisabled.mjs
 	function isElementDisabled(element) {
 		return element == null || element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/composite.mjs
+	// node_modules/@base-ui/react/internals/composite/composite.mjs
 	var ARROW_UP = "ArrowUp";
 	var ARROW_DOWN = "ArrowDown";
 	var ARROW_LEFT = "ArrowLeft";
@@ -18190,8 +18052,7 @@ var SniffyProfiler = (function(exports) {
 			scrollPaddingLeft: parseFloat(styles.scrollPaddingLeft) || 0
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
+	// node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 	var EMPTY_ARRAY = [];
 	function useCompositeRoot(params) {
 		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation = false, disabledIndices, modifierKeys = EMPTY_ARRAY } = params;
@@ -18301,17 +18162,19 @@ var SniffyProfiler = (function(exports) {
 				if (event.key === "Home") nextIndex = minIndex;
 				else if (event.key === "End") nextIndex = maxIndex;
 			}
-			if (nextIndex === highlightedIndex && (forwardKeys.includes(event.key) || backwardKeys.includes(event.key))) if (loopFocus && nextIndex === maxIndex && forwardKeys.includes(event.key)) {
-				nextIndex = minIndex;
-				if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
-			} else if (loopFocus && nextIndex === minIndex && backwardKeys.includes(event.key)) {
-				nextIndex = maxIndex;
-				if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
-			} else nextIndex = findNonDisabledListIndex(elementsRef.current, {
-				startingIndex: nextIndex,
-				decrement: backwardKeys.includes(event.key),
-				disabledIndices
-			});
+			if (nextIndex === highlightedIndex && (forwardKeys.includes(event.key) || backwardKeys.includes(event.key))) {
+				if (loopFocus && nextIndex === maxIndex && forwardKeys.includes(event.key)) {
+					nextIndex = minIndex;
+					if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+				} else if (loopFocus && nextIndex === minIndex && backwardKeys.includes(event.key)) {
+					nextIndex = maxIndex;
+					if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+				} else nextIndex = findNonDisabledListIndex(elementsRef.current, {
+					startingIndex: nextIndex,
+					decrement: backwardKeys.includes(event.key),
+					disabledIndices
+				});
+			}
 			if (nextIndex !== highlightedIndex && !isIndexOutOfListBounds(elementsRef.current, nextIndex)) {
 				if (stopEventPropagation) event.stopPropagation();
 				if (preventedKeys.has(event.key)) event.preventDefault();
@@ -18348,8 +18211,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		return false;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
+	// node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
 	/**
 	* @internal
 	*/
@@ -18358,8 +18220,7 @@ var SniffyProfiler = (function(exports) {
 		const context = import_react.useContext(DirectionContext);
 		return (context === null || context === void 0 ? void 0 : context.direction) ?? "ltr";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
+	// node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 	/**
 	* @internal
 	*/
@@ -18412,8 +18273,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/list/TabsList.mjs
+	// node_modules/@base-ui/react/tabs/list/TabsList.mjs
 	/**
 	* Groups the individual tab buttons.
 	* Renders a `<div>` element.
@@ -18509,8 +18369,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/index.parts.mjs
+	// node_modules/@base-ui/react/tabs/index.parts.mjs
 	var index_parts_exports = /* @__PURE__ */ __exportAll({
 		Indicator: () => TabsIndicator,
 		List: () => TabsList,
@@ -18518,8 +18377,7 @@ var SniffyProfiler = (function(exports) {
 		Root: () => TabsRoot,
 		Tab: () => TabsTab
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/fastHooks.mjs
+	// node_modules/@base-ui/utils/fastHooks.mjs
 	var hooks = [];
 	var currentInstance = void 0;
 	function getInstance() {
@@ -18552,16 +18410,14 @@ var SniffyProfiler = (function(exports) {
 	function createInstance() {
 		return { didInitialize: false };
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
+	// node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
 	var TooltipRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTooltipRootContext(optional) {
 		const context = import_react.useContext(TooltipRootContext);
 		if (context === void 0 && !optional) throw new Error(formatErrorMessage(72));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
 	function resolveValue(value, pointerType) {
 		if (pointerType != null && !isMouseLikePointerType(pointerType)) return 0;
 		if (typeof value === "function") return value();
@@ -18582,8 +18438,7 @@ var SniffyProfiler = (function(exports) {
 	function isHoverOpenEvent(openEventType) {
 		return (openEventType === null || openEventType === void 0 ? void 0 : openEventType.includes("mouse")) && openEventType !== "mousedown";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
 	var FloatingDelayGroupContext = /*#__PURE__*/ import_react.createContext({
 		hasProvider: false,
 		timeoutMs: 0,
@@ -18760,25 +18615,18 @@ var SniffyProfiler = (function(exports) {
 			isInstantPhase
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
 	function createAttribute(name) {
 		return `data-base-ui-${name}`;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/constants.mjs
+	// node_modules/@base-ui/react/internals/constants.mjs
 	var DISABLED_TRANSITIONS_STYLE = { style: { transition: "none" } };
-	var BASE_UI_SWIPE_IGNORE_ATTRIBUTE = "data-base-ui-swipe-ignore";
-	var LEGACY_SWIPE_IGNORE_ATTRIBUTE = "data-swipe-ignore";
-	`${BASE_UI_SWIPE_IGNORE_ATTRIBUTE}`;
-	`${LEGACY_SWIPE_IGNORE_ATTRIBUTE}`;
 	/**
 	* Used by regular popups that usually aren't scrollable and are allowed to
 	* freely flip to any axis of placement.
 	*/
 	var POPUP_COLLISION_AVOIDANCE = { fallbackAxisSide: "end" };
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
 	var PortalContext = /*#__PURE__*/ import_react.createContext(null);
 	var usePortalContext = () => import_react.useContext(PortalContext);
 	var attr = createAttribute("portal");
@@ -18834,8 +18682,7 @@ var SniffyProfiler = (function(exports) {
 			portalSubtree: containerElement && portalElement ? /*#__PURE__*/ import_react_dom.createPortal(portalElement, containerElement) : null
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
 	function createEventEmitter() {
 		const map = /* @__PURE__ */ new Map();
 		return {
@@ -18853,8 +18700,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
 	var FloatingNodeContext = /*#__PURE__*/ import_react.createContext(null);
 	var FloatingTreeContext = /*#__PURE__*/ import_react.createContext(null);
 	var useFloatingParentNodeId = () => {
@@ -18868,8 +18714,7 @@ var SniffyProfiler = (function(exports) {
 		const contextTree = import_react.useContext(FloatingTreeContext);
 		return externalTree ?? contextTree;
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
 	function createVirtualElement(domElement, data) {
 		let offsetX = null;
 		let offsetY = null;
@@ -19017,8 +18862,7 @@ var SniffyProfiler = (function(exports) {
 			trigger: reference
 		} : {}, [enabled, reference]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
 	function alwaysFalse() {
 		return false;
 	}
@@ -19350,8 +19194,7 @@ var SniffyProfiler = (function(exports) {
 			floating
 		]);
 	}
-	//#endregion
-	//#region node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+	// node_modules/@floating-ui/core/dist/floating-ui.core.mjs
 	function computeCoordsFromPlacement(_ref, placement, rtl) {
 		let { reference, floating } = _ref;
 		const sideAxis = getSideAxis(placement);
@@ -19518,7 +19361,7 @@ var SniffyProfiler = (function(exports) {
 	* clipping boundary. Alternative to `autoPlacement`.
 	* @see https://floating-ui.com/docs/flip
 	*/
-	var flip$2 = function(options) {
+	var flip$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "flip",
@@ -19575,9 +19418,7 @@ var SniffyProfiler = (function(exports) {
 							if (placement) resetPlacement = placement;
 							break;
 						}
-						case "initialPlacement":
-							resetPlacement = initialPlacement;
-							break;
+						case "initialPlacement": resetPlacement = initialPlacement;
 					}
 					if (placement !== resetPlacement) return { reset: { placement: resetPlacement } };
 				}
@@ -19601,7 +19442,7 @@ var SniffyProfiler = (function(exports) {
 	* when it is not in the same clipping context as the reference element.
 	* @see https://floating-ui.com/docs/hide
 	*/
-	var hide$3 = function(options) {
+	var hide$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "hide",
@@ -19670,7 +19511,7 @@ var SniffyProfiler = (function(exports) {
 	* object may be passed.
 	* @see https://floating-ui.com/docs/offset
 	*/
-	var offset$2 = function(options) {
+	var offset$1 = function(options) {
 		if (options === void 0) options = 0;
 		return {
 			name: "offset",
@@ -19696,7 +19537,7 @@ var SniffyProfiler = (function(exports) {
 	* keep it in view when it will overflow the clipping boundary.
 	* @see https://floating-ui.com/docs/shift
 	*/
-	var shift$2 = function(options) {
+	var shift$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "shift",
@@ -19744,7 +19585,7 @@ var SniffyProfiler = (function(exports) {
 	/**
 	* Built-in `limiter` that will stop `shift()` at a certain point.
 	*/
-	var limitShift$2 = function(options) {
+	var limitShift$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			options,
@@ -19797,7 +19638,7 @@ var SniffyProfiler = (function(exports) {
 	* width of the reference element.
 	* @see https://floating-ui.com/docs/size
 	*/
-	var size$2 = function(options) {
+	var size$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "size",
@@ -19829,8 +19670,10 @@ var SniffyProfiler = (function(exports) {
 				let availableWidth = overflowAvailableWidth;
 				if (shiftData != null && shiftData.enabled.x) availableWidth = maximumClippingWidth;
 				if (shiftData != null && shiftData.enabled.y) availableHeight = maximumClippingHeight;
-				if (noShift && !alignment) if (isYAxis) availableWidth = width - 2 * max(overflow.left, overflow.right);
-				else availableHeight = height - 2 * max(overflow.top, overflow.bottom);
+				if (noShift && !alignment) {
+					if (isYAxis) availableWidth = width - 2 * max(overflow.left, overflow.right);
+					else availableHeight = height - 2 * max(overflow.top, overflow.bottom);
+				}
 				await apply({
 					...state,
 					availableWidth,
@@ -19842,8 +19685,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	};
-	//#endregion
-	//#region node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+	// node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
 	function getCssDimensions(element) {
 		const css = getComputedStyle$1(element);
 		let width = parseFloat(css.width) || 0;
@@ -19898,9 +19740,11 @@ var SniffyProfiler = (function(exports) {
 		const clientRect = element.getBoundingClientRect();
 		const domElement = unwrapElement(element);
 		let scale = createCoords(1);
-		if (includeScale) if (offsetParent) {
-			if (isElement(offsetParent)) scale = getScale(offsetParent);
-		} else scale = getScale(element);
+		if (includeScale) {
+			if (offsetParent) {
+				if (isElement(offsetParent)) scale = getScale(offsetParent);
+			} else scale = getScale(element);
+		}
 		const visualOffsets = shouldAddVisualOffsets(domElement, isFixedStrategy, offsetParent) ? getVisualOffsets(domElement) : createCoords(0);
 		let x = (clientRect.left + visualOffsets.x) / scale.x;
 		let y = (clientRect.top + visualOffsets.y) / scale.y;
@@ -20167,8 +20011,7 @@ var SniffyProfiler = (function(exports) {
 	}
 	var getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -20320,37 +20163,37 @@ var SniffyProfiler = (function(exports) {
 	* object may be passed.
 	* @see https://floating-ui.com/docs/offset
 	*/
-	var offset$1 = offset$2;
+	var offset$2 = offset$1;
 	/**
 	* Optimizes the visibility of the floating element by shifting it in order to
 	* keep it in view when it will overflow the clipping boundary.
 	* @see https://floating-ui.com/docs/shift
 	*/
-	var shift$1 = shift$2;
+	var shift$2 = shift$1;
 	/**
 	* Optimizes the visibility of the floating element by flipping the `placement`
 	* in order to keep it in view when the preferred placement(s) will overflow the
 	* clipping boundary. Alternative to `autoPlacement`.
 	* @see https://floating-ui.com/docs/flip
 	*/
-	var flip$1 = flip$2;
+	var flip$2 = flip$1;
 	/**
 	* Provides data that allows you to change the size of the floating element —
 	* for instance, prevent it from overflowing the clipping boundary or match the
 	* width of the reference element.
 	* @see https://floating-ui.com/docs/size
 	*/
-	var size$1 = size$2;
+	var size$2 = size$1;
 	/**
 	* Provides data to hide the floating element in applicable situations, such as
 	* when it is not in the same clipping context as the reference element.
 	* @see https://floating-ui.com/docs/hide
 	*/
-	var hide$2 = hide$3;
+	var hide$3 = hide$1;
 	/**
 	* Built-in `limiter` that will stop `shift()` at a certain point.
 	*/
-	var limitShift$1 = limitShift$2;
+	var limitShift$2 = limitShift$1;
 	/**
 	* Computes the `x` and `y` coordinates that will place the floating element
 	* next to a given reference element.
@@ -20368,8 +20211,7 @@ var SniffyProfiler = (function(exports) {
 			platform: platformWithCache
 		});
 	};
-	//#endregion
-	//#region node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
+	// node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
 	var index = typeof document !== "undefined" ? import_react.useLayoutEffect : function noop() {};
 	function deepEqual(a, b) {
 		if (a === b) return true;
@@ -20568,7 +20410,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/offset
 	*/
 	var offset = (options, deps) => {
-		const result = offset$1(options);
+		const result = offset$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20581,7 +20423,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/shift
 	*/
 	var shift = (options, deps) => {
-		const result = shift$1(options);
+		const result = shift$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20593,7 +20435,7 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var limitShift = (options, deps) => {
 		return {
-			fn: limitShift$1(options).fn,
+			fn: limitShift$2(options).fn,
 			options: [options, deps]
 		};
 	};
@@ -20604,7 +20446,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/flip
 	*/
 	var flip = (options, deps) => {
-		const result = flip$1(options);
+		const result = flip$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20618,7 +20460,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/size
 	*/
 	var size = (options, deps) => {
-		const result = size$1(options);
+		const result = size$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20630,16 +20472,15 @@ var SniffyProfiler = (function(exports) {
 	* when it is not in the same clipping context as the reference element.
 	* @see https://floating-ui.com/docs/hide
 	*/
-	var hide$1 = (options, deps) => {
-		const result = hide$2(options);
+	var hide$2 = (options, deps) => {
+		const result = hide$3(options);
 		return {
 			name: result.name,
 			fn: result.fn,
 			options: [options, deps]
 		};
 	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/useOnFirstRender.mjs
+	// node_modules/@base-ui/utils/useOnFirstRender.mjs
 	function useOnFirstRender(fn) {
 		const ref = import_react.useRef(true);
 		if (ref.current) {
@@ -20647,8 +20488,7 @@ var SniffyProfiler = (function(exports) {
 			fn();
 		}
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/createSelector.mjs
+	// node_modules/@base-ui/utils/store/createSelector.mjs
 	/**
 	* The NoOptionalParams type is a utility type that checks if a function has optional or default parameters.
 	* If the function has optional or default parameters, it returns a string literal type with an error message.
@@ -20701,8 +20541,7 @@ var SniffyProfiler = (function(exports) {
 		else throw new Error("Missing arguments");
 		return selector;
 	};
-	//#endregion
-	//#region node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
+	// node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
 	/**
 	* @license React
 	* use-sync-external-store-shim/with-selector.production.js
@@ -20773,8 +20612,7 @@ var SniffyProfiler = (function(exports) {
 			return value;
 		};
 	}));
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/useStore.mjs
+	// node_modules/@base-ui/utils/store/useStore.mjs
 	var import_with_selector = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_with_selector_production();
 	})))();
@@ -20865,8 +20703,7 @@ var SniffyProfiler = (function(exports) {
 	function useStoreLegacy(store, selector, a1, a2, a3) {
 		return (0, import_with_selector.useSyncExternalStoreWithSelector)(store.subscribe, store.getSnapshot, store.getSnapshot, (state) => selector(state, a1, a2, a3));
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/Store.mjs
+	// node_modules/@base-ui/utils/store/Store.mjs
 	/**
 	* A data store implementation that allows subscribing to state changes and updating the state.
 	* It uses an observer pattern to notify subscribers when the state changes.
@@ -20963,8 +20800,7 @@ var SniffyProfiler = (function(exports) {
 			return useStore(this, selector, a1, a2, a3);
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/ReactStore.mjs
+	// node_modules/@base-ui/utils/store/ReactStore.mjs
 	/**
 	* A Store that supports controlled state keys, non-reactive values and provides utility methods for React.
 	*/
@@ -21058,8 +20894,7 @@ var SniffyProfiler = (function(exports) {
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -21119,8 +20954,7 @@ var SniffyProfiler = (function(exports) {
 			});
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
 	var selectors$1 = {
 		open: createSelector((state) => state.open),
 		transitionStatus: createSelector((state) => state.transitionStatus),
@@ -21194,8 +21028,7 @@ var SniffyProfiler = (function(exports) {
 			this.syncOnly = syncOnly;
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
 	/**
 	* Keeps a FloatingRootStore in sync with the provided PopupStore.
 	* Uses the provided FloatingRootStore when one exists, otherwise creates one once and updates it on every render.
@@ -21242,8 +21075,7 @@ var SniffyProfiler = (function(exports) {
 		store.context.nested = nested;
 		return store;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
+	// node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
 	var FOCUSABLE_POPUP_PROPS = {
 		tabIndex: -1,
 		[FOCUSABLE_ATTRIBUTE]: ""
@@ -21523,8 +21355,7 @@ var SniffyProfiler = (function(exports) {
 			});
 		}, [store]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
+	// node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
 	/**
 	* Data structure to keep track of popup trigger elements by their IDs.
 	* Uses both a set of Elements and a map of IDs to Elements for efficient lookups.
@@ -21594,8 +21425,7 @@ var SniffyProfiler = (function(exports) {
 			return this.idMap.size;
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/getEmptyRootContext.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/getEmptyRootContext.mjs
 	function getEmptyRootContext() {
 		return new FloatingRootStore({
 			open: false,
@@ -21609,8 +21439,7 @@ var SniffyProfiler = (function(exports) {
 			onOpenChange: void 0
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/store.mjs
+	// node_modules/@base-ui/react/utils/popups/store.mjs
 	/**
 	* State common to all popup stores.
 	*/
@@ -21693,8 +21522,7 @@ var SniffyProfiler = (function(exports) {
 		popupElement: createSelector((state) => state.popupElement),
 		positionerElement: createSelector((state) => state.positionerElement)
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
 	function useFloatingRootContext(options) {
 		const { open = false, onOpenChange, elements = {} } = options;
 		const floatingId = useId$1();
@@ -21732,8 +21560,7 @@ var SniffyProfiler = (function(exports) {
 		store.context.nested = nested;
 		return store;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
 	/**
 	* Provides data to position a floating element and context to add interactions.
 	* @see https://floating-ui.com/docs/useFloating
@@ -21851,8 +21678,7 @@ var SniffyProfiler = (function(exports) {
 			store
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
 	var isMacSafari = mac && webkit;
 	/**
 	* Opens the floating element while the reference element has focus, like CSS
@@ -21963,8 +21789,7 @@ var SniffyProfiler = (function(exports) {
 			trigger: reference
 		} : {}, [enabled, reference]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
 	var HoverInteraction = class HoverInteraction {
 		constructor() {
 			_defineProperty(this, "dispose", () => {
@@ -22028,8 +21853,7 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(data.hoverInteractionState.disposeEffect);
 		return data.hoverInteractionState;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
 	/**
 	* Provides hover interactions that should be attached to the floating element.
 	*/
@@ -22182,8 +22006,7 @@ var SniffyProfiler = (function(exports) {
 			childClosedTimeout
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
 	var EMPTY_REF = { current: null };
 	/**
 	* Provides hover interactions that should be attached to reference or trigger
@@ -22420,8 +22243,7 @@ var SniffyProfiler = (function(exports) {
 			checkShouldOpen
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
+	// node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
 	var CURSOR_SPEED_THRESHOLD = .1;
 	var CURSOR_SPEED_THRESHOLD_SQUARED = CURSOR_SPEED_THRESHOLD * CURSOR_SPEED_THRESHOLD;
 	var POLYGON_BUFFER = .5;
@@ -22532,10 +22354,7 @@ var SniffyProfiler = (function(exports) {
 					case "left":
 						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, rect.right - 1, bottom, refRect.left + 1, top);
 						break;
-					case "right":
-						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, refRect.right - 1, bottom, rect.left + 1, top);
-						break;
-					default:
+					case "right": isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, refRect.right - 1, bottom, rect.left + 1, top);
 				}
 				if (isInsideTroughRect) return;
 				if (hasLanded && !isInsideRect(clientX, clientY, refRect)) {
@@ -22588,7 +22407,6 @@ var SniffyProfiler = (function(exports) {
 						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY, commonXTop, rect.top, commonXBottom, rect.bottom);
 						break;
 					}
-					default:
 				}
 				if (!isInsidePolygon) closeIfNoOpenChild();
 				else if (!hasLanded) timeout.start(40, closeIfNoOpenChild);
@@ -22600,8 +22418,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		return fn;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
+	// node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
 	var selectors = {
 		...popupStoreSelectors,
 		disabled: createSelector((state) => state.disabled),
@@ -22653,8 +22470,7 @@ var SniffyProfiler = (function(exports) {
 			hasViewport: false
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
+	// node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
 	/**
 	* Groups all parts of the tooltip.
 	* Doesn't render its own HTML element.
@@ -22755,8 +22571,7 @@ var SniffyProfiler = (function(exports) {
 		});
 		return null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popupStateMapping.mjs
+	// node_modules/@base-ui/react/utils/popupStateMapping.mjs
 	var CommonPopupDataAttributes = function(CommonPopupDataAttributes) {
 		/**
 		* Present when the popup is open.
@@ -22820,14 +22635,12 @@ var SniffyProfiler = (function(exports) {
 			return null;
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
+	// node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
 	var TooltipProviderContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTooltipProviderContext() {
 		return import_react.useContext(TooltipProviderContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/trigger/TooltipTriggerDataAttributes.mjs
+	// node_modules/@base-ui/react/tooltip/trigger/TooltipTriggerDataAttributes.mjs
 	var TooltipTriggerDataAttributes = function(TooltipTriggerDataAttributes) {
 		/**
 		* Present when the corresponding tooltip is open.
@@ -22839,8 +22652,7 @@ var SniffyProfiler = (function(exports) {
 		TooltipTriggerDataAttributes["triggerDisabled"] = "data-trigger-disabled";
 		return TooltipTriggerDataAttributes;
 	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
+	// node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
 	var TOOLTIP_TRIGGER_IDENTIFIER = "data-base-ui-tooltip-trigger";
 	function getTargetElement(event) {
 		if ("composedPath" in event) {
@@ -22907,8 +22719,10 @@ var SniffyProfiler = (function(exports) {
 			const providerDelay = providerContext === null || providerContext === void 0 ? void 0 : providerContext.delay;
 			const groupOpenValue = typeof delayRef.current === "object" ? delayRef.current.open : void 0;
 			let computedOpenDelay = delayWithDefault;
-			if (hasProvider) if (groupOpenValue !== 0) computedOpenDelay = delay ?? providerDelay ?? delayWithDefault;
-			else computedOpenDelay = 0;
+			if (hasProvider) {
+				if (groupOpenValue !== 0) computedOpenDelay = delay ?? providerDelay ?? delayWithDefault;
+				else computedOpenDelay = 0;
+			}
 			return computedOpenDelay;
 		}
 		function isEnabledNestedTriggerTarget(target) {
@@ -23013,16 +22827,14 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: triggerOpenStateMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
+	// node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
 	var TooltipPortalContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTooltipPortalContext() {
 		const value = import_react.useContext(TooltipPortalContext);
 		if (value === void 0) throw new Error(formatErrorMessage(70));
 		return value;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
+	// node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
 	/**
 	* `FloatingPortal` includes tabbable logic handling for focus management.
 	* For components that don't need tabbable logic, use `FloatingPortalLite`.
@@ -23039,8 +22851,7 @@ var SniffyProfiler = (function(exports) {
 		if (!portalSubtree && !portalNode) return null;
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import_react_dom.createPortal(children, portalNode)] });
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
+	// node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
 	/**
 	* A portal element that moves the popup to a different part of the DOM.
 	* By default, the portal element is appended to `<body>`.
@@ -23059,16 +22870,14 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
+	// node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
 	var TooltipPositionerContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTooltipPositionerContext() {
 		const context = import_react.useContext(TooltipPositionerContext);
 		if (context === void 0) throw new Error(formatErrorMessage(71));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
+	// node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
 	/**
 	* Fork of the original `arrow` middleware from Floating UI that allows
 	* configuring the offset parent.
@@ -23129,9 +22938,8 @@ var SniffyProfiler = (function(exports) {
 		...baseArrow(options),
 		options: [options, deps]
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/hideMiddleware.mjs
-	var nativeHideFn = hide$1().fn;
+	// node_modules/@base-ui/react/utils/hideMiddleware.mjs
+	var nativeHideFn = hide$2().fn;
 	var hide = {
 		name: "hide",
 		async fn(state) {
@@ -23141,8 +22949,7 @@ var SniffyProfiler = (function(exports) {
 			return { data: { referenceHidden: ((_nativeHideResult$dat = (await nativeHideFn(state)).data) === null || _nativeHideResult$dat === void 0 ? void 0 : _nativeHideResult$dat.referenceHidden) || anchorHidden } };
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/adaptiveOriginMiddleware.mjs
+	// node_modules/@base-ui/react/utils/adaptiveOriginMiddleware.mjs
 	var DEFAULT_SIDES = {
 		sideX: "left",
 		sideY: "top"
@@ -23192,8 +22999,7 @@ var SniffyProfiler = (function(exports) {
 			};
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useAnchorPositioning.mjs
+	// node_modules/@base-ui/react/utils/useAnchorPositioning.mjs
 	function getLogicalSide(sideParam, renderedSide, isRtl) {
 		const isLogicalSideParam = sideParam === "inline-start" || sideParam === "inline-end";
 		return {
@@ -23516,13 +23322,11 @@ var SniffyProfiler = (function(exports) {
 	function isRef(param) {
 		return param != null && "current" in param;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/getDisabledMountTransitionStyles.mjs
+	// node_modules/@base-ui/react/utils/getDisabledMountTransitionStyles.mjs
 	function getDisabledMountTransitionStyles(transitionStatus) {
 		return transitionStatus === "starting" ? DISABLED_TRANSITIONS_STYLE : EMPTY_OBJECT;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/usePositioner.mjs
+	// node_modules/@base-ui/react/utils/usePositioner.mjs
 	/**
 	* Renders the shared outer Positioner element used by popup components.
 	* Applies the common role, hidden state, transition styles, state attributes, and optional inert styling.
@@ -23545,8 +23349,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: popupStateMapping
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
+	// node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
 	/**
 	* Positions the tooltip against the trigger.
 	* Renders a `<div>` element.
@@ -23608,8 +23411,7 @@ var SniffyProfiler = (function(exports) {
 			children: element
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
+	// node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
 	var stateAttributesMapping = {
 		...popupStateMapping,
 		...transitionStatusMapping
@@ -23667,8 +23469,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/arrow/TooltipArrow.mjs
+	// node_modules/@base-ui/react/tooltip/arrow/TooltipArrow.mjs
 	/**
 	* Displays an element positioned against the tooltip anchor.
 	* Renders a `<div>` element.
@@ -23695,8 +23496,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: popupStateMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/provider/TooltipProvider.mjs
+	// node_modules/@base-ui/react/tooltip/provider/TooltipProvider.mjs
 	/**
 	* Provides a shared delay for multiple tooltips. The grouping logic ensures that
 	* once a tooltip becomes visible, the adjacent tooltips will be shown instantly.
@@ -23722,8 +23522,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	};
-	//#endregion
-	//#region packages/ui/src/primitives.tsx
+	// packages/ui/src/primitives.tsx
 	function cx(...values) {
 		return values.filter(Boolean).join(" ");
 	}
@@ -23875,8 +23674,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	}
-	//#endregion
-	//#region packages/ui/src/registry.tsx
+	// packages/ui/src/registry.tsx
 	function statusDelay(status) {
 		return status >= 0 ? status : status === -1 ? 0 : -status;
 	}
@@ -23938,7 +23736,7 @@ var SniffyProfiler = (function(exports) {
 		const [enabled, setEnabled] = (0, import_react.useState)(item.status >= 0);
 		const [delay, setDelay] = (0, import_react.useState)(statusDelay(item.status));
 		const mutation = useQueuedMutation(save, reload);
-		(0, import_react.useEffect)(() => {
+		(0, import_react.useLayoutEffect)(() => {
 			setEnabled(item.status >= 0);
 			setDelay(statusDelay(item.status));
 		}, [item]);
@@ -24132,8 +23930,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		});
 	}
-	//#endregion
-	//#region apps/profiler/src/app.tsx
+	// apps/profiler/src/app.tsx
 	core_default.registerLanguage("sql", sql);
 	core_default.registerLanguage("java", java);
 	function requestNetworkBytes(stats) {
@@ -24162,11 +23959,12 @@ var SniffyProfiler = (function(exports) {
 		}
 	}
 	function HighlightedCode({ code, language }) {
+		const html = (0, import_react.useMemo)(() => core_default.highlight(code, { language }).value, [code, language]);
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 			className: "overflow-auto whitespace-pre-wrap rounded-md bg-canvas p-3 font-mono text-xs",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 				className: "hljs",
-				dangerouslySetInnerHTML: { __html: (0, import_react.useMemo)(() => core_default.highlight(code, { language }).value, [code, language]) }
+				dangerouslySetInnerHTML: { __html: html }
 			})
 		});
 	}
@@ -24888,8 +24686,7 @@ var SniffyProfiler = (function(exports) {
 			})]
 		});
 	}
-	//#endregion
-	//#region apps/profiler/src/runtime.ts
+	// apps/profiler/src/runtime.ts
 	var interceptorKey = Symbol.for("io.sniffy.xhr-interceptor");
 	function discoverBaseUrl(script) {
 		return new URL(".", script.src).href;
@@ -24943,8 +24740,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		prototype[interceptorKey] = { listeners };
 	}
-	//#endregion
-	//#region apps/profiler/src/index.tsx
+	// apps/profiler/src/index.tsx
 	var RequestChannel = class {
 		constructor() {
 			_defineProperty(this, "listeners", /* @__PURE__ */ new Set());
@@ -24996,7 +24792,6 @@ var SniffyProfiler = (function(exports) {
 	installXhrInterceptor((request) => channel.publish(request));
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => initializeProfiler(), { once: true });
 	else initializeProfiler();
-	//#endregion
 	exports.initializeProfiler = initializeProfiler;
 	return exports;
 })({});

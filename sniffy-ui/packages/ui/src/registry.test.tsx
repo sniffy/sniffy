@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ConnectionRegistry, SniffyClient } from '@sniffy/api';
+import { Profiler } from 'react';
 import { ConnectionRegistryPanel } from './registry';
 
 const registry = (status: number): ConnectionRegistry => ({
@@ -74,6 +75,44 @@ describe('connection registry controls', () => {
     );
     await waitFor(() => expect(socketSwitch).toBeChecked());
     expect(getRegistry).toHaveBeenCalledTimes(2);
+  });
+
+  it('preserves the first socket interaction before mount passive effects run', async () => {
+    const write = deferred<void>();
+    const getRegistry = vi
+      .fn<SniffyClient['getRegistry']>()
+      .mockResolvedValueOnce(registry(0))
+      .mockResolvedValueOnce(registry(0));
+    const setSocket = vi.fn<SniffyClient['setSocket']>().mockReturnValue(write.promise);
+    let clicked = false;
+    // The commit hook exposes the row before its passive effects have run, without a timing delay.
+    const onRender = () => {
+      const socketSwitch = screen.queryByRole('switch', { name: 'Enable example.test:443 socket' });
+      if (!clicked && socketSwitch) {
+        clicked = true;
+        socketSwitch.click();
+      }
+    };
+    await act(async () => {
+      render(
+        <Profiler id="registry" onRender={onRender}>
+          <ConnectionRegistryPanel client={client({ getRegistry, setSocket })} />
+        </Profiler>,
+      );
+    });
+    const socketSwitch = screen.getByRole('switch', { name: 'Enable example.test:443 socket' });
+    expect(clicked).toBe(true);
+    expect(setSocket).toHaveBeenCalledExactlyOnceWith(registry(0).sockets[0], -1);
+    expect(socketSwitch).not.toBeChecked();
+    expect(socketSwitch.closest('td')).toHaveAttribute('data-pending', 'true');
+    expect(getRegistry).toHaveBeenCalledTimes(1);
+
+    await act(async () => write.reject(new Error('write failed')));
+    expect(screen.getByRole('alert')).toHaveTextContent('write failed. Server state was reloaded.');
+    expect(socketSwitch).toBeChecked();
+    expect(socketSwitch.closest('td')).toHaveAttribute('data-pending', 'false');
+    expect(getRegistry).toHaveBeenCalledTimes(2);
+    expect(setSocket).toHaveBeenCalledTimes(1);
   });
 
   it('debounces rapid delays and serializes a newer intent behind an in-flight write', async () => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import type {
   ConnectionRegistry,
@@ -89,7 +89,8 @@ function ConnectivityControls({
   const [enabled, setEnabled] = useState(item.status >= 0);
   const [delay, setDelay] = useState(statusDelay(item.status));
   const mutation = useQueuedMutation(save, reload);
-  useEffect(() => {
+  // Synchronize authoritative values before interaction; a pending passive effect can erase an optimistic change.
+  useLayoutEffect(() => {
     setEnabled(item.status >= 0);
     setDelay(statusDelay(item.status));
   }, [item]);
