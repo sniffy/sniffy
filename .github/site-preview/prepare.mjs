@@ -25,7 +25,7 @@ function download(path, maxBuffer) {
   return result.stdout;
 }
 
-const api = (path) => JSON.parse(download(path, 8 * 1024 * 1024));
+export const api = (path) => JSON.parse(download(path, 8 * 1024 * 1024));
 
 function* pages(path, key, get) {
   for (let page = 1; page <= 100; page++) {
@@ -74,10 +74,14 @@ export function identify(prNumber, runId, sha, trusted, get = api) {
       run.run_attempt === 1,
     "Successful first attempt required",
   );
-  const association = run.pull_requests.find(
+  const associations = run.pull_requests.filter(
     (p) => p.number === pr.number && p.head.sha === sha,
   );
-  assert(association, "PR head missing from run");
+  assert(
+    associations.length === 1 && run.pull_requests.length === 1,
+    "Ambiguous PR association",
+  );
+  const [association] = associations;
   const blobs = new Set();
   for (const ref of new Set([
     trusted,
@@ -222,6 +226,13 @@ export async function stage(bytes, artifact, target) {
 if (import.meta.main) {
   const [pr, run, sha, trusted, directory] = process.argv.slice(2);
   const a = identify(pr, run, sha, trusted);
+  if (process.env.EXPECTED_ARTIFACT || process.env.EXPECTED_DIGEST) {
+    assert(
+      String(a.id) === process.env.EXPECTED_ARTIFACT &&
+        a.digest === process.env.EXPECTED_DIGEST,
+      "Artifact changed since verification",
+    );
+  }
   await stage(
     download(`actions/artifacts/${a.id}/zip`, a.size_in_bytes),
     a,
