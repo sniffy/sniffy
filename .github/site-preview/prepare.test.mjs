@@ -799,6 +799,32 @@ test("cleanup targets only derived numeric preview and distinguishes absent from
   );
 });
 
+test("explicit null error/message metadata remains invalid for non-list operations", async () => {
+  const nullMetadata = { errors: null, messages: null };
+  for (const [url, check] of [
+    [`${cfBase}/subdomain`, /Unexpected preview account subdomain/],
+    [`${cfBase}/workers/sniffy-site-preview`, /Unexpected preview Worker/],
+  ]) {
+    const fixture = nativeFixture([]);
+    await assert.rejects(
+      inventoryPreviews(account, "fixture-token", "fixture", async (u, o) => {
+        const response = await fixture.request(u, o);
+        return u === url
+          ? cfSuccess((await response.json()).result, nullMetadata)
+          : response;
+      }),
+      check,
+    );
+    assert(!fixture.calls.some(([url]) => url.startsWith(listBase)));
+  }
+  await assert.rejects(
+    deletePreview(listBase, preview("pr-7", 7).id, "fixture-token", async () =>
+      cfSuccess(null, nullMetadata),
+    ),
+    /Preview deletion failed/,
+  );
+});
+
 test("rejects mismatched producer, PR, job and artifact identities", () => {
   for (const change of [
     (r) => {
@@ -971,7 +997,13 @@ test("manual inventory/apply entry point discovers absent marked previews using 
   const pr = { ...responses()["pulls/7"], state: "closed" };
   await writeFile(
     join(dir, "responses.json"),
-    JSON.stringify({ [commentInventory]: [oldMarked], "pulls/7": pr }),
+    JSON.stringify({
+      [commentInventory]: [oldMarked],
+      "pulls/7": pr,
+      "pulls/8": { ...pr, number: 8, state: "open" },
+      "pulls/9": { ...pr, number: 9 },
+      "pulls/10": { ...pr, number: 10, state: "open" },
+    }),
   );
   await writeFile(
     join(dir, "gh"),
@@ -997,7 +1029,8 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
     if (process.env.FIXTURE_LIST_PAGES) {
       const body=JSON.parse(process.env.FIXTURE_LIST_PAGES)[Number(new URL(url).searchParams.get('page'))-1];
       if (!body) throw Error('unexpected fixture page');
-      return {ok:true,status:200,json:async()=>body};
+      const status=Number(process.env.FIXTURE_LIST_STATUS || 200);
+      return {ok:status>=200&&status<300,status,json:async()=>body};
     }
     result=[]; result_info={page:1,per_page:100,count:0,total_count:0,total_pages:0};
   }
@@ -1076,7 +1109,7 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
   assert.equal(await readFile(outputs, "utf8"), beforeFailure);
 
   await t.test(
-    "diagnostic-only list envelope and pagination shapes",
+    "list envelope and pagination diagnostics remain redacted",
     async () => {
       const sentinel = "NEVER-LOG-FIXTURE-PAYLOAD";
       const unknownKey = "NEVER-LOG-UNKNOWN-KEY";
@@ -1143,10 +1176,10 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
           messagesKind: "missing",
         },
         {
-          pages: [{ ...complete, errors: null, messages: null }],
+          pages: [{ ...complete, errors: null, messages: undefined }],
           check: "Preview inventory failed",
           errorsKind: "null",
-          messagesKind: "null",
+          messagesKind: "missing",
         },
         {
           pages: [
@@ -1295,6 +1328,130 @@ process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/respo
               "99.75",
             ])
               assert(!stderr.includes(forbidden), `Leaked fixture data`);
+            return true;
+          },
+        );
+        assert.equal(await readFile(outputs, "utf8"), beforeOutputs);
+        assert.equal(await readFile(summary, "utf8"), beforeSummary);
+      }
+    },
+  );
+
+  await t.test(
+    "observed live null/null list envelope through inventory CLI",
+    async () => {
+      const live = {
+        success: true,
+        errors: null,
+        messages: null,
+        result: [7, 8, 9, 10].map((id) => preview(`pr-${id}`, id)),
+        result_info: { page: 1, per_page: 100, total_count: 4, count: 4 },
+      };
+      const invoke = (pages, status = 200, forbidGitHub = false) =>
+        execFileSync(
+          process.execPath,
+          ["--import", fetchFixture, lifecycle, "discover"],
+          {
+            env: {
+              ...env,
+              FIXTURE_LIST_PAGES: JSON.stringify(pages),
+              FIXTURE_LIST_STATUS: String(status),
+              ...(forbidGitHub ? { FIXTURE_FORBID_GITHUB: "1" } : {}),
+            },
+            stdio: "pipe",
+          },
+        );
+      invoke([live]);
+      const beforeOutputs = await readFile(outputs, "utf8");
+      const beforeSummary = await readFile(summary, "utf8");
+      assert.match(beforeOutputs, /prs=\["7","9"\]\n$/);
+      assert.match(
+        beforeSummary,
+        /Inventory: 4\n- Candidates: 7, 9\n- Preserved: 8, 10\n- Errors: none\n$/,
+      );
+      const page = (changes) => ({
+        ...live,
+        result_info: { ...live.result_info, ...changes },
+      });
+      const envelopeFailure = /Preview inventory failed/;
+      const metadataFailure = /Incomplete preview pagination/;
+      const completenessFailure = /Invalid or incomplete preview pagination/;
+      const first = {
+        ...page({ per_page: 2, count: 2 }),
+        result: live.result.slice(0, 2),
+      };
+      const second = {
+        ...page({ page: 2, per_page: 2, count: 2 }),
+        result: live.result.slice(2),
+      };
+      const scenarios = [
+        [[live], envelopeFailure, 403],
+        [[{ ...live, success: false }], envelopeFailure],
+        [[{ ...live, success: undefined }], envelopeFailure],
+        [[{ ...live, success: "true" }], envelopeFailure],
+        [[{ ...live, errors: undefined }], envelopeFailure],
+        [[{ ...live, messages: undefined }], envelopeFailure],
+        [[{ ...live, messages: [] }], envelopeFailure],
+        [[{ ...live, messages: "NEVER-LOG-FIXTURE-PAYLOAD" }], envelopeFailure],
+        [[{ ...live, errors: {} }], envelopeFailure],
+        [[{ ...live, errors: [{ code: 10000 }] }], envelopeFailure],
+        [[{ ...live, result: undefined }], envelopeFailure],
+        [[{ ...live, result: {} }], envelopeFailure],
+        [[{ ...live, result_info: undefined }], metadataFailure],
+        [[page({ page: 2 })], metadataFailure],
+        [[page({ per_page: 0 })], metadataFailure],
+        [[page({ total_count: "4" })], metadataFailure],
+        [[page({ count: 3 })], completenessFailure],
+        [[page({ total_pages: 2 })], completenessFailure],
+        [[page({ total_count: 5 })], completenessFailure],
+        [[{ ...live, result: [] }], completenessFailure],
+        [
+          [first, { ...second, result: second.result.slice(0, 1) }],
+          completenessFailure,
+        ],
+        [
+          [
+            first,
+            {
+              ...second,
+              result_info: { ...second.result_info, total_count: 5 },
+            },
+          ],
+          completenessFailure,
+        ],
+        [
+          [{ ...live, result: [...live.result.slice(0, 3), live.result[0]] }],
+          /Ambiguous Preview inventory/,
+        ],
+        [
+          [
+            {
+              ...live,
+              result: [
+                ...live.result.slice(0, 3),
+                preview("pr-10", 10, "other"),
+              ],
+            },
+          ],
+          /Unexpected Preview slug/,
+        ],
+      ];
+      for (const [pages, check, status] of scenarios) {
+        assert.throws(
+          () => invoke(pages, status, true),
+          (error) => {
+            assert.equal(error.status, 1);
+            const stderr = error.stderr.toString();
+            assert.match(stderr, check);
+            for (const forbidden of [
+              "NEVER-LOG-FIXTURE-PAYLOAD",
+              account,
+              parentId,
+              listBase,
+              "fixture-token",
+              ...live.result.flatMap(({ id, name }) => [id, name]),
+            ])
+              assert(!stderr.includes(forbidden), "Leaked fixture data");
             return true;
           },
         );

@@ -118,6 +118,7 @@ jobs:
         # Inventory errors emit only fixed operation/check labels, HTTP status,
         # integer error codes, allowlisted field kinds and bounded pagination
         # numbers; never dump the Cloudflare response or headers.
+        # List-only null/null success metadata still requires complete pagination.
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PREVIEW_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PREVIEW_API_TOKEN }}
