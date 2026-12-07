@@ -1,0 +1,56 @@
+name: Set up project Maven
+description: Restore Maven and its local repository, then select the project's wrapper version.
+inputs:
+  cache-scope:
+    description: Keep protected publishing caches separate from validation caches.
+    default: ci
+  dependency-set:
+    description: JDK or build profile that selects the dependencies.
+    default: "17"
+outputs:
+  maven-home:
+    description: Maven distribution directory for the multi-architecture tests.
+    value: ${{ steps.wrapper.outputs.home }}
+  repository:
+    description: Local Maven repository for the multi-architecture tests.
+    value: ${{ steps.wrapper.outputs.repository }}
+runs:
+  using: composite
+  steps:
+    - name: Restore Maven distribution
+      id: distribution
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.m2/wrapper/dists
+        key: maven-dist-${{ inputs.cache-scope }}-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
+    - name: Start Maven Wrapper
+      id: wrapper
+      shell: bash
+      env:
+        WGETRC: ${{ github.action_path }}/wgetrc
+        CURL_HOME: ${{ github.action_path }}
+      run: |
+        version=$(./mvnw --batch-mode --version | tr -d '\r')
+        echo "$version"
+        maven_home=$(sed -n 's/^Maven home: //p' <<< "$version")
+        test -n "$maven_home"
+        echo "$maven_home/bin" >> "$GITHUB_PATH"
+        echo "home=$maven_home" >> "$GITHUB_OUTPUT"
+        echo "repository=$HOME/.m2/repository" >> "$GITHUB_OUTPUT"
+
+    - name: Save verified Maven distribution
+      if: steps.distribution.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.m2/wrapper/dists
+        key: ${{ steps.distribution.outputs.cache-primary-key }}
+
+    - name: Cache Maven dependencies
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.m2/repository
+        key: maven-repo-${{ inputs.cache-scope }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.dependency-set }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+        restore-keys: |
+          maven-repo-${{ inputs.cache-scope }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.dependency-set }}-
+          maven-repo-${{ inputs.cache-scope }}-${{ runner.os }}-${{ runner.arch }}-

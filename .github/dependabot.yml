@@ -54,6 +54,9 @@ updates:
       - dependency-name: "org.springframework:spring-web"
         versions:
           - "[6,)"
+      - dependency-name: "org.springframework:spring-webmvc"
+        versions:
+          - "[6,)"
     labels:
       - "dependencies"
       - "java"
@@ -73,6 +76,9 @@ updates:
     open-pull-requests-limit: 0
     ignore:
       - dependency-name: "org.springframework:spring-webmvc"
+        versions:
+          - "[6,)"
+      - dependency-name: "org.springframework:spring-web"
         versions:
           - "[6,)"
     labels:
