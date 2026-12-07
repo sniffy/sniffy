@@ -38,19 +38,26 @@ jobs:
           persist-credentials: false
       - name: Confirm immutable checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
-      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          maven-version: 3.8.6
+          cache-scope: snapshot
       - name: Test snapshot version guard
         run: bash .github/scripts/test-snapshot-versions.sh
       - name: Verify all effective reactor versions
         run: bash .github/scripts/check-snapshot-versions.sh
       - name: Build and test without signing credentials
         run: mvn -B verify -P ci -Dgpg.skip=true
+      - &maven-cache-summary
+        name: Report Maven cache sizes
+        if: always()
+        shell: bash
+        run: bash .github/scripts/maven-cache-summary.sh
 
   verify-signing:
     if: inputs.mode == 'verify-only'
@@ -65,13 +72,15 @@ jobs:
           persist-credentials: false
       - name: Confirm immutable checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
-      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          maven-version: 3.8.6
+          cache-scope: snapshot
       - name: Verify all effective reactor versions
         run: bash .github/scripts/check-snapshot-versions.sh
       - name: Require signing credentials and expected public fingerprint
@@ -102,13 +111,14 @@ jobs:
           printf '%s\n' "$SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$EXPECTED_FINGERPRINT" --detach-sign "$work/test.txt"
           gpg --batch --verify "$work/test.txt.sig" "$work/test.txt"
       - name: Build and sign without deployment
-        run: mvn -B install -P ci -Dmaven.repo.local="$RUNNER_TEMP/snapshot-verify-repository" -Dgpg.keyname="$EXPECTED_FINGERPRINT"
+        run: mvn -B install -P ci -Dmaven.repo.local.head="$RUNNER_TEMP/snapshot-verify-repository" -Dgpg.keyname="$EXPECTED_FINGERPRINT"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
       - name: Verify generated signatures
         run: bash .github/scripts/verify-snapshot-signatures.sh "$RUNNER_TEMP/snapshot-verify-repository/io/sniffy"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
+      - *maven-cache-summary
 
   publish:
     if: inputs.mode == 'publish-snapshot'
@@ -126,16 +136,19 @@ jobs:
           persist-credentials: false
       - name: Confirm immutable checkout
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
-      - uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
+          mvn-server-repository-origins: central:https://central.sonatype.com
+      - name: Set up Maven
+        uses: ./.github/actions/setup-maven
+        timeout-minutes: 5
         with:
-          maven-version: 3.8.6
+          cache-scope: snapshot
       - name: Verify all effective reactor versions
         run: bash .github/scripts/check-snapshot-versions.sh
       - name: Require signing credentials and expected public fingerprint
@@ -171,18 +184,22 @@ jobs:
           MAVEN_PASSWORD: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_PASSWORD }}
         run: test -n "$MAVEN_USERNAME" && test -n "$MAVEN_PASSWORD"
       - name: Publish to Central SNAPSHOT repository
+        timeout-minutes: 40
         run: mvn -B deploy -P sonatype,ci -Dgpg.keyname="$EXPECTED_FINGERPRINT"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
           MAVEN_USERNAME: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_SNAPSHOT_CENTRAL_PASSWORD }}
       - name: Set up Java for GitHub Packages
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
+          mvn-server-repository-origins: github:https://maven.pkg.github.com
       - name: Publish to GitHub Packages
+        timeout-minutes: 40
         run: mvn -B clean deploy -P github,ci -Dgpg.keyname="$EXPECTED_FINGERPRINT"
         env:
           EXPECTED_FINGERPRINT: ${{ vars.MAVEN_SNAPSHOT_SIGNING_FINGERPRINT }}
           GITHUB_TOKEN: ${{ github.token }}
+      - *maven-cache-summary
