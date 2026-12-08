@@ -1,38 +1,39 @@
 var SniffyProfiler = (function(exports) {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	//#region \0rolldown/runtime.js
+	// \0rolldown/runtime.js
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) __defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
-		if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-		return target;
+		if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
-		if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
-			if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-				get: ((k) => from[k]).bind(null, key),
-				enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-			});
+		if (from && typeof from === "object" || typeof from === "function") {
+			for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
+				__defProp(to, key, {
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
+				});
+			}
 		}
 		return to;
 	};
-	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
+	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-	//#endregion
-	//#region node_modules/scheduler/cjs/scheduler.production.js
+	// node_modules/scheduler/cjs/scheduler.production.js
 	/**
 	* @license React
 	* scheduler.production.js
@@ -253,7 +254,7 @@ var SniffyProfiler = (function(exports) {
 					timeout = 250;
 					break;
 				case 5:
-					timeout = 1073741823;
+					timeout = 0x3fffffff;
 					break;
 				case 4:
 					timeout = 1e4;
@@ -286,13 +287,11 @@ var SniffyProfiler = (function(exports) {
 			};
 		};
 	}));
-	//#endregion
-	//#region node_modules/scheduler/index.js
+	// node_modules/scheduler/index.js
 	var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_scheduler_production();
 	}));
-	//#endregion
-	//#region node_modules/react/cjs/react.production.js
+	// node_modules/react/cjs/react.production.js
 	/**
 	* @license React
 	* react.production.js
@@ -667,13 +666,11 @@ var SniffyProfiler = (function(exports) {
 		};
 		exports.version = "19.2.8";
 	}));
-	//#endregion
-	//#region node_modules/react/index.js
+	// node_modules/react/index.js
 	var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_production();
 	}));
-	//#endregion
-	//#region node_modules/react-dom/cjs/react-dom.production.js
+	// node_modules/react-dom/cjs/react-dom.production.js
 	/**
 	* @license React
 	* react-dom.production.js
@@ -814,8 +811,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		exports.version = "19.2.8";
 	}));
-	//#endregion
-	//#region node_modules/react-dom/index.js
+	// node_modules/react-dom/index.js
 	var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		function checkDCE() {
 			if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -828,8 +824,7 @@ var SniffyProfiler = (function(exports) {
 		checkDCE();
 		module.exports = require_react_dom_production();
 	}));
-	//#endregion
-	//#region node_modules/react-dom/cjs/react-dom-client.production.js
+	// node_modules/react-dom/cjs/react-dom-client.production.js
 	/**
 	* @license React
 	* react-dom-client.production.js
@@ -1251,10 +1246,10 @@ var SniffyProfiler = (function(exports) {
 				case 16777216:
 				case 33554432: return lanes & 62914560;
 				case 67108864: return 67108864;
-				case 134217728: return 134217728;
+				case 0x8000000: return 0x8000000;
 				case 268435456: return 268435456;
 				case 536870912: return 536870912;
-				case 1073741824: return 0;
+				case 0x40000000: return 0;
 				default: return lanes;
 			}
 		}
@@ -1263,7 +1258,7 @@ var SniffyProfiler = (function(exports) {
 			if (0 === pendingLanes) return 0;
 			var nextLanes = 0, suspendedLanes = root.suspendedLanes, pingedLanes = root.pingedLanes;
 			root = root.warmLanes;
-			var nonIdlePendingLanes = pendingLanes & 134217727;
+			var nonIdlePendingLanes = pendingLanes & 0x7ffffff;
 			0 !== nonIdlePendingLanes ? (pendingLanes = nonIdlePendingLanes & ~suspendedLanes, 0 !== pendingLanes ? nextLanes = getHighestPriorityLanes(pendingLanes) : (pingedLanes &= nonIdlePendingLanes, 0 !== pingedLanes ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = nonIdlePendingLanes & ~root, 0 !== rootHasPendingCommit && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))))) : (nonIdlePendingLanes = pendingLanes & ~suspendedLanes, 0 !== nonIdlePendingLanes ? nextLanes = getHighestPriorityLanes(nonIdlePendingLanes) : 0 !== pingedLanes ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = pendingLanes & ~root, 0 !== rootHasPendingCommit && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))));
 			return 0 === nextLanes ? 0 : 0 !== wipLanes && wipLanes !== nextLanes && 0 === (wipLanes & suspendedLanes) && (suspendedLanes = nextLanes & -nextLanes, rootHasPendingCommit = wipLanes & -wipLanes, suspendedLanes >= rootHasPendingCommit || 32 === suspendedLanes && 0 !== (rootHasPendingCommit & 4194048)) ? wipLanes : nextLanes;
 		}
@@ -1299,10 +1294,10 @@ var SniffyProfiler = (function(exports) {
 				case 16777216:
 				case 33554432: return -1;
 				case 67108864:
-				case 134217728:
+				case 0x8000000:
 				case 268435456:
 				case 536870912:
-				case 1073741824: return -1;
+				case 0x40000000: return -1;
 				default: return -1;
 			}
 		}
@@ -1350,7 +1345,7 @@ var SniffyProfiler = (function(exports) {
 			root.suspendedLanes &= ~spawnedLane;
 			var spawnedLaneIndex = 31 - clz32(spawnedLane);
 			root.entangledLanes |= spawnedLane;
-			root.entanglements[spawnedLaneIndex] = root.entanglements[spawnedLaneIndex] | 1073741824 | entangledLanes & 261930;
+			root.entanglements[spawnedLaneIndex] = root.entanglements[spawnedLaneIndex] | 0x40000000 | entangledLanes & 261930;
 		}
 		function markRootEntangled(root, entangledLanes) {
 			var rootEntangledLanes = root.entangledLanes |= entangledLanes;
@@ -1397,7 +1392,7 @@ var SniffyProfiler = (function(exports) {
 					lane = 128;
 					break;
 				case 268435456:
-					lane = 134217728;
+					lane = 0x8000000;
 					break;
 				default: lane = 0;
 			}
@@ -1405,7 +1400,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function lanesToEventPriority(lanes) {
 			lanes &= -lanes;
-			return 2 < lanes ? 8 < lanes ? 0 !== (lanes & 134217727) ? 32 : 268435456 : 8 : 2;
+			return 2 < lanes ? 8 < lanes ? 0 !== (lanes & 0x7ffffff) ? 32 : 268435456 : 8 : 2;
 		}
 		function resolveUpdatePriority() {
 			var updatePriority = ReactDOMSharedInternals.p;
@@ -3045,8 +3040,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function resolveLazy(lazyType) {
 			try {
-				var init = lazyType._init;
-				return init(lazyType._payload);
+				return (0, lazyType._init)(lazyType._payload);
 			} catch (x) {
 				if (null !== x && "object" === typeof x && "function" === typeof x.then) throw suspendedThenable = x, SuspenseException;
 				throw x;
@@ -4212,7 +4206,7 @@ var SniffyProfiler = (function(exports) {
 			return prevState;
 		}
 		function mountDeferredValueImpl(hook, value, initialValue) {
-			if (void 0 === initialValue || 0 !== (renderLanes & 1073741824) && 0 === (workInProgressRootRenderLanes & 261930)) return hook.memoizedState = value;
+			if (void 0 === initialValue || 0 !== (renderLanes & 0x40000000) && 0 === (workInProgressRootRenderLanes & 261930)) return hook.memoizedState = value;
 			hook.memoizedState = initialValue;
 			hook = requestDeferredLane();
 			currentlyRenderingFiber.lanes |= hook;
@@ -4222,7 +4216,7 @@ var SniffyProfiler = (function(exports) {
 		function updateDeferredValueImpl(hook, prevValue, value, initialValue) {
 			if (objectIs(value, prevValue)) return value;
 			if (null !== currentTreeHiddenStackCursor.current) return hook = mountDeferredValueImpl(hook, value, initialValue), objectIs(hook, prevValue) || (didReceiveUpdate = !0), hook;
-			if (0 === (renderLanes & 42) || 0 !== (renderLanes & 1073741824) && 0 === (workInProgressRootRenderLanes & 261930)) return didReceiveUpdate = !0, hook.memoizedState = value;
+			if (0 === (renderLanes & 42) || 0 !== (renderLanes & 0x40000000) && 0 === (workInProgressRootRenderLanes & 261930)) return didReceiveUpdate = !0, hook.memoizedState = value;
 			hook = requestDeferredLane();
 			currentlyRenderingFiber.lanes |= hook;
 			workInProgressRootSkippedLanes |= hook;
@@ -4252,8 +4246,7 @@ var SniffyProfiler = (function(exports) {
 		function noop() {}
 		function startHostTransition(formFiber, pendingState, action, formData) {
 			if (5 !== formFiber.tag) throw Error(formatProdErrorMessage(476));
-			var queue = ensureFormComponentIsStateful(formFiber).queue;
-			startTransition(formFiber, queue, pendingState, sharedNotPendingObject, null === action ? noop : function() {
+			startTransition(formFiber, ensureFormComponentIsStateful(formFiber).queue, pendingState, sharedNotPendingObject, null === action ? noop : function() {
 				requestFormReset$1(formFiber);
 				return action(formData);
 			});
@@ -4708,8 +4701,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function logUncaughtError(root, errorInfo) {
 			try {
-				var onUncaughtError = root.onUncaughtError;
-				onUncaughtError(errorInfo.value, { componentStack: errorInfo.stack });
+				(0, root.onUncaughtError)(errorInfo.value, { componentStack: errorInfo.stack });
 			} catch (e$74) {
 				setTimeout(function() {
 					throw e$74;
@@ -4718,8 +4710,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		function logCaughtError(root, boundary, errorInfo) {
 			try {
-				var onCaughtError = root.onCaughtError;
-				onCaughtError(errorInfo.value, {
+				(0, root.onCaughtError)(errorInfo.value, {
 					componentStack: errorInfo.stack,
 					errorBoundary: 1 === boundary.tag ? boundary.stateNode : null
 				});
@@ -6995,7 +6986,7 @@ var SniffyProfiler = (function(exports) {
 		var workInProgressRootDidIncludeRecursiveRenderUpdate = !1;
 		var globalMostRecentFallbackTime = 0;
 		var globalMostRecentTransitionTime = 0;
-		var workInProgressRootRenderTargetTime = Infinity;
+		var workInProgressRootRenderTargetTime = 1e400;
 		var workInProgressTransitions = null;
 		var legacyErrorBoundariesThatAlreadyFailed = null;
 		var pendingEffectsStatus = 0;
@@ -7235,7 +7226,7 @@ var SniffyProfiler = (function(exports) {
 		function renderDidSuspendDelayIfPossible() {
 			workInProgressRootExitStatus = 4;
 			workInProgressRootDidSkipSuspendedSiblings || (workInProgressRootRenderLanes & 4194048) !== workInProgressRootRenderLanes && null !== suspenseHandlerStackCursor.current || (workInProgressRootIsPrerendering = !0);
-			0 === (workInProgressRootSkippedLanes & 134217727) && 0 === (workInProgressRootInterleavedUpdatedLanes & 134217727) || null === workInProgressRoot || markRootSuspended(workInProgressRoot, workInProgressRootRenderLanes, workInProgressDeferredLane, !1);
+			0 === (workInProgressRootSkippedLanes & 0x7ffffff) && 0 === (workInProgressRootInterleavedUpdatedLanes & 0x7ffffff) || null === workInProgressRoot || markRootSuspended(workInProgressRoot, workInProgressRootRenderLanes, workInProgressDeferredLane, !1);
 		}
 		function renderRootSync(root, lanes, shouldYieldForPrerendering) {
 			var prevExecutionContext = executionContext;
@@ -7761,7 +7752,7 @@ var SniffyProfiler = (function(exports) {
 								var suspendedLanes = root$170.suspendedLanes, pingedLanes = root$170.pingedLanes;
 								JSCompiler_inline_result = (1 << 31 - clz32(42 | syncTransitionLanes) + 1) - 1;
 								JSCompiler_inline_result &= pendingLanes & ~(suspendedLanes & ~pingedLanes);
-								JSCompiler_inline_result = JSCompiler_inline_result & 201326741 ? JSCompiler_inline_result & 201326741 | 1 : JSCompiler_inline_result ? JSCompiler_inline_result | 2 : 0;
+								JSCompiler_inline_result = JSCompiler_inline_result & 0xc000095 ? JSCompiler_inline_result & 0xc000095 | 1 : JSCompiler_inline_result ? JSCompiler_inline_result | 2 : 0;
 							}
 							0 !== JSCompiler_inline_result && (didPerformSomeWork = !0, performSyncWorkOnRoot(root$170, JSCompiler_inline_result));
 						} else JSCompiler_inline_result = workInProgressRootRenderLanes, JSCompiler_inline_result = getNextLanes(root$170, root$170 === workInProgressRoot ? JSCompiler_inline_result : 0, null !== root$170.cancelPendingCommit || -1 !== root$170.timeoutHandle), 0 === (JSCompiler_inline_result & 3) || checkIfRootIsPrerendering(root$170, JSCompiler_inline_result) || (didPerformSomeWork = !0, performSyncWorkOnRoot(root$170, JSCompiler_inline_result));
@@ -10045,8 +10036,7 @@ var SniffyProfiler = (function(exports) {
 		ReactDOMHydrationRoot.prototype.render = ReactDOMRoot.prototype.render = function(children) {
 			var root = this._internalRoot;
 			if (null === root) throw Error(formatProdErrorMessage(409));
-			var current = root.current;
-			updateContainerImpl(current, requestUpdateLane(), children, root, null, null);
+			updateContainerImpl(root.current, requestUpdateLane(), children, root, null, null);
 		};
 		ReactDOMHydrationRoot.prototype.unmount = ReactDOMRoot.prototype.unmount = function() {
 			var root = this._internalRoot;
@@ -10111,8 +10101,7 @@ var SniffyProfiler = (function(exports) {
 			return new ReactDOMRoot(options);
 		};
 	}));
-	//#endregion
-	//#region apps/profiler/src/styles.css?inline
+	// apps/profiler/src/styles.css?inline
 	var import_client = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		function checkDCE() {
 			if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -10126,8 +10115,7 @@ var SniffyProfiler = (function(exports) {
 		module.exports = require_react_dom_client_production();
 	})))();
 	var styles_default = "/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */\n@layer properties {\n  @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {\n    *, :before, :after, ::backdrop {\n      --tw-space-y-reverse: 0;\n      --tw-border-style: solid;\n      --tw-font-weight: initial;\n      --tw-tracking: initial;\n      --tw-shadow: 0 0 #0000;\n      --tw-shadow-color: initial;\n      --tw-shadow-alpha: 100%;\n      --tw-inset-shadow: 0 0 #0000;\n      --tw-inset-shadow-color: initial;\n      --tw-inset-shadow-alpha: 100%;\n      --tw-ring-color: initial;\n      --tw-ring-shadow: 0 0 #0000;\n      --tw-inset-ring-color: initial;\n      --tw-inset-ring-shadow: 0 0 #0000;\n      --tw-ring-inset: initial;\n      --tw-ring-offset-width: 0px;\n      --tw-ring-offset-color: #fff;\n      --tw-ring-offset-shadow: 0 0 #0000;\n      --tw-blur: initial;\n      --tw-brightness: initial;\n      --tw-contrast: initial;\n      --tw-grayscale: initial;\n      --tw-hue-rotate: initial;\n      --tw-invert: initial;\n      --tw-opacity: initial;\n      --tw-saturate: initial;\n      --tw-sepia: initial;\n      --tw-drop-shadow: initial;\n      --tw-drop-shadow-color: initial;\n      --tw-drop-shadow-alpha: 100%;\n      --tw-drop-shadow-size: initial;\n      --tw-outline-style: solid;\n    }\n  }\n}\n\n@layer theme {\n  :root, :host {\n    --spacing: .25rem;\n    --container-2xl: 42rem;\n    --container-3xl: 48rem;\n    --container-6xl: 72rem;\n    --text-xs: .75rem;\n    --text-xs--line-height: calc(1 / .75);\n    --text-sm: .875rem;\n    --text-sm--line-height: calc(1.25 / .875);\n    --text-base: 1rem;\n    --text-base--line-height: calc(1.5 / 1);\n    --text-2xl: 1.5rem;\n    --text-2xl--line-height: calc(2 / 1.5);\n    --font-weight-medium: 500;\n    --font-weight-semibold: 600;\n    --tracking-wide: .025em;\n    --animate-spin: spin 1s linear infinite;\n    --default-transition-duration: .15s;\n    --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);\n    --default-font-family: var(--sniffy-font-sans);\n    --default-mono-font-family: var(--sniffy-font-mono);\n  }\n}\n\n@layer base {\n  *, :after, :before, ::backdrop {\n    box-sizing: border-box;\n    border: 0 solid;\n    margin: 0;\n    padding: 0;\n  }\n\n  ::file-selector-button {\n    box-sizing: border-box;\n    border: 0 solid;\n    margin: 0;\n    padding: 0;\n  }\n\n  html, :host {\n    -webkit-text-size-adjust: 100%;\n    tab-size: 4;\n    line-height: 1.5;\n    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");\n    font-feature-settings: var(--default-font-feature-settings, normal);\n    font-variation-settings: var(--default-font-variation-settings, normal);\n    -webkit-tap-highlight-color: transparent;\n  }\n\n  hr {\n    height: 0;\n    color: inherit;\n    border-top-width: 1px;\n  }\n\n  abbr:where([title]) {\n    -webkit-text-decoration: underline dotted;\n    text-decoration: underline dotted;\n  }\n\n  h1, h2, h3, h4, h5, h6 {\n    font-size: inherit;\n    font-weight: inherit;\n  }\n\n  a {\n    color: inherit;\n    -webkit-text-decoration: inherit;\n    -webkit-text-decoration: inherit;\n    -webkit-text-decoration: inherit;\n    text-decoration: inherit;\n  }\n\n  b, strong {\n    font-weight: bolder;\n  }\n\n  code, kbd, samp, pre {\n    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);\n    font-feature-settings: var(--default-mono-font-feature-settings, normal);\n    font-variation-settings: var(--default-mono-font-variation-settings, normal);\n    font-size: 1em;\n  }\n\n  small {\n    font-size: 80%;\n  }\n\n  sub, sup {\n    vertical-align: baseline;\n    font-size: 75%;\n    line-height: 0;\n    position: relative;\n  }\n\n  sub {\n    bottom: -.25em;\n  }\n\n  sup {\n    top: -.5em;\n  }\n\n  table {\n    text-indent: 0;\n    border-color: inherit;\n    border-collapse: collapse;\n  }\n\n  :-moz-focusring:where(:not(iframe)) {\n    outline: auto;\n  }\n\n  progress {\n    vertical-align: baseline;\n  }\n\n  summary {\n    display: list-item;\n  }\n\n  ol, ul, menu {\n    list-style: none;\n  }\n\n  img, svg, video, canvas, audio, iframe, embed, object {\n    vertical-align: middle;\n    display: block;\n  }\n\n  img, video {\n    max-width: 100%;\n    height: auto;\n  }\n\n  button, input, select, optgroup, textarea {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    opacity: 1;\n    background-color: #0000;\n    border-radius: 0;\n  }\n\n  ::file-selector-button {\n    font: inherit;\n    font-feature-settings: inherit;\n    font-variation-settings: inherit;\n    letter-spacing: inherit;\n    color: inherit;\n    opacity: 1;\n    background-color: #0000;\n    border-radius: 0;\n  }\n\n  :where(select:is([multiple], [size])) optgroup {\n    font-weight: bolder;\n  }\n\n  :where(select:is([multiple], [size])) optgroup option {\n    padding-inline-start: 20px;\n  }\n\n  ::file-selector-button {\n    margin-inline-end: 4px;\n  }\n\n  ::placeholder {\n    opacity: 1;\n  }\n\n  @supports (not ((-webkit-appearance: -apple-pay-button))) or (contain-intrinsic-size: 1px) {\n    ::placeholder {\n      color: currentColor;\n    }\n\n    @supports (color: color-mix(in lab, red, red)) {\n      ::placeholder {\n        color: color-mix(in oklab, currentcolor 50%, transparent);\n      }\n    }\n  }\n\n  textarea {\n    resize: vertical;\n  }\n\n  ::-webkit-search-decoration {\n    -webkit-appearance: none;\n  }\n\n  ::-webkit-date-and-time-value {\n    min-height: 1lh;\n    text-align: inherit;\n  }\n\n  ::-webkit-datetime-edit {\n    display: inline-flex;\n  }\n\n  ::-webkit-datetime-edit-fields-wrapper {\n    padding: 0;\n  }\n\n  ::-webkit-datetime-edit {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-year-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-month-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-day-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-hour-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-minute-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-second-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-millisecond-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-datetime-edit-meridiem-field {\n    padding-block: 0;\n  }\n\n  ::-webkit-calendar-picker-indicator {\n    line-height: 1;\n  }\n\n  :-moz-ui-invalid {\n    box-shadow: none;\n  }\n\n  button, input:where([type=\"button\"], [type=\"reset\"], [type=\"submit\"]) {\n    appearance: button;\n  }\n\n  ::file-selector-button {\n    appearance: button;\n  }\n\n  ::-webkit-inner-spin-button {\n    height: auto;\n  }\n\n  ::-webkit-outer-spin-button {\n    height: auto;\n  }\n\n  [hidden]:where(:not([hidden=\"until-found\"])) {\n    display: none !important;\n  }\n}\n\n@layer components;\n\n@layer utilities {\n  .collapse {\n    visibility: collapse;\n  }\n\n  .invisible {\n    visibility: hidden;\n  }\n\n  .visible {\n    visibility: visible;\n  }\n\n  .absolute {\n    position: absolute;\n  }\n\n  .fixed {\n    position: fixed;\n  }\n\n  .relative {\n    position: relative;\n  }\n\n  .static {\n    position: static;\n  }\n\n  .inset-0 {\n    inset: 0;\n  }\n\n  .z-50 {\n    z-index: 50;\n  }\n\n  .container {\n    width: 100%;\n  }\n\n  @media (min-width: 40rem) {\n    .container {\n      max-width: 40rem;\n    }\n  }\n\n  @media (min-width: 48rem) {\n    .container {\n      max-width: 48rem;\n    }\n  }\n\n  @media (min-width: 64rem) {\n    .container {\n      max-width: 64rem;\n    }\n  }\n\n  @media (min-width: 80rem) {\n    .container {\n      max-width: 80rem;\n    }\n  }\n\n  @media (min-width: 96rem) {\n    .container {\n      max-width: 96rem;\n    }\n  }\n\n  .m-4 {\n    margin: calc(var(--spacing) * 4);\n  }\n\n  .mx-3 {\n    margin-inline: calc(var(--spacing) * 3);\n  }\n\n  .mx-auto {\n    margin-inline: auto;\n  }\n\n  .my-2 {\n    margin-block: calc(var(--spacing) * 2);\n  }\n\n  .mt-3 {\n    margin-top: calc(var(--spacing) * 3);\n  }\n\n  .mt-8 {\n    margin-top: calc(var(--spacing) * 8);\n  }\n\n  .mr-auto {\n    margin-right: auto;\n  }\n\n  .mb-4 {\n    margin-bottom: calc(var(--spacing) * 4);\n  }\n\n  .mb-6 {\n    margin-bottom: calc(var(--spacing) * 6);\n  }\n\n  .mb-8 {\n    margin-bottom: calc(var(--spacing) * 8);\n  }\n\n  .block {\n    display: block;\n  }\n\n  .contents {\n    display: contents;\n  }\n\n  .flex {\n    display: flex;\n  }\n\n  .grid {\n    display: grid;\n  }\n\n  .hidden {\n    display: none;\n  }\n\n  .inline {\n    display: inline;\n  }\n\n  .inline-flex {\n    display: inline-flex;\n  }\n\n  .table {\n    display: table;\n  }\n\n  .size-8 {\n    width: calc(var(--spacing) * 8);\n    height: calc(var(--spacing) * 8);\n  }\n\n  .size-9 {\n    width: calc(var(--spacing) * 9);\n    height: calc(var(--spacing) * 9);\n  }\n\n  .size-10 {\n    width: calc(var(--spacing) * 10);\n    height: calc(var(--spacing) * 10);\n  }\n\n  .size-12 {\n    width: calc(var(--spacing) * 12);\n    height: calc(var(--spacing) * 12);\n  }\n\n  .h-6 {\n    height: calc(var(--spacing) * 6);\n  }\n\n  .min-h-0 {\n    min-height: 0;\n  }\n\n  .min-h-9 {\n    min-height: calc(var(--spacing) * 9);\n  }\n\n  .min-h-screen {\n    min-height: 100vh;\n  }\n\n  .w-9 {\n    width: calc(var(--spacing) * 9);\n  }\n\n  .w-14 {\n    width: calc(var(--spacing) * 14);\n  }\n\n  .w-20 {\n    width: calc(var(--spacing) * 20);\n  }\n\n  .w-28 {\n    width: calc(var(--spacing) * 28);\n  }\n\n  .w-36 {\n    width: calc(var(--spacing) * 36);\n  }\n\n  .w-40 {\n    width: calc(var(--spacing) * 40);\n  }\n\n  .w-52 {\n    width: calc(var(--spacing) * 52);\n  }\n\n  .w-64 {\n    width: calc(var(--spacing) * 64);\n  }\n\n  .w-full {\n    width: 100%;\n  }\n\n  .max-w-2xl {\n    max-width: var(--container-2xl);\n  }\n\n  .max-w-3xl {\n    max-width: var(--container-3xl);\n  }\n\n  .max-w-6xl {\n    max-width: var(--container-6xl);\n  }\n\n  .max-w-full {\n    max-width: 100%;\n  }\n\n  .min-w-0 {\n    min-width: 0;\n  }\n\n  .min-w-16 {\n    min-width: calc(var(--spacing) * 16);\n  }\n\n  .min-w-52 {\n    min-width: calc(var(--spacing) * 52);\n  }\n\n  .min-w-64 {\n    min-width: calc(var(--spacing) * 64);\n  }\n\n  .flex-1 {\n    flex: 1;\n  }\n\n  .shrink-0 {\n    flex-shrink: 0;\n  }\n\n  .border-collapse {\n    border-collapse: collapse;\n  }\n\n  .grid-cols-4 {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n\n  .flex-col {\n    flex-direction: column;\n  }\n\n  .flex-wrap {\n    flex-wrap: wrap;\n  }\n\n  .place-items-center {\n    place-items: center;\n  }\n\n  .items-center {\n    align-items: center;\n  }\n\n  .items-end {\n    align-items: flex-end;\n  }\n\n  .items-stretch {\n    align-items: stretch;\n  }\n\n  .justify-between {\n    justify-content: space-between;\n  }\n\n  .justify-center {\n    justify-content: center;\n  }\n\n  .gap-0\\.5 {\n    gap: calc(var(--spacing) * .5);\n  }\n\n  .gap-1\\.5 {\n    gap: calc(var(--spacing) * 1.5);\n  }\n\n  .gap-2 {\n    gap: calc(var(--spacing) * 2);\n  }\n\n  .gap-3 {\n    gap: calc(var(--spacing) * 3);\n  }\n\n  .gap-4 {\n    gap: calc(var(--spacing) * 4);\n  }\n\n  :where(.space-y-2 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  :where(.space-y-3 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  :where(.space-y-4 > :not(:last-child)) {\n    --tw-space-y-reverse: 0;\n    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));\n    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));\n  }\n\n  .truncate {\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    overflow: hidden;\n  }\n\n  .overflow-auto {\n    overflow: auto;\n  }\n\n  .overflow-hidden {\n    overflow: hidden;\n  }\n\n  .overflow-x-auto {\n    overflow-x: auto;\n  }\n\n  .rounded-full {\n    border-radius: 3.40282e38px;\n  }\n\n  .rounded-lg {\n    border-radius: var(--sniffy-radius-lg);\n  }\n\n  .rounded-md {\n    border-radius: var(--sniffy-radius);\n  }\n\n  .border {\n    border-style: var(--tw-border-style);\n    border-width: 1px;\n  }\n\n  .border-t {\n    border-top-style: var(--tw-border-style);\n    border-top-width: 1px;\n  }\n\n  .border-r {\n    border-right-style: var(--tw-border-style);\n    border-right-width: 1px;\n  }\n\n  .border-b {\n    border-bottom-style: var(--tw-border-style);\n    border-bottom-width: 1px;\n  }\n\n  .border-b-2 {\n    border-bottom-style: var(--tw-border-style);\n    border-bottom-width: 2px;\n  }\n\n  .border-l {\n    border-left-style: var(--tw-border-style);\n    border-left-width: 1px;\n  }\n\n  .border-border {\n    border-color: var(--sniffy-border);\n  }\n\n  .border-danger, .border-danger\\/40 {\n    border-color: var(--sniffy-danger);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .border-danger\\/40 {\n      border-color: color-mix(in oklab, var(--sniffy-danger) 40%, transparent);\n    }\n  }\n\n  .border-network\\/40 {\n    border-color: var(--sniffy-network);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .border-network\\/40 {\n      border-color: color-mix(in oklab, var(--sniffy-network) 40%, transparent);\n    }\n  }\n\n  .border-transparent {\n    border-color: #0000;\n  }\n\n  .bg-accent {\n    background-color: var(--sniffy-accent);\n  }\n\n  .bg-canvas {\n    background-color: var(--sniffy-canvas);\n  }\n\n  .bg-surface {\n    background-color: var(--sniffy-surface);\n  }\n\n  .bg-surface-raised {\n    background-color: var(--sniffy-surface-raised);\n  }\n\n  .bg-transparent {\n    background-color: #0000;\n  }\n\n  .fill-surface-raised {\n    fill: var(--sniffy-surface-raised);\n  }\n\n  .p-0 {\n    padding: 0;\n  }\n\n  .p-2 {\n    padding: calc(var(--spacing) * 2);\n  }\n\n  .p-3 {\n    padding: calc(var(--spacing) * 3);\n  }\n\n  .p-4 {\n    padding: calc(var(--spacing) * 4);\n  }\n\n  .p-5 {\n    padding: calc(var(--spacing) * 5);\n  }\n\n  .px-2 {\n    padding-inline: calc(var(--spacing) * 2);\n  }\n\n  .px-3 {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .px-4 {\n    padding-inline: calc(var(--spacing) * 4);\n  }\n\n  .py-0\\.5 {\n    padding-block: calc(var(--spacing) * .5);\n  }\n\n  .py-1 {\n    padding-block: var(--spacing);\n  }\n\n  .py-1\\.5 {\n    padding-block: calc(var(--spacing) * 1.5);\n  }\n\n  .py-2 {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .py-4 {\n    padding-block: calc(var(--spacing) * 4);\n  }\n\n  .py-8 {\n    padding-block: calc(var(--spacing) * 8);\n  }\n\n  .text-center {\n    text-align: center;\n  }\n\n  .text-left {\n    text-align: left;\n  }\n\n  .font-mono {\n    font-family: var(--sniffy-font-mono);\n  }\n\n  .text-2xl {\n    font-size: var(--text-2xl);\n    line-height: var(--tw-leading, var(--text-2xl--line-height));\n  }\n\n  .text-base {\n    font-size: var(--text-base);\n    line-height: var(--tw-leading, var(--text-base--line-height));\n  }\n\n  .text-sm {\n    font-size: var(--text-sm);\n    line-height: var(--tw-leading, var(--text-sm--line-height));\n  }\n\n  .text-xs {\n    font-size: var(--text-xs);\n    line-height: var(--tw-leading, var(--text-xs--line-height));\n  }\n\n  .font-medium {\n    --tw-font-weight: var(--font-weight-medium);\n    font-weight: var(--font-weight-medium);\n  }\n\n  .font-semibold {\n    --tw-font-weight: var(--font-weight-semibold);\n    font-weight: var(--font-weight-semibold);\n  }\n\n  .tracking-\\[0\\.12em\\] {\n    --tw-tracking: .12em;\n    letter-spacing: .12em;\n  }\n\n  .tracking-\\[0\\.18em\\] {\n    --tw-tracking: .18em;\n    letter-spacing: .18em;\n  }\n\n  .whitespace-pre-wrap {\n    white-space: pre-wrap;\n  }\n\n  .text-\\[var\\(--sniffy-accent-foreground\\)\\] {\n    color: var(--sniffy-accent-foreground);\n  }\n\n  .text-accent {\n    color: var(--sniffy-accent);\n  }\n\n  .text-danger {\n    color: var(--sniffy-danger);\n  }\n\n  .text-exception {\n    color: var(--sniffy-exception);\n  }\n\n  .text-foreground {\n    color: var(--sniffy-foreground);\n  }\n\n  .text-info {\n    color: var(--sniffy-info);\n  }\n\n  .text-muted {\n    color: var(--sniffy-foreground-muted);\n  }\n\n  .text-network {\n    color: var(--sniffy-network);\n  }\n\n  .text-sql {\n    color: var(--sniffy-sql);\n  }\n\n  .text-success {\n    color: var(--sniffy-success);\n  }\n\n  .text-warning {\n    color: var(--sniffy-warning);\n  }\n\n  .uppercase {\n    text-transform: uppercase;\n  }\n\n  .underline {\n    text-decoration-line: underline;\n  }\n\n  .shadow-\\[var\\(--sniffy-shadow\\)\\] {\n    --tw-shadow: var(--sniffy-shadow);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .shadow-lg {\n    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .shadow-sm {\n    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);\n    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);\n  }\n\n  .blur {\n    --tw-blur: blur(8px);\n    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );\n  }\n\n  .filter {\n    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );\n  }\n\n  .transition {\n    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .transition-transform {\n    transition-property: transform, translate, scale, rotate;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .outline-none {\n    --tw-outline-style: none;\n    outline-style: none;\n  }\n\n  .last\\:border-0:last-child {\n    border-style: var(--tw-border-style);\n    border-width: 0;\n  }\n\n  .last\\:border-r-0:last-child {\n    border-right-style: var(--tw-border-style);\n    border-right-width: 0;\n  }\n\n  @media (hover: hover) {\n    .hover\\:bg-surface-hover:hover {\n      background-color: var(--sniffy-surface-hover);\n    }\n  }\n\n  .focus-visible\\:outline-2:focus-visible {\n    outline-style: var(--tw-outline-style);\n    outline-width: 2px;\n  }\n\n  .focus-visible\\:outline-offset-2:focus-visible {\n    outline-offset: 2px;\n  }\n\n  .focus-visible\\:outline-focus:focus-visible {\n    outline-color: var(--sniffy-focus);\n  }\n\n  .disabled\\:cursor-not-allowed:disabled {\n    cursor: not-allowed;\n  }\n\n  .disabled\\:opacity-50:disabled {\n    opacity: .5;\n  }\n\n  .data-\\[active\\]\\:border-accent[data-active] {\n    border-color: var(--sniffy-accent);\n  }\n\n  .data-\\[active\\]\\:text-accent[data-active] {\n    color: var(--sniffy-accent);\n  }\n\n  .data-\\[ending-style\\]\\:h-0[data-ending-style] {\n    height: 0;\n  }\n\n  .data-\\[panel-open\\]\\:rotate-180[data-panel-open] {\n    rotate: 180deg;\n  }\n\n  .data-\\[starting-style\\]\\:h-0[data-starting-style] {\n    height: 0;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    .motion-safe\\:animate-spin {\n      animation: var(--animate-spin);\n    }\n  }\n\n  @media (min-width: 40rem) {\n    .sm\\:px-8 {\n      padding-inline: calc(var(--spacing) * 8);\n    }\n  }\n\n  .\\[\\&_tbody_tr\\]\\:border-t tbody tr {\n    border-top-style: var(--tw-border-style);\n    border-top-width: 1px;\n  }\n\n  .\\[\\&_tbody_tr\\]\\:border-border tbody tr {\n    border-color: var(--sniffy-border);\n  }\n\n  .\\[\\&_tbody_tr\\]\\:transition-colors tbody tr {\n    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;\n    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n    transition-duration: var(--tw-duration, var(--default-transition-duration));\n  }\n\n  .\\[\\&_tbody_tr\\:hover\\]\\:bg-surface-hover\\/40 tbody tr:hover {\n    background-color: var(--sniffy-surface-hover);\n  }\n\n  @supports (color: color-mix(in lab, red, red)) {\n    .\\[\\&_tbody_tr\\:hover\\]\\:bg-surface-hover\\/40 tbody tr:hover {\n      background-color: color-mix(in oklab, var(--sniffy-surface-hover) 40%, transparent);\n    }\n  }\n\n  .\\[\\&_td\\]\\:h-14 td {\n    height: calc(var(--spacing) * 14);\n  }\n\n  .\\[\\&_td\\]\\:px-3 td {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .\\[\\&_td\\]\\:py-2 td {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .\\[\\&_th\\]\\:h-10 th {\n    height: calc(var(--spacing) * 10);\n  }\n\n  .\\[\\&_th\\]\\:bg-surface-raised th {\n    background-color: var(--sniffy-surface-raised);\n  }\n\n  .\\[\\&_th\\]\\:px-3 th {\n    padding-inline: calc(var(--spacing) * 3);\n  }\n\n  .\\[\\&_th\\]\\:py-2 th {\n    padding-block: calc(var(--spacing) * 2);\n  }\n\n  .\\[\\&_th\\]\\:text-xs th {\n    font-size: var(--text-xs);\n    line-height: var(--tw-leading, var(--text-xs--line-height));\n  }\n\n  .\\[\\&_th\\]\\:font-medium th {\n    --tw-font-weight: var(--font-weight-medium);\n    font-weight: var(--font-weight-medium);\n  }\n\n  .\\[\\&_th\\]\\:tracking-wide th {\n    --tw-tracking: var(--tracking-wide);\n    letter-spacing: var(--tracking-wide);\n  }\n\n  .\\[\\&_th\\]\\:text-muted th {\n    color: var(--sniffy-foreground-muted);\n  }\n\n  .\\[\\&_th\\]\\:uppercase th {\n    text-transform: uppercase;\n  }\n}\n\n:root, :host, .sniffy-theme {\n  --sniffy-space-1: .25rem;\n  --sniffy-space-2: .5rem;\n  --sniffy-space-3: .75rem;\n  --sniffy-space-4: 1rem;\n  --sniffy-space-6: 1.5rem;\n  --sniffy-radius-sm: .375rem;\n  --sniffy-radius: .625rem;\n  --sniffy-radius-lg: .875rem;\n  --sniffy-shadow: 0 18px 50px #00000073;\n  --sniffy-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  --sniffy-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  --sniffy-density: 1;\n}\n\n:root, :host, .sniffy-theme, .sniffy-theme-dark, [data-theme=\"dark\"], :host(.sniffy-theme-dark) {\n  color-scheme: dark;\n  --sniffy-canvas: #090e17;\n  --sniffy-surface: #111927;\n  --sniffy-surface-raised: #172235;\n  --sniffy-surface-hover: #1e2b40;\n  --sniffy-foreground: #eef4ff;\n  --sniffy-foreground-muted: #9babc3;\n  --sniffy-border: #2c3b52;\n  --sniffy-focus: #8cc8ff;\n  --sniffy-accent: #4ca6ff;\n  --sniffy-accent-foreground: #04111e;\n  --sniffy-success: #54d89a;\n  --sniffy-warning: #ffc45c;\n  --sniffy-danger: #ff7d8a;\n  --sniffy-info: #7bc8ff;\n  --sniffy-sql: #d7a6ff;\n  --sniffy-network: #67d9d0;\n  --sniffy-exception: #ff8e9b;\n}\n\n.sniffy-switch {\n  border: 1px solid var(--sniffy-border);\n  background: var(--sniffy-surface-hover);\n  cursor: pointer;\n  border-radius: 999px;\n  flex: none;\n  align-items: center;\n  width: 44px;\n  height: 24px;\n  padding: 2px;\n  transition: background-color .16s, border-color .16s, box-shadow .16s;\n  display: inline-flex;\n  position: relative;\n  box-shadow: inset 0 0 0 1px #0000002e;\n}\n\n.sniffy-switch:hover:not(:disabled) {\n  border-color: var(--sniffy-foreground-muted);\n}\n\n.sniffy-switch[data-checked] {\n  border-color: var(--sniffy-accent);\n  background: var(--sniffy-accent);\n  box-shadow: inset 0 0 0 1px #04111e29;\n}\n\n.sniffy-switch:focus-visible {\n  outline: 2px solid var(--sniffy-focus);\n  outline-offset: 2px;\n}\n\n.sniffy-switch:disabled {\n  cursor: not-allowed;\n  opacity: .5;\n}\n\n.sniffy-switch-thumb {\n  background: var(--sniffy-foreground);\n  border-radius: 50%;\n  width: 18px;\n  height: 18px;\n  transition: transform .16s;\n  display: block;\n  transform: translateX(0);\n  box-shadow: 0 1px 3px #00000073;\n}\n\n.sniffy-switch[data-checked] .sniffy-switch-thumb {\n  background: var(--sniffy-accent-foreground);\n  transform: translateX(20px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sniffy-switch, .sniffy-switch-thumb {\n    transition-duration: .01ms;\n  }\n}\n\n:host {\n  all: initial !important;\n  z-index: 2147483647 !important;\n  box-sizing: border-box !important;\n  color-scheme: dark !important;\n  isolation: isolate !important;\n  display: block !important;\n  position: fixed !important;\n  inset: auto 12px 12px auto !important;\n}\n\n#sniffy-root, #sniffy-root *, #sniffy-root :before, #sniffy-root :after {\n  box-sizing: border-box;\n}\n\n#sniffy-root {\n  all: initial;\n  color: var(--sniffy-foreground);\n  font: 14px/1.4 var(--sniffy-font-sans);\n  letter-spacing: normal;\n  text-align: left;\n  --spacing: 4px;\n  --text-xs: 12px;\n  --text-sm: 14px;\n  --text-base: 16px;\n  --text-2xl: 24px;\n  --sniffy-space-1: 4px;\n  --sniffy-space-2: 8px;\n  --sniffy-space-3: 12px;\n  --sniffy-space-4: 16px;\n  --sniffy-space-6: 24px;\n  --sniffy-radius-sm: 6px;\n  --sniffy-radius: 10px;\n  --sniffy-radius-lg: 14px;\n  display: block;\n}\n\n.sniffy-shell {\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 8px;\n  display: flex;\n}\n\n.sniffy-panel {\n  width: min(760px, 100vw - 24px);\n  height: min(540px, 100vh - 24px);\n}\n\n.sniffy-panel[data-maximized=\"true\"] {\n  width: calc(100vw - 24px);\n  height: calc(100vh - 24px);\n}\n\n.sniffy-scroll {\n  scrollbar-color: var(--sniffy-border) transparent;\n}\n\n.sniffy-widget {\n  min-height: 50px;\n}\n\n.sniffy-brand-trigger {\n  opacity: 1;\n  flex: 0 0 40px;\n  width: 40px;\n  transition: flex-basis .18s, width .18s, opacity .16s, background-color .18s, color .18s, transform .18s;\n}\n\n.sniffy-brand-trigger[data-visible=\"false\"] {\n  opacity: 0;\n  pointer-events: none;\n  flex-basis: 0;\n  width: 0;\n}\n\n.sniffy-brand-trigger[data-updating=\"true\"] {\n  background: #4ca6ff2e;\n  background: var(--sniffy-accent);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-brand-trigger[data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-accent) 18%, transparent);\n  }\n}\n\n.sniffy-brand-trigger[data-updating=\"true\"] {\n  color: var(--sniffy-focus);\n  transform: scale(1.04);\n}\n\n.sniffy-counter-tray {\n  opacity: 0;\n  pointer-events: none;\n  transform-origin: 100%;\n  max-width: 0;\n  height: 48px;\n  transition: max-width .18s, opacity .16s, transform .18s;\n  overflow: hidden;\n  transform: translateX(8px);\n}\n\n.sniffy-counter-tray[data-expanded=\"true\"] {\n  opacity: 1;\n  pointer-events: auto;\n  max-width: 360px;\n  transform: translateX(0);\n}\n\n.sniffy-counter {\n  transition: background-color .18s, color .18s, transform .18s;\n}\n\n.sniffy-counter[data-updating=\"true\"] {\n  background: #4ca6ff2e;\n  background: var(--sniffy-accent);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-counter[data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-accent) 18%, transparent);\n  }\n}\n\n.sniffy-counter[data-updating=\"true\"] {\n  color: var(--sniffy-accent);\n  transform: scale(1.025);\n}\n\n.sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n  background: #ff7d8a2e;\n  background: var(--sniffy-danger);\n}\n\n@supports (color: color-mix(in lab, red, red)) {\n  .sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n    background: color-mix(in srgb, var(--sniffy-danger) 18%, transparent);\n  }\n}\n\n.sniffy-counter[data-kind=\"exceptions\"][data-updating=\"true\"] {\n  color: var(--sniffy-danger);\n}\n\n.hljs-keyword, .hljs-built_in, .hljs-type {\n  color: #d7a6ff;\n}\n\n.hljs-string, .hljs-title {\n  color: #8ee6b8;\n}\n\n.hljs-number, .hljs-literal {\n  color: #ffc45c;\n}\n\n.hljs-comment {\n  color: #7688a2;\n}\n\n@media (max-width: 640px) {\n  :host {\n    inset: auto 6px 6px !important;\n  }\n\n  .sniffy-panel, .sniffy-panel[data-maximized=\"true\"] {\n    width: calc(100vw - 12px);\n    height: calc(100vh - 12px);\n  }\n\n  .sniffy-summary > div {\n    flex-direction: column;\n    gap: 1px;\n  }\n\n  .sniffy-summary > div > span:nth-child(2) {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sniffy-counter-tray, .sniffy-counter, .sniffy-brand-trigger, #sniffy-root *, #sniffy-root :before, #sniffy-root :after {\n    scroll-behavior: auto !important;\n    transition-duration: .01ms !important;\n    animation-duration: .01ms !important;\n    animation-iteration-count: 1 !important;\n  }\n\n  .sniffy-counter[data-updating=\"true\"], .sniffy-brand-trigger[data-updating=\"true\"] {\n    transform: none;\n  }\n}\n\n@property --tw-space-y-reverse {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0;\n}\n\n@property --tw-border-style {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: solid;\n}\n\n@property --tw-font-weight {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-tracking {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-inset-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-inset-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-inset-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-ring-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-ring-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-inset-ring-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-inset-ring-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-ring-inset {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-ring-offset-width {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 0;\n}\n\n@property --tw-ring-offset-color {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: #fff;\n}\n\n@property --tw-ring-offset-shadow {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: 0 0 #0000;\n}\n\n@property --tw-blur {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-brightness {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-contrast {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-grayscale {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-hue-rotate {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-invert {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-opacity {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-saturate {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-sepia {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow-color {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-drop-shadow-alpha {\n  syntax: \"<percentage>\";\n  inherits: false;\n  initial-value: 100%;\n}\n\n@property --tw-drop-shadow-size {\n  syntax: \"*\";\n  inherits: false\n}\n\n@property --tw-outline-style {\n  syntax: \"*\";\n  inherits: false;\n  initial-value: solid;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n";
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10137,8 +10125,7 @@ var SniffyProfiler = (function(exports) {
 	var mergeClasses = (...classes) => classes.filter((className, index, array) => {
 		return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
 	}).join(" ").trim();
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10146,8 +10133,7 @@ var SniffyProfiler = (function(exports) {
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10155,8 +10141,7 @@ var SniffyProfiler = (function(exports) {
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10167,8 +10152,7 @@ var SniffyProfiler = (function(exports) {
 		const camelCase = toCamelCase(string);
 		return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/defaultAttributes.mjs
+	// node_modules/lucide-react/dist/esm/defaultAttributes.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10186,8 +10170,7 @@ var SniffyProfiler = (function(exports) {
 		strokeLinecap: "round",
 		strokeLinejoin: "round"
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+	// node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10198,8 +10181,7 @@ var SniffyProfiler = (function(exports) {
 		for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
 		return false;
 	};
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/context.mjs
+	// node_modules/lucide-react/dist/esm/context.mjs
 	var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 	/**
 	* @license lucide-react v1.27.0 - ISC
@@ -10209,8 +10191,7 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var LucideContext = (0, import_react.createContext)({});
 	var useLucideContext = () => (0, import_react.useContext)(LucideContext);
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/Icon.mjs
+	// node_modules/lucide-react/dist/esm/Icon.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10232,8 +10213,7 @@ var SniffyProfiler = (function(exports) {
 			...rest
 		}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]);
 	});
-	//#endregion
-	//#region node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+	// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 	/**
 	* @license lucide-react v1.27.0 - ISC
 	*
@@ -10951,7 +10931,7 @@ var SniffyProfiler = (function(exports) {
 			const match = re && re.exec(lexeme);
 			return match && match.index === 0;
 		}
-		var BACKREF_RE = /\[(?:[^\\\]]|\\.)*\]|\(\??|\\([1-9][0-9]*)|\\./;
+		var BACKREF_RE = new RegExp(either(/\[(?:[^\\\]]|\\.)*\]/, /\(\?<(?![=!])[^>]+>/, /\(\?'[^']+'/, /\(\??/, /\\([1-9][0-9]*)/, /\\./));
 		/**
 		* @param {(string | RegExp)[]} regexps
 		* @param {{joinWith: string}} opts
@@ -10975,7 +10955,7 @@ var SniffyProfiler = (function(exports) {
 					if (match[0][0] === "\\" && match[1]) out += "\\" + String(Number(match[1]) + offset);
 					else {
 						out += match[0];
-						if (match[0] === "(") numCaptures++;
+						if (match[0] === "(" || /^\(\?[<']/.test(match[0])) numCaptures++;
 					}
 				}
 				return out;
@@ -11517,11 +11497,13 @@ var SniffyProfiler = (function(exports) {
 					const m = this.getMatcher(this.regexIndex);
 					m.lastIndex = this.lastIndex;
 					let result = m.exec(s);
-					if (this.resumingScanAtSamePosition()) if (result && result.index === this.lastIndex);
-					else {
-						const m2 = this.getMatcher(0);
-						m2.lastIndex = this.lastIndex + 1;
-						result = m2.exec(s);
+					if (this.resumingScanAtSamePosition()) {
+						if (result && result.index === this.lastIndex);
+						else {
+							const m2 = this.getMatcher(0);
+							m2.lastIndex = this.lastIndex + 1;
+							result = m2.exec(s);
+						}
 					}
 					if (result) {
 						this.regexIndex += result.position + 1;
@@ -11670,7 +11652,7 @@ var SniffyProfiler = (function(exports) {
 			if (Object.isFrozen(mode)) return inherit$1(mode);
 			return mode;
 		}
-		var version = "11.11.1";
+		var version = "11.12.0";
 		var HTMLInjectionError = class extends Error {
 			constructor(reason, html) {
 				super(reason);
@@ -12058,7 +12040,8 @@ var SniffyProfiler = (function(exports) {
 						if (processed !== NO_MATCH) return processed;
 					}
 					if (match.type === "illegal" && lexeme === "") {
-						modeBuffer += "\n";
+						if (match.index === codeToHighlight.length);
+						else modeBuffer += "\n";
 						return 1;
 					}
 					if (iterations > 1e5 && iterations > match.index * 3) throw /* @__PURE__ */ new Error("potential infinite loop, way more iterations than matches");
@@ -12432,8 +12415,7 @@ var SniffyProfiler = (function(exports) {
 		highlight.HighlightJS = highlight;
 		highlight.default = highlight;
 	})))())).default;
-	//#endregion
-	//#region node_modules/highlight.js/es/languages/sql.js
+	// node_modules/highlight.js/es/languages/sql.js
 	function sql(hljs) {
 		const regex = hljs.regex;
 		const COMMENT_MODE = hljs.COMMENT("--", "$");
@@ -13055,8 +13037,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		};
 	}
-	//#endregion
-	//#region node_modules/highlight.js/es/languages/java.js
+	// node_modules/highlight.js/es/languages/java.js
 	var decimalDigits = "[0-9](_*[0-9])*";
 	var frac = `\\.(${decimalDigits})`;
 	var hexDigits = "[0-9a-fA-F](_*[0-9a-fA-F])*";
@@ -13096,7 +13077,9 @@ var SniffyProfiler = (function(exports) {
 	function java(hljs) {
 		const regex = hljs.regex;
 		const JAVA_IDENT_RE = "[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*";
-		const GENERIC_IDENT_RE = JAVA_IDENT_RE + recurRegex("(?:<[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*~~~(?:\\s*,\\s*[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*~~~)*>)?", /~~~/g, 2);
+		const ARRAY_BRACKETS_OPTIONAL_RE = "(?:(?:\\s*\\[\\s*])+)?";
+		const TYPE_ARG_RE = "(?:\\?(?:\\s+(?:extends|super)\\s+[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*<@@@>(?:(?:\\s*\\[\\s*])+)?)?|[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*<@@@>(?:(?:\\s*\\[\\s*])+)?)";
+		const TYPE_ARGS_OPTIONAL_RE = recurRegex("(?:\\s*<\\s*" + TYPE_ARG_RE + "(?:\\s*,\\s*" + TYPE_ARG_RE + ")*\\s*>)?", /<@@@>/g, 2);
 		const KEYWORDS = {
 			keyword: [
 				"synchronized",
@@ -13163,7 +13146,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		const ANNOTATION = {
 			className: "meta",
-			begin: "@[À-ʸa-zA-Z_$][À-ʸa-zA-Z_$0-9]*",
+			begin: "@" + JAVA_IDENT_RE,
 			contains: [{
 				begin: /\(/,
 				end: /\)/,
@@ -13226,17 +13209,22 @@ var SniffyProfiler = (function(exports) {
 					scope: "keyword"
 				},
 				{
+					beginKeywords: "new throw return else yield assert",
+					relevance: 0
+				},
+				{
 					begin: [
-						regex.concat(/(?!else)/, JAVA_IDENT_RE),
-						/\s+/,
 						JAVA_IDENT_RE,
-						/\s+/,
+						regex.concat(TYPE_ARGS_OPTIONAL_RE, ARRAY_BRACKETS_OPTIONAL_RE, /\s+/),
+						JAVA_IDENT_RE,
+						ARRAY_BRACKETS_OPTIONAL_RE,
+						/\s*/,
 						/=(?!=)/
 					],
 					className: {
 						1: "type",
 						3: "variable",
-						5: "operator"
+						6: "operator"
 					}
 				},
 				{
@@ -13256,16 +13244,16 @@ var SniffyProfiler = (function(exports) {
 					]
 				},
 				{
-					beginKeywords: "new throw return else",
-					relevance: 0
-				},
-				{
 					begin: [
-						"(?:" + GENERIC_IDENT_RE + "\\s+)",
-						hljs.UNDERSCORE_IDENT_RE,
+						JAVA_IDENT_RE,
+						regex.concat(TYPE_ARGS_OPTIONAL_RE, ARRAY_BRACKETS_OPTIONAL_RE, /\s+/),
+						JAVA_IDENT_RE,
 						/\s*(?=\()/
 					],
-					className: { 2: "title.function" },
+					className: {
+						1: "type",
+						3: "title.function"
+					},
 					keywords: KEYWORDS,
 					contains: [
 						{
@@ -13291,8 +13279,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		};
 	}
-	//#endregion
-	//#region packages/api/src/index.ts
+	// packages/api/src/index.ts
 	function normalizeBaseUrl(baseUrl) {
 		return baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
 	}
@@ -13360,8 +13347,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/safeReact.mjs
+	// node_modules/@base-ui/utils/safeReact.mjs
 	/**
 	* A clone of the React namespace for reading APIs that may be missing in older
 	* supported React versions. Bundlers can rewrite direct `React.someNewApi`
@@ -13371,8 +13357,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://github.com/mui/material-ui/issues/41190#issuecomment-2040873379
 	*/
 	var SafeReact = { ...import_react };
-	//#endregion
-	//#region node_modules/@base-ui/utils/useRefWithInit.mjs
+	// node_modules/@base-ui/utils/useRefWithInit.mjs
 	var UNINITIALIZED = {};
 	/**
 	* A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -13386,8 +13371,7 @@ var SniffyProfiler = (function(exports) {
 		if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 		return ref;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useStableCallback.mjs
+	// node_modules/@base-ui/utils/useStableCallback.mjs
 	var useInsertionEffect = SafeReact.useInsertionEffect;
 	var useSafeInsertionEffect = useInsertionEffect && useInsertionEffect !== SafeReact.useLayoutEffect ? useInsertionEffect : (fn) => fn();
 	/**
@@ -13421,34 +13405,7 @@ var SniffyProfiler = (function(exports) {
 		return stable;
 	}
 	function assertNotCalled() {}
-	//#endregion
-	//#region node_modules/@base-ui/utils/formatErrorMessage.mjs
-	/**
-	* Creates a formatErrorMessage function with a custom URL and prefix.
-	* @param baseUrl - The base URL for the error page (e.g., 'https://base-ui.com/production-error')
-	* @param prefix - The prefix for the error message (e.g., 'Base UI')
-	* @returns A function that formats error messages with the given URL and prefix
-	*/
-	function createFormatErrorMessage(baseUrl, prefix) {
-		return function formatErrorMessage(code, ...args) {
-			const url = new URL(baseUrl);
-			url.searchParams.set("code", code.toString());
-			args.forEach((arg) => url.searchParams.append("args[]", arg));
-			return `${prefix} error #${code}; visit ${url} for the full message.`;
-		};
-	}
-	/**
-	* WARNING: Don't import this directly. It's imported by the code generated by
-	* `@mui/internal-babel-plugin-minify-errors`. Make sure to always use string literals in `Error`
-	* constructors to ensure the plugin works as expected. Supported patterns include:
-	*   throw new Error('My message');
-	*   throw new Error(`My message: ${foo}`);
-	*   throw new Error(`My message: ${foo}` + 'another string');
-	*   ...
-	*/
-	var formatErrorMessage = createFormatErrorMessage("https://base-ui.com/production-error", "Base UI");
-	//#endregion
-	//#region node_modules/@base-ui/utils/useMergedRefs.mjs
+	// node_modules/@base-ui/utils/useMergedRefs.mjs
 	/**
 	* Merges refs into a single memoized callback ref or `null`.
 	* This makes sure multiple refs are updated together and have the same value.
@@ -13511,10 +13468,7 @@ var SniffyProfiler = (function(exports) {
 							if (typeof refCleanup === "function") cleanupCallbacks[i] = refCleanup;
 							break;
 						}
-						case "object":
-							ref.current = instance;
-							break;
-						default:
+						case "object": ref.current = instance;
 					}
 				}
 				forkRef.cleanup = () => {
@@ -13528,24 +13482,19 @@ var SniffyProfiler = (function(exports) {
 								else ref(null);
 								break;
 							}
-							case "object":
-								ref.current = null;
-								break;
-							default:
+							case "object": ref.current = null;
 						}
 					}
 				};
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/reactVersion.mjs
+	// node_modules/@base-ui/utils/reactVersion.mjs
 	var majorVersion = parseInt("19.2.8", 10);
 	function isReactVersionAtLeast(reactVersionToCheck) {
 		return majorVersion >= reactVersionToCheck;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/getReactElementRef.mjs
+	// node_modules/@base-ui/utils/getReactElementRef.mjs
 	/**
 	* Extracts the `ref` from a React element, handling different React versions.
 	*/
@@ -13555,8 +13504,7 @@ var SniffyProfiler = (function(exports) {
 		const propsWithRef = reactElement.props;
 		return (isReactVersionAtLeast(19) ? propsWithRef === null || propsWithRef === void 0 ? void 0 : propsWithRef.ref : reactElement.ref) ?? null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/mergeObjects.mjs
+	// node_modules/@base-ui/utils/mergeObjects.mjs
 	function mergeObjects(a, b) {
 		if (a && !b) return a;
 		if (!a && b) return b;
@@ -13565,13 +13513,11 @@ var SniffyProfiler = (function(exports) {
 			...b
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/empty.mjs
+	// node_modules/@base-ui/utils/empty.mjs
 	function NOOP() {}
-	var EMPTY_ARRAY$1 = Object.freeze([]);
+	var EMPTY_ARRAY = Object.freeze([]);
 	var EMPTY_OBJECT = Object.freeze({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
+	// node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
 	function getStateAttributesProps(state, customMapping) {
 		const props = {};
 		for (const key in state) {
@@ -13586,8 +13532,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		return props;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveClassName.mjs
+	// node_modules/@base-ui/react/utils/resolveClassName.mjs
 	/**
 	* If the provided className is a string, it will be returned as is.
 	* Otherwise, the function will call the className function with the state as the first argument.
@@ -13598,8 +13543,7 @@ var SniffyProfiler = (function(exports) {
 	function resolveClassName(className, state) {
 		return typeof className === "function" ? className(state) : className;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveStyle.mjs
+	// node_modules/@base-ui/react/utils/resolveStyle.mjs
 	/**
 	* If the provided style is an object, it will be returned as is.
 	* Otherwise, the function will call the style function with the state as the first argument.
@@ -13610,8 +13554,7 @@ var SniffyProfiler = (function(exports) {
 	function resolveStyle(style, state) {
 		return typeof style === "function" ? style(state) : style;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/merge-props/mergeProps.mjs
+	// node_modules/@base-ui/react/merge-props/mergeProps.mjs
 	var EMPTY_PROPS = {};
 	/**
 	* Merges multiple sets of React props. It follows the Object.assign pattern where the rightmost object's fields overwrite
@@ -13672,11 +13615,11 @@ var SniffyProfiler = (function(exports) {
 		return merged;
 	}
 	function createInitialMergedProps(inputProps) {
-		if (isPropsGetter(inputProps)) return { ...resolvePropsGetter(inputProps, EMPTY_PROPS) };
+		if (isPropsGetter(inputProps)) return { ...inputProps(EMPTY_PROPS) };
 		return copyInitialProps(inputProps);
 	}
 	function mergeInto(merged, inputProps) {
-		if (isPropsGetter(inputProps)) return resolvePropsGetter(inputProps, merged);
+		if (isPropsGetter(inputProps)) return inputProps(merged);
 		return mutablyMergeInto(merged, inputProps);
 	}
 	function copyInitialProps(inputProps) {
@@ -13715,10 +13658,6 @@ var SniffyProfiler = (function(exports) {
 	}
 	function isPropsGetter(inputProps) {
 		return typeof inputProps === "function";
-	}
-	function resolvePropsGetter(inputProps, previousProps) {
-		if (isPropsGetter(inputProps)) return inputProps(previousProps);
-		return inputProps ?? EMPTY_PROPS;
 	}
 	function mergeEventHandlers(ourHandler, theirHandler) {
 		if (!theirHandler) return ourHandler;
@@ -13761,8 +13700,7 @@ var SniffyProfiler = (function(exports) {
 	function isSyntheticEvent(event) {
 		return event != null && typeof event === "object" && "nativeEvent" in event;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useRenderElement.mjs
+	// node_modules/@base-ui/react/internals/useRenderElement.mjs
 	/**
 	* Renders a Base UI element.
 	*
@@ -13771,29 +13709,33 @@ var SniffyProfiler = (function(exports) {
 	* @param params Additional parameters for rendering the element.
 	*/
 	function useRenderElement(element, componentProps, params = {}) {
-		const renderProp = componentProps.render;
-		const outProps = useRenderElementProps(componentProps, params);
+		let renderProp = componentProps.render;
+		if (params.enabled !== false) renderProp = unwrapLazyRenderProp(renderProp);
+		const outProps = useRenderElementProps(componentProps, params, renderProp);
 		if (params.enabled === false) return null;
-		return evaluateRenderProp(element, renderProp, outProps, params.state ?? EMPTY_OBJECT);
+		const state = params.state ?? EMPTY_OBJECT;
+		return evaluateRenderProp(element, renderProp, outProps, state);
 	}
 	/**
 	* Computes render element final props.
 	*/
-	function useRenderElementProps(componentProps, params = {}) {
-		const { className: classNameProp, style: styleProp, render: renderProp } = componentProps;
+	function useRenderElementProps(componentProps, params, renderProp) {
+		const { className: classNameProp, style: styleProp } = componentProps;
 		const { state = EMPTY_OBJECT, ref, props, stateAttributesMapping, enabled = true } = params;
 		const className = enabled ? resolveClassName(classNameProp, state) : void 0;
 		const style = enabled ? resolveStyle(styleProp, state) : void 0;
 		const stateProps = enabled ? getStateAttributesProps(state, stateAttributesMapping) : EMPTY_OBJECT;
 		const resolvedProps = enabled && props ? resolveRenderFunctionProps(props) : void 0;
 		const outProps = enabled ? mergeObjects(stateProps, resolvedProps) ?? {} : EMPTY_OBJECT;
-		if (typeof document !== "undefined") if (!enabled) useMergedRefs(null, null);
-		else if (Array.isArray(ref)) outProps.ref = useMergedRefsN([
-			outProps.ref,
-			getReactElementRef(renderProp),
-			...ref
-		]);
-		else outProps.ref = useMergedRefs(outProps.ref, getReactElementRef(renderProp), ref);
+		if (typeof document !== "undefined") {
+			if (!enabled) useMergedRefs(null, null);
+			else if (Array.isArray(ref)) outProps.ref = useMergedRefsN([
+				outProps.ref,
+				getReactElementRef(renderProp),
+				...ref
+			]);
+			else outProps.ref = useMergedRefs(outProps.ref, getReactElementRef(renderProp), ref);
+		}
 		if (!enabled) return EMPTY_OBJECT;
 		if (className !== void 0) outProps.className = mergeClassNames(outProps.className, className);
 		if (style !== void 0) outProps.style = mergeObjects(outProps.style, style);
@@ -13804,19 +13746,19 @@ var SniffyProfiler = (function(exports) {
 		return mergeProps(void 0, props);
 	}
 	var REACT_LAZY_TYPE = Symbol.for("react.lazy");
+	function unwrapLazyRenderProp(render) {
+		if ((render === null || render === void 0 ? void 0 : render.$$typeof) !== REACT_LAZY_TYPE) return render;
+		const unwrapped = import_react.Children.toArray(render)[0];
+		return /*#__PURE__*/ import_react.isValidElement(unwrapped) ? unwrapped : render;
+	}
 	function evaluateRenderProp(element, render, props, state) {
 		if (render) {
 			if (typeof render === "function") return render(props, state);
 			const mergedProps = mergeProps(props, render.props);
 			mergedProps.ref = props.ref;
-			let newElement = render;
-			if ((newElement === null || newElement === void 0 ? void 0 : newElement.$$typeof) === REACT_LAZY_TYPE) newElement = import_react.Children.toArray(render)[0];
-			return /*#__PURE__*/ import_react.cloneElement(newElement, mergedProps);
+			return /*#__PURE__*/ import_react.cloneElement(render, mergedProps);
 		}
-		if (element) {
-			if (typeof element === "string") return renderTag(element, props);
-		}
-		throw new Error(formatErrorMessage(8));
+		return renderTag(element, props);
 	}
 	function renderTag(Tag, props) {
 		if (Tag === "button") return /*#__PURE__*/ (0, import_react.createElement)("button", {
@@ -13831,35 +13773,50 @@ var SniffyProfiler = (function(exports) {
 		});
 		return /*#__PURE__*/ import_react.createElement(Tag, props);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useControlled.mjs
+	// node_modules/@base-ui/utils/useControlled.mjs
 	function useControlled({ controlled, default: defaultProp, name, state = "value" }) {
 		const { current: isControlled } = import_react.useRef(controlled !== void 0);
-		const [valueState, setValue] = import_react.useState(defaultProp);
-		return [isControlled ? controlled : valueState, import_react.useCallback((newValue) => {
+		const [valueState, setValue] = import_react.useState(() => defaultProp);
+		return [isControlled && controlled !== void 0 ? controlled : valueState, import_react.useCallback((newValue) => {
 			if (!isControlled) setValue(newValue);
 		}, [])];
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useId.mjs
+	// node_modules/@base-ui/utils/useForcedRerendering.mjs
+	/**
+	* Returns a function that forces a rerender.
+	*/
+	function useForcedRerendering() {
+		const [, setState] = import_react.useState({});
+		return import_react.useCallback(() => {
+			setState({});
+		}, []);
+	}
+	// node_modules/@base-ui/utils/useId.mjs
 	var globalId = 0;
 	function useGlobalId(idOverride, prefix = "mui") {
-		const [defaultId, setDefaultId] = import_react.useState(idOverride);
-		const id = idOverride || defaultId;
+		const defaultId = import_react.useRef(void 0);
+		const forceRerender = useForcedRerendering();
+		const id = idOverride ?? defaultId.current;
 		import_react.useEffect(() => {
-			if (defaultId == null) {
+			if (defaultId.current == null) {
 				globalId += 1;
-				setDefaultId(`${prefix}-${globalId}`);
+				defaultId.current = `${prefix}-${globalId}`;
+				if (idOverride == null) forceRerender();
 			}
-		}, [defaultId, prefix]);
+		}, [
+			idOverride,
+			prefix,
+			forceRerender
+		]);
 		return id;
 	}
 	var maybeReactUseId = SafeReact.useId;
 	/**
 	*
 	* @example <div id={useId()} />
-	* @param idOverride
-	* @returns {string}
+	* @param {string | undefined} idOverride overrides the generated id when provided
+	* @param {string | undefined} prefix prefixes the generated id when provided
+	* @returns {string | undefined}
 	*/
 	function useId$1(idOverride, prefix) {
 		if (maybeReactUseId !== void 0) {
@@ -13868,8 +13825,7 @@ var SniffyProfiler = (function(exports) {
 		}
 		return useGlobalId(idOverride, prefix);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useBaseUiId.mjs
+	// node_modules/@base-ui/react/internals/useBaseUiId.mjs
 	/**
 	* Wraps `useId` and prefixes generated `id`s with `base-ui-`
 	* @param {string | undefined} idOverride overrides the generated id when provided
@@ -13878,28 +13834,7 @@ var SniffyProfiler = (function(exports) {
 	function useBaseUiId(idOverride) {
 		return useId$1(idOverride, "base-ui");
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/reason-parts.mjs
-	var none = "none";
-	var triggerPress = "trigger-press";
-	var triggerHover = "trigger-hover";
-	var triggerFocus = "trigger-focus";
-	var outsidePress = "outside-press";
-	var incrementPress = "increment-press";
-	var decrementPress = "decrement-press";
-	var inputChange = "input-change";
-	var inputClear = "input-clear";
-	var inputBlur = "input-blur";
-	var inputPaste = "input-paste";
-	var escapeKey = "escape-key";
-	var keyboard = "keyboard";
-	var wheel = "wheel";
-	var disabled = "disabled";
-	var missing = "missing";
-	var initial = "initial";
-	var imperativeAction = "imperative-action";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
+	// node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
 	/**
 	* Maps a change `reason` string to the corresponding native event type.
 	*/
@@ -13909,6 +13844,7 @@ var SniffyProfiler = (function(exports) {
 	/**
 	* Details of custom generic events emitted by Base UI components.
 	*/
+	/** Highlight navigation uses mouse events for hover and pointer events for leaving an item. */
 	/**
 	* Creates a Base UI event details object with the given reason and utilities
 	* for preventing Base UI's internal event handling.
@@ -13944,21 +13880,36 @@ var SniffyProfiler = (function(exports) {
 			...custom
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
+	// node_modules/@base-ui/react/internals/reason-parts.mjs
+	var none = "none";
+	var triggerPress = "trigger-press";
+	var triggerHover = "trigger-hover";
+	var triggerFocus = "trigger-focus";
+	var outsidePress = "outside-press";
+	var incrementPress = "increment-press";
+	var decrementPress = "decrement-press";
+	var inputChange = "input-change";
+	var inputClear = "input-clear";
+	var inputBlur = "input-blur";
+	var inputPaste = "input-paste";
+	var escapeKey = "escape-key";
+	var keyboard = "keyboard";
+	var wheel = "wheel";
+	var disabled = "disabled";
+	var missing = "missing";
+	var initial = "initial";
+	var imperativeAction = "imperative-action";
+	// node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
 	var noop = () => {};
 	var useIsoLayoutEffect = typeof document !== "undefined" ? import_react.useLayoutEffect : noop;
-	//#endregion
-	//#region node_modules/@base-ui/utils/useOnMount.mjs
-	var EMPTY$3 = [];
+	// node_modules/@base-ui/utils/useOnMount.mjs
 	/**
 	* A React.useEffect equivalent that runs once, when the component is mounted.
 	*/
 	function useOnMount(fn) {
-		import_react.useEffect(fn, EMPTY$3);
+		import_react.useEffect(fn, EMPTY_ARRAY);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/typeof.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/typeof.js
 	function _typeof(o) {
 		"@babel/helpers - typeof";
 		return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
@@ -13967,26 +13918,23 @@ var SniffyProfiler = (function(exports) {
 			return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
 		}, _typeof(o);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/toPrimitive.js
-	function toPrimitive(t, r) {
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPrimitive.js
+	function toPrimitive(t, e) {
 		if ("object" != _typeof(t) || !t) return t;
-		var e = t[Symbol.toPrimitive];
-		if (void 0 !== e) {
-			var i = e.call(t, r || "default");
+		var r;
+		if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+			var i = r.call(t, e || "default");
 			if ("object" != _typeof(i)) return i;
 			throw new TypeError("@@toPrimitive must return a primitive value.");
 		}
-		return ("string" === r ? String : Number)(t);
+		return ("string" === e ? String : Number)(t);
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/toPropertyKey.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/toPropertyKey.js
 	function toPropertyKey(t) {
 		var i = toPrimitive(t, "string");
 		return "symbol" == _typeof(i) ? i : i + "";
 	}
-	//#endregion
-	//#region \0@oxc-project+runtime@0.139.0/helpers/esm/defineProperty.js
+	// \0@oxc-project+runtime@0.160.0/helpers/esm/defineProperty.js
 	function _defineProperty(e, r, t) {
 		return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
 			value: t,
@@ -13995,8 +13943,7 @@ var SniffyProfiler = (function(exports) {
 			writable: !0
 		}) : e[r] = t, e;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useAnimationFrame.mjs
+	// node_modules/@base-ui/utils/useAnimationFrame.mjs
 	/** Unlike `setTimeout`, rAF doesn't guarantee a positive integer return value, so we can't have
 	* a monomorphic `uint` type with `0` meaning empty.
 	* See warning note at:
@@ -14037,6 +13984,7 @@ var SniffyProfiler = (function(exports) {
 		cancel(id) {
 			const index = id - this.startId;
 			if (index < 0 || index >= this.callbacks.length) return;
+			if (this.callbacks[index] === null) return;
 			this.callbacks[index] = null;
 			this.callbacksCount -= 1;
 		}
@@ -14083,16 +14031,19 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useTransitionStatus.mjs
+	// node_modules/@base-ui/react/internals/useTransitionStatus.mjs
 	/**
 	* Provides a status string for CSS animations.
 	* @param open - a boolean that determines if the element is open.
 	* @param enableIdleState - a boolean that enables the `'idle'` state between `'starting'` and `'ending'`
+	* @param deferEndingState - a boolean that delays the `'ending'` state by a frame
+	* @param animateInitialOpen - a boolean that makes an element which mounts already open still go
+	*   through `'starting'`. Off by default so content that was open on the first render (a
+	*   `defaultOpen` popup on page load, SSR'd markup) doesn't animate in.
 	*/
-	function useTransitionStatus(open, enableIdleState = false, deferEndingState = false) {
+	function useTransitionStatus(open, enableIdleState = false, deferEndingState = false, animateInitialOpen = false) {
 		const [transitionStatus, setTransitionStatus] = import_react.useState(open && enableIdleState ? "idle" : void 0);
-		const [mounted, setMounted] = import_react.useState(open);
+		const [mounted, setMounted] = import_react.useState(open && !animateInitialOpen);
 		if (open && !mounted) {
 			setMounted(true);
 			setTransitionStatus("starting");
@@ -14115,14 +14066,18 @@ var SniffyProfiler = (function(exports) {
 			deferEndingState
 		]);
 		useIsoLayoutEffect(() => {
-			if (!open || enableIdleState) return;
+			if (!open || enableIdleState || transitionStatus === void 0) return;
 			const frame = AnimationFrame.request(() => {
 				setTransitionStatus(void 0);
 			});
 			return () => {
 				AnimationFrame.cancel(frame);
 			};
-		}, [enableIdleState, open]);
+		}, [
+			enableIdleState,
+			open,
+			transitionStatus
+		]);
 		useIsoLayoutEffect(() => {
 			if (!open || !enableIdleState) return;
 			if (open && mounted && transitionStatus !== "idle") setTransitionStatus("starting");
@@ -14144,10 +14099,9 @@ var SniffyProfiler = (function(exports) {
 			transitionStatus
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/useCollapsibleRoot.mjs
+	// node_modules/@base-ui/react/collapsible/root/useCollapsibleRoot.mjs
 	function useCollapsibleRoot(parameters) {
-		const { open: openParam, defaultOpen, onOpenChange, disabled } = parameters;
+		const { open: openParam, defaultOpen = false, onOpenChange, disabled } = parameters;
 		const [open, setOpen] = useControlled({
 			controlled: openParam,
 			default: defaultOpen,
@@ -14156,8 +14110,8 @@ var SniffyProfiler = (function(exports) {
 		});
 		const { mounted, setMounted, transitionStatus } = useTransitionStatus(open, true, true);
 		const defaultPanelId = useBaseUiId();
-		const [panelIdState, setPanelIdState] = import_react.useState();
-		const panelId = panelIdState ?? defaultPanelId;
+		const [registeredPanelId, setPanelIdState] = import_react.useState();
+		const panelId = registeredPanelId === null ? void 0 : registeredPanelId ?? defaultPanelId;
 		const handleTrigger = useStableCallback((event) => {
 			const nextOpen = !open;
 			const eventDetails = createChangeEventDetails(triggerPress, event.nativeEvent);
@@ -14166,6 +14120,7 @@ var SniffyProfiler = (function(exports) {
 			setOpen(nextOpen);
 		});
 		return import_react.useMemo(() => ({
+			defaultPanelId,
 			disabled,
 			handleTrigger,
 			mounted,
@@ -14176,6 +14131,7 @@ var SniffyProfiler = (function(exports) {
 			setPanelIdState,
 			transitionStatus
 		}), [
+			defaultPanelId,
 			disabled,
 			handleTrigger,
 			mounted,
@@ -14187,74 +14143,81 @@ var SniffyProfiler = (function(exports) {
 			transitionStatus
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
+	// node_modules/@base-ui/utils/formatErrorMessage.mjs
+	/**
+	* Creates a formatErrorMessage function with a custom URL and prefix.
+	* @param baseUrl - The base URL for the error page (e.g., 'https://base-ui.com/production-error')
+	* @param prefix - The prefix for the error message (e.g., 'Base UI')
+	* @returns A function that formats error messages with the given URL and prefix
+	*/
+	function createFormatErrorMessage(baseUrl, prefix) {
+		return function formatErrorMessage(code, ...args) {
+			const url = new URL(baseUrl);
+			url.searchParams.set("code", code.toString());
+			args.forEach((arg) => url.searchParams.append("args[]", arg));
+			return `${prefix} error #${code}; visit ${url} for the full message.`;
+		};
+	}
+	/**
+	* WARNING: Don't import this directly. It's imported by the code generated by
+	* `@mui/internal-babel-plugin-minify-errors`. Make sure to always use string literals in `Error`
+	* constructors to ensure the plugin works as expected. Supported patterns include:
+	*   throw new Error('My message');
+	*   throw new Error(`My message: ${foo}`);
+	*   throw new Error(`My message: ${foo}` + 'another string');
+	*   ...
+	*/
+	var formatErrorMessage = createFormatErrorMessage("https://base-ui.com/production-error", "Base UI");
+	// node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
 	var CollapsibleRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useCollapsibleRootContext() {
 		const context = import_react.useContext(CollapsibleRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(15));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/stateAttributesMapping.mjs
-	var TransitionStatusDataAttributes = /*#__PURE__*/ function(TransitionStatusDataAttributes) {
-		/**
-		* Present when the component is animating in.
-		*/
-		TransitionStatusDataAttributes["startingStyle"] = "data-starting-style";
-		/**
-		* Present when the component is animating out.
-		*/
-		TransitionStatusDataAttributes["endingStyle"] = "data-ending-style";
-		return TransitionStatusDataAttributes;
-	}({});
-	var STARTING_HOOK = { [TransitionStatusDataAttributes.startingStyle]: "" };
-	var ENDING_HOOK = { [TransitionStatusDataAttributes.endingStyle]: "" };
+	// node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs
+	/**
+	* Present when the component begins animating in.
+	*/
+	var startingStyle$2 = "data-starting-style";
+	/**
+	* Present when the component is animating out.
+	*/
+	var endingStyle$2 = "data-ending-style";
+	// node_modules/@base-ui/react/internals/stateAttributesMapping.mjs
+	var STARTING_HOOK = { [startingStyle$2]: "" };
+	var ENDING_HOOK = { [endingStyle$2]: "" };
 	var transitionStatusMapping = { transitionStatus(value) {
 		if (value === "starting") return STARTING_HOOK;
 		if (value === "ending") return ENDING_HOOK;
 		return null;
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs
-	var CollapsiblePanelDataAttributes = function(CollapsiblePanelDataAttributes) {
-		/**
-		* Present when the collapsible panel is open.
-		*/
-		CollapsiblePanelDataAttributes["open"] = "data-open";
-		/**
-		* Present when the collapsible panel is closed.
-		*/
-		CollapsiblePanelDataAttributes["closed"] = "data-closed";
-		/**
-		* Present when the panel is animating in.
-		*/
-		CollapsiblePanelDataAttributes[CollapsiblePanelDataAttributes["startingStyle"] = TransitionStatusDataAttributes.startingStyle] = "startingStyle";
-		/**
-		* Present when the panel is animating out.
-		*/
-		CollapsiblePanelDataAttributes[CollapsiblePanelDataAttributes["endingStyle"] = TransitionStatusDataAttributes.endingStyle] = "endingStyle";
-		return CollapsiblePanelDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/trigger/CollapsibleTriggerDataAttributes.mjs
-	var CollapsibleTriggerDataAttributes = /*#__PURE__*/ function(CollapsibleTriggerDataAttributes) {
-		/**
-		* Present when the collapsible panel is open.
-		*/
-		CollapsibleTriggerDataAttributes["panelOpen"] = "data-panel-open";
-		return CollapsibleTriggerDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/collapsibleOpenStateMapping.mjs
-	var PANEL_OPEN_HOOK = { [CollapsiblePanelDataAttributes.open]: "" };
-	var PANEL_CLOSED_HOOK = { [CollapsiblePanelDataAttributes.closed]: "" };
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs
+	/**
+	* Present when the collapsible panel is open.
+	*/
+	var open$1 = "data-open";
+	/**
+	* Present when the collapsible panel is closed.
+	*/
+	var closed$1 = "data-closed";
+	/**
+	* Present when the panel begins animating in.
+	*/
+	var startingStyle$1 = startingStyle$2;
+	// node_modules/@base-ui/react/collapsible/trigger/CollapsibleTriggerDataAttributes.mjs
+	/**
+	* Present when the collapsible panel is open.
+	*/
+	var panelOpen = "data-panel-open";
+	// node_modules/@base-ui/react/utils/collapsibleOpenStateMapping.mjs
+	var PANEL_OPEN_HOOK = { [open$1]: "" };
+	var PANEL_CLOSED_HOOK = { [closed$1]: "" };
 	var triggerOpenStateMapping$1 = { open(value) {
-		if (value) return { [CollapsibleTriggerDataAttributes.panelOpen]: "" };
+		if (value) return { [panelOpen]: "" };
 		return null;
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/stateAttributesMapping.mjs
+	// node_modules/@base-ui/react/collapsible/root/stateAttributesMapping.mjs
 	var collapsibleStateAttributesMapping = {
 		open(value) {
 			if (value) return PANEL_OPEN_HOOK;
@@ -14262,8 +14225,7 @@ var SniffyProfiler = (function(exports) {
 		},
 		...transitionStatusMapping
 	};
-	//#endregion
-	//#region node_modules/react/cjs/react-jsx-runtime.production.js
+	// node_modules/react/cjs/react-jsx-runtime.production.js
 	/**
 	* @license React
 	* react-jsx-runtime.production.js
@@ -14297,8 +14259,7 @@ var SniffyProfiler = (function(exports) {
 		exports.jsx = jsxProd;
 		exports.jsxs = jsxProd;
 	}));
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/root/CollapsibleRoot.mjs
+	// node_modules/@base-ui/react/collapsible/root/CollapsibleRoot.mjs
 	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_jsx_runtime_production();
 	})))();
@@ -14346,8 +14307,7 @@ var SniffyProfiler = (function(exports) {
 			children: element
 		});
 	});
-	//#endregion
-	//#region node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+	// node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
 	function hasWindow() {
 		return typeof window !== "undefined";
 	}
@@ -14459,16 +14419,14 @@ var SniffyProfiler = (function(exports) {
 	function getFrameElement(win) {
 		return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
+	// node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
 	var CompositeRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useCompositeRootContext(optional = false) {
 		const context = import_react.useContext(CompositeRootContext);
 		if (context === void 0 && !optional) throw new Error(formatErrorMessage(16));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
+	// node_modules/@base-ui/react/utils/useFocusableWhenDisabled.mjs
 	function useFocusableWhenDisabled(parameters) {
 		const { focusableWhenDisabled, disabled, composite = false, tabIndex: tabIndexProp = 0, isNativeButton } = parameters;
 		const isFocusableComposite = composite && focusableWhenDisabled !== false;
@@ -14494,8 +14452,35 @@ var SniffyProfiler = (function(exports) {
 			tabIndexProp
 		]) };
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/use-button/useButton.mjs
+	// node_modules/@base-ui/utils/owner.mjs
+	function ownerDocument(node) {
+		return (node === null || node === void 0 ? void 0 : node.ownerDocument) || document;
+	}
+	// node_modules/@base-ui/react/utils/dispatchClickWithModifiers.mjs
+	/**
+	* Dispatches a constructed click on the target so it carries the source event's
+	* modifier state, which `click()` always reports as unpressed. Like `click()`,
+	* the untrusted click still runs native activation behavior (form submission,
+	* link navigation).
+	* `detail` defaults to 0 and `pointerType` to `''` (the native convention for
+	* keyboard-generated clicks). When the click represents a mouse gesture, pass
+	* `detail: 1` and `pointerType: 'mouse'` so consumers don't classify it as a
+	* keyboard activation.
+	*/
+	function dispatchClickWithModifiers(target, sourceEvent, { detail = 0, pointerType = "" } = {}) {
+		target.dispatchEvent(new (getWindow(target)).PointerEvent("click", {
+			bubbles: true,
+			cancelable: true,
+			composed: true,
+			detail,
+			pointerType,
+			shiftKey: sourceEvent.shiftKey,
+			ctrlKey: sourceEvent.ctrlKey,
+			altKey: sourceEvent.altKey,
+			metaKey: sourceEvent.metaKey
+		}));
+	}
+	// node_modules/@base-ui/react/internals/use-button/useButton.mjs
 	function useButton(parameters = {}) {
 		const { disabled = false, focusableWhenDisabled, tabIndex = 0, native: isNativeButton = true, composite: compositeProp } = parameters;
 		const elementRef = import_react.useRef(null);
@@ -14549,18 +14534,21 @@ var SniffyProfiler = (function(exports) {
 						if (isCurrentTarget && isCompositeItem && isSpaceKey) {
 							if (event.defaultPrevented && isTextNavigationRole) return;
 							event.preventDefault();
-							if (isLink || isNativeButton && isButton) {
-								currentTarget.click();
+							if (!isNativeButton || isButton) {
 								event.preventBaseUIHandler();
-							} else if (shouldClick) {
-								externalOnClick === null || externalOnClick === void 0 || externalOnClick(event);
-								event.preventBaseUIHandler();
+								dispatchClickWithModifiers(currentTarget, event);
 							}
 							return;
 						}
-						if (shouldClick) {
-							if (!isNativeButton && (isSpaceKey || isEnterKey)) event.preventDefault();
-							if (!isNativeButton && isEnterKey) externalOnClick === null || externalOnClick === void 0 || externalOnClick(event);
+						if (!shouldClick || isNativeButton || !isSpaceKey && !isEnterKey) {
+							if (isCurrentTarget && isLink && isSpaceKey) event.preventDefault();
+							return;
+						}
+						if (event.defaultPrevented) return;
+						event.preventDefault();
+						if (isEnterKey) {
+							event.preventBaseUIHandler();
+							dispatchClickWithModifiers(currentTarget, event);
 						}
 					},
 					onKeyUp(event) {
@@ -14572,7 +14560,10 @@ var SniffyProfiler = (function(exports) {
 							return;
 						}
 						if (event.baseUIHandlerPrevented) return;
-						if (event.target === event.currentTarget && !isNativeButton && !isCompositeItem && event.key === " ") externalOnClick === null || externalOnClick === void 0 || externalOnClick(event);
+						if (event.target === event.currentTarget && !isNativeButton && !isCompositeItem && !event.defaultPrevented && event.key === " ") {
+							event.preventBaseUIHandler();
+							dispatchClickWithModifiers(event.currentTarget, event);
+						}
 					},
 					onPointerDown(event) {
 						if (disabled) {
@@ -14598,11 +14589,10 @@ var SniffyProfiler = (function(exports) {
 		return isHTMLElement(elem) && elem.tagName === "BUTTON";
 	}
 	function isValidLinkElement(elem) {
-		return Boolean((elem === null || elem === void 0 ? void 0 : elem.tagName) === "A" && (elem === null || elem === void 0 ? void 0 : elem.href));
+		return isHTMLElement(elem) && elem.tagName === "A" && Boolean(elem.href);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/trigger/CollapsibleTrigger.mjs
-	var stateAttributesMapping$5 = {
+	// node_modules/@base-ui/react/collapsible/trigger/CollapsibleTrigger.mjs
+	var stateAttributesMapping$4 = {
 		...triggerOpenStateMapping$1,
 		...transitionStatusMapping
 	};
@@ -14617,7 +14607,6 @@ var SniffyProfiler = (function(exports) {
 		const { className, disabled = contextDisabled, render, nativeButton = true, style, ...elementProps } = componentProps;
 		const { getButtonProps, buttonRef } = useButton({
 			disabled,
-			focusableWhenDisabled: true,
 			native: nativeButton
 		});
 		return useRenderElement("button", componentProps, {
@@ -14632,11 +14621,10 @@ var SniffyProfiler = (function(exports) {
 				elementProps,
 				getButtonProps
 			],
-			stateAttributesMapping: stateAttributesMapping$5
+			stateAttributesMapping: stateAttributesMapping$4
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/addEventListener.mjs
+	// node_modules/@base-ui/utils/addEventListener.mjs
 	/**
 	* Adds an event listener and returns a cleanup function to remove it.
 	*/
@@ -14646,8 +14634,47 @@ var SniffyProfiler = (function(exports) {
 			target.removeEventListener(type, listener, options);
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useValueAsRef.mjs
+	// node_modules/@base-ui/utils/useTimeout.mjs
+	var EMPTY$1 = 0;
+	var Timeout = class Timeout {
+		constructor() {
+			_defineProperty(this, "currentId", EMPTY$1);
+			_defineProperty(this, "clear", () => {
+				if (this.currentId !== EMPTY$1) {
+					clearTimeout(this.currentId);
+					this.currentId = EMPTY$1;
+				}
+			});
+			_defineProperty(this, "disposeEffect", () => {
+				return this.clear;
+			});
+		}
+		static create() {
+			return new Timeout();
+		}
+		/**
+		* Executes `fn` after `delay`, clearing any previously scheduled call.
+		*/
+		start(delay, fn) {
+			this.clear();
+			this.currentId = setTimeout(() => {
+				this.currentId = EMPTY$1;
+				fn();
+			}, delay);
+		}
+		isStarted() {
+			return this.currentId !== EMPTY$1;
+		}
+	};
+	/**
+	* A `setTimeout` with automatic cleanup and guard.
+	*/
+	function useTimeout() {
+		const timeout = useRefWithInit(Timeout.create).current;
+		useOnMount(timeout.disposeEffect);
+		return timeout;
+	}
+	// node_modules/@base-ui/utils/useValueAsRef.mjs
 	/**
 	* Untracks the provided value by turning it into a ref to remove its reactivity.
 	*
@@ -14669,13 +14696,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		return latest;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/owner.mjs
-	function ownerDocument(node) {
-		return (node === null || node === void 0 ? void 0 : node.ownerDocument) || document;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/resolveRef.mjs
+	// node_modules/@base-ui/react/utils/resolveRef.mjs
 	/**
 	* If the provided argument is a ref object, returns its `current` value.
 	* Otherwise, returns the argument itself.
@@ -14684,18 +14705,51 @@ var SniffyProfiler = (function(exports) {
 		if (maybeRef == null) return maybeRef;
 		return "current" in maybeRef ? maybeRef.current : maybeRef;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+	// node_modules/@base-ui/react/utils/getFiniteAnimations.mjs
+	/**
+	* Excludes infinite animations, whose finished promises never resolve while they run.
+	*/
+	function getFiniteAnimations(element, options) {
+		return element.getAnimations(options).filter((animation) => {
+			var _animation$effect;
+			const timing = (_animation$effect = animation.effect) === null || _animation$effect === void 0 ? void 0 : _animation$effect.getTiming();
+			return (timing === null || timing === void 0 ? void 0 : timing.duration) !== 1e400 && (timing === null || timing === void 0 ? void 0 : timing.iterations) !== 1e400;
+		});
+	}
+	// node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
 	var import_react_dom = /* @__PURE__ */ __toESM(require_react_dom(), 1);
+	var pendingCallbacks = null;
+	/**
+	* Runs the callback in a synchronous flush before the browser paints, so that the
+	* browser doesn't paint an intermediate frame: https://github.com/mui/base-ui/issues/979
+	* Callbacks that become ready within the same microtask checkpoint (e.g. multiple elements
+	* whose animations finish together) are batched into a single commit:
+	* https://github.com/mui/base-ui/issues/5481
+	*/
+	function flushBeforePaint(fn) {
+		if (!pendingCallbacks) {
+			const callbacks = [];
+			pendingCallbacks = callbacks;
+			queueMicrotask(() => {
+				pendingCallbacks = null;
+				import_react_dom.flushSync(() => {
+					for (const callback of callbacks) callback();
+				});
+			});
+		}
+		pendingCallbacks.push(fn);
+	}
 	/**
 	* Executes a function once all animations have finished on the provided element.
+	* If an animation is canceled, waits for any replacement animations before executing.
 	* @param elementOrRef - The element to watch for animations.
 	* @param waitForStartingStyleRemoved - Whether to wait for [data-starting-style] to be removed before checking for animations.
-	* @param treatAbortedAsFinished - Whether to treat aborted animations as finished. If `false`, and there are aborted animations,
-	*   the function will check again if any new animations have started and wait for them to finish.
+	* @param batch - Whether completions ready in the same microtask may be coalesced into a single
+	* commit. A batched callback runs before earlier callbacks' React updates have committed, so only
+	* opt in when the callback doesn't read state that another completion can change.
 	* @returns A function that takes a callback to execute once all animations have finished, and an optional AbortSignal to abort the callback
 	*/
-	function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false, treatAbortedAsFinished = true) {
+	function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false, batch = false) {
 		const frame = useAnimationFrame();
 		return useStableCallback((fnToExecute, signal = null) => {
 			frame.cancel();
@@ -14703,26 +14757,32 @@ var SniffyProfiler = (function(exports) {
 			if (element == null) return;
 			const resolvedElement = element;
 			const done = () => {
-				import_react_dom.flushSync(fnToExecute);
+				if (!batch) {
+					import_react_dom.flushSync(fnToExecute);
+					return;
+				}
+				flushBeforePaint(() => {
+					if (!(signal === null || signal === void 0 ? void 0 : signal.aborted)) fnToExecute();
+				});
 			};
 			if (typeof resolvedElement.getAnimations !== "function" || globalThis.BASE_UI_ANIMATIONS_DISABLED) {
 				fnToExecute();
 				return;
 			}
 			function exec() {
-				Promise.all(resolvedElement.getAnimations().map((animation) => animation.finished)).then(() => {
+				Promise.all(getFiniteAnimations(resolvedElement).map((animation) => animation.finished.then(NOOP))).then(() => {
 					if (!(signal === null || signal === void 0 ? void 0 : signal.aborted)) done();
-				}).catch(() => {
-					if (treatAbortedAsFinished) {
-						if (!(signal === null || signal === void 0 ? void 0 : signal.aborted)) done();
+				}, () => {
+					if (signal === null || signal === void 0 ? void 0 : signal.aborted) return;
+					if (getFiniteAnimations(resolvedElement).some((animation) => animation.pending || animation.playState !== "finished")) {
+						exec();
 						return;
 					}
-					const currentAnimations = resolvedElement.getAnimations();
-					if (!(signal === null || signal === void 0 ? void 0 : signal.aborted) && currentAnimations.length > 0 && currentAnimations.some((animation) => animation.pending || animation.playState !== "finished")) exec();
+					done();
 				});
 			}
 			if (waitForStartingStyleRemoved) {
-				const startingStyleAttribute = TransitionStatusDataAttributes.startingStyle;
+				const startingStyleAttribute = startingStyle$2;
 				if (!resolvedElement.hasAttribute(startingStyleAttribute)) {
 					frame.request(exec);
 					return;
@@ -14743,15 +14803,14 @@ var SniffyProfiler = (function(exports) {
 			frame.request(exec);
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
+	// node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
 	/**
 	* Calls the provided function when the CSS open/close animation or transition completes.
 	*/
 	function useOpenChangeComplete(parameters) {
-		const { enabled = true, open, ref, onComplete: onCompleteParam } = parameters;
+		const { enabled = true, open, ref, batch = false, onComplete: onCompleteParam } = parameters;
 		const onComplete = useStableCallback(onCompleteParam);
-		const runOnceAnimationsFinish = useAnimationsFinished(ref, open, false);
+		const runOnceAnimationsFinish = useAnimationsFinished(ref, open, batch);
 		import_react.useEffect(() => {
 			if (!enabled) return;
 			const abortController = new AbortController();
@@ -14766,8 +14825,7 @@ var SniffyProfiler = (function(exports) {
 			runOnceAnimationsFinish
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/useCollapsiblePanel.mjs
+	// node_modules/@base-ui/react/collapsible/panel/useCollapsiblePanel.mjs
 	var EMPTY_DIMENSIONS = {
 		height: void 0,
 		width: void 0
@@ -14784,11 +14842,8 @@ var SniffyProfiler = (function(exports) {
 		const [forcePanelIdle, setForcePanelIdle] = import_react.useState(false);
 		const pendingTemporaryStyleRestoreRef = import_react.useRef(null);
 		const mergedPanelRef = useMergedRefs(externalRef, panelRef);
-		const latestStateRef = useValueAsRef({
-			mounted,
-			open
-		});
-		const runOnceCloseAnimationsFinish = useAnimationsFinished(panelRef, false, false);
+		const latestOpenRef = useValueAsRef(open);
+		const runOnceCloseAnimationsFinish = useAnimationsFinished(panelRef);
 		const hidden = !open && !mounted;
 		const panelTransitionStatus = forcePanelIdle ? "idle" : transitionStatus;
 		const shouldPreventOpenAnimation = open && (shouldPreventMountAnimationRef.current || shouldPreventActivityResumeAnimationRef.current);
@@ -14824,6 +14879,10 @@ var SniffyProfiler = (function(exports) {
 			};
 		}, [markActivityResumeAnimationSuppressed, restorePendingTemporaryStyle]);
 		useIsoLayoutEffect(() => {
+			if (!open) {
+				shouldPreventMountAnimationRef.current = false;
+				shouldPreventActivityResumeAnimationRef.current = false;
+			}
 			const panel = panelRef.current;
 			if (!panel) return;
 			if (!open && pendingTemporaryStyleRestoreRef.current) restorePendingTemporaryStyle();
@@ -14850,23 +14909,19 @@ var SniffyProfiler = (function(exports) {
 					setForcePanelIdle(true);
 					return restoreLayoutStyles;
 				}
-				if (animationType === "css-animation") {
-					setDimensions(getDimensions$1(panel));
-					if (!skipNextOpen) {
-						setTemporaryStyle(panel, "animation-name", "none")();
-						return;
-					}
-					const restoreAnimationName = setTemporaryStyle(panel, "animation-name", "none");
-					const restoreAnimationDuration = setTemporaryStyle(panel, "animation-duration", "0s");
+				setDimensions(getDimensions$1(panel));
+				const restoreAnimationName = setTemporaryStyle(panel, "animation-name", "none");
+				if (!skipNextOpen) {
 					restoreAnimationName();
-					setPendingTemporaryStyleRestore(restoreAnimationDuration);
-					setForcePanelIdle(true);
 					return;
 				}
+				const restoreAnimationDuration = setTemporaryStyle(panel, "animation-duration", "0s");
+				restoreAnimationName();
+				setPendingTemporaryStyleRestore(restoreAnimationDuration);
+				setForcePanelIdle(true);
+				return;
 			}
 			if (!open && mounted && (transitionStatus === "idle" || transitionStatus === "starting")) {
-				shouldPreventMountAnimationRef.current = false;
-				shouldPreventActivityResumeAnimationRef.current = false;
 				if (animationType === "none") {
 					setDimensions(EMPTY_DIMENSIONS, false);
 					setMounted(false);
@@ -14881,7 +14936,7 @@ var SniffyProfiler = (function(exports) {
 				return;
 			}
 			const nextDimensions = getDimensions$1(panel);
-			if (!((nextDimensions.height ?? 0) > 0 || (nextDimensions.width ?? 0) > 0)) {
+			if (!(nextDimensions.height > 0 || nextDimensions.width > 0)) {
 				setMounted(false);
 				return;
 			}
@@ -14908,23 +14963,27 @@ var SniffyProfiler = (function(exports) {
 		});
 		import_react.useEffect(() => {
 			if (open || !mounted || panelTransitionStatus !== "ending") return;
-			if (!panelRef.current) return;
+			if (!panelRef.current) {
+				setMounted(false);
+				setDimensions(EMPTY_DIMENSIONS, false);
+				return;
+			}
 			const abortController = new AbortController();
 			let endingStyleFrame = -1;
 			function handleComplete() {
-				if (latestStateRef.current.open) return;
+				if (latestOpenRef.current) return;
 				setMounted(false);
 				setDimensions(EMPTY_DIMENSIONS, false);
 			}
 			endingStyleFrame = AnimationFrame.request(() => {
-				if (!abortController.signal.aborted) runOnceCloseAnimationsFinish(handleComplete, abortController.signal);
+				runOnceCloseAnimationsFinish(handleComplete, abortController.signal);
 			});
 			return () => {
 				AnimationFrame.cancel(endingStyleFrame);
 				abortController.abort();
 			};
 		}, [
-			latestStateRef,
+			latestOpenRef,
 			mounted,
 			open,
 			panelTransitionStatus,
@@ -14940,20 +14999,48 @@ var SniffyProfiler = (function(exports) {
 		import_react.useEffect(function registerBeforeMatchListener() {
 			const panel = panelRef.current;
 			if (!panel) return;
-			function handleBeforeMatch(event) {
+			const revealDecisionTimeout = Timeout.create();
+			let revertRevealFrame = -1;
+			const scheduleRevealRevert = (revertSkippedMotion, restoreStartingStyle) => {
+				revealDecisionTimeout.start(0, () => {
+					if (latestOpenRef.current) return;
+					revertRevealFrame = AnimationFrame.request(() => {
+						if (latestOpenRef.current) return;
+						if (revertSkippedMotion) shouldSkipNextOpenRef.current = false;
+						if (restoreStartingStyle) panel.setAttribute(startingStyle$1, "");
+						panel.setAttribute("hidden", "until-found");
+					});
+				});
+			};
+			const handleBeforeMatch = (event) => {
 				const eventDetails = createChangeEventDetails(none, event);
 				onOpenChange(true, eventDetails);
-				if (eventDetails.isCanceled) return;
+				if (eventDetails.isCanceled) {
+					scheduleRevealRevert(false, false);
+					return;
+				}
 				shouldSkipNextOpenRef.current = true;
+				const hadStartingStyle = panel.hasAttribute(startingStyle$1);
+				panel.removeAttribute(startingStyle$1);
 				setOpen(true);
-			}
-			return addEventListener(panel, "beforematch", handleBeforeMatch);
-		}, [onOpenChange, setOpen]);
+				scheduleRevealRevert(true, hadStartingStyle);
+			};
+			const cleanupBeforeMatchListener = addEventListener(panel, "beforematch", handleBeforeMatch);
+			return () => {
+				revealDecisionTimeout.clear();
+				AnimationFrame.cancel(revertRevealFrame);
+				cleanupBeforeMatchListener();
+			};
+		}, [
+			latestOpenRef,
+			onOpenChange,
+			setOpen
+		]);
 		const shouldRender = keepMounted || hiddenUntilFound || mounted || open;
 		return {
 			height: renderedDimensions.height,
 			props: {
-				...shouldPersistHiddenTransitionStyles ? { [CollapsiblePanelDataAttributes.startingStyle]: "" } : void 0,
+				...shouldPersistHiddenTransitionStyles ? { [startingStyle$1]: "" } : void 0,
 				hidden,
 				id: idParam
 			},
@@ -14970,7 +15057,7 @@ var SniffyProfiler = (function(exports) {
 			width: element.scrollWidth
 		};
 	}
-	function getAnimationType(element, hasSuppressedMountAnimation = false) {
+	function getAnimationType(element, hasSuppressedMountAnimation) {
 		const panelStyles = getWindow(element).getComputedStyle(element);
 		const hasAnimation = (panelStyles.animationName.split(",").map((name) => name.trim()).some((name) => name !== "" && name !== "none") || hasSuppressedMountAnimation) && hasNonZeroDuration(panelStyles.animationDuration);
 		const hasTransition = hasNonZeroDuration(panelStyles.transitionDuration);
@@ -15034,23 +15121,18 @@ var SniffyProfiler = (function(exports) {
 			restoreLayoutStyles();
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelCssVars.mjs
-	var CollapsiblePanelCssVars = /*#__PURE__*/ function(CollapsiblePanelCssVars) {
-		/**
-		* The collapsible panel's height.
-		* @type {number}
-		*/
-		CollapsiblePanelCssVars["collapsiblePanelHeight"] = "--collapsible-panel-height";
-		/**
-		* The collapsible panel's width.
-		* @type {number}
-		*/
-		CollapsiblePanelCssVars["collapsiblePanelWidth"] = "--collapsible-panel-width";
-		return CollapsiblePanelCssVars;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/collapsible/panel/CollapsiblePanel.mjs
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelCssVars.mjs
+	/**
+	* The collapsible panel's height.
+	* @type {number}
+	*/
+	var collapsiblePanelHeight = "--collapsible-panel-height";
+	/**
+	* The collapsible panel's width.
+	* @type {number}
+	*/
+	var collapsiblePanelWidth = "--collapsible-panel-width";
+	// node_modules/@base-ui/react/collapsible/panel/CollapsiblePanel.mjs
 	/**
 	* A panel with the collapsible contents.
 	* Renders a `<div>` element.
@@ -15059,21 +15141,21 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var CollapsiblePanel = /*#__PURE__*/ import_react.forwardRef(function CollapsiblePanel(componentProps, forwardedRef) {
 		const { className, hiddenUntilFound: hiddenUntilFoundProp, keepMounted: keepMountedProp, render, id: idProp, style, ...elementProps } = componentProps;
-		const { mounted, onOpenChange, open, panelId, setMounted, setPanelIdState, setOpen, state, transitionStatus } = useCollapsibleRootContext();
+		const { defaultPanelId, mounted, onOpenChange, open, setMounted, setPanelIdState, setOpen, state, transitionStatus } = useCollapsibleRootContext();
 		const hiddenUntilFound = hiddenUntilFoundProp ?? false;
 		const keepMounted = keepMountedProp ?? false;
+		const registeredId = idProp || void 0;
+		const id = registeredId ?? defaultPanelId;
 		useIsoLayoutEffect(() => {
-			if (idProp) {
-				setPanelIdState(idProp);
-				return () => {
-					setPanelIdState(void 0);
-				};
-			}
-		}, [idProp, setPanelIdState]);
+			setPanelIdState((currentId) => registeredId ?? (currentId === null ? void 0 : currentId));
+			return () => {
+				setPanelIdState((currentId) => currentId === registeredId ? null : currentId);
+			};
+		}, [registeredId, setPanelIdState]);
 		const { height, props, ref, shouldPreventOpenAnimation, shouldRender, transitionStatus: panelTransitionStatus, width } = useCollapsiblePanel({
 			externalRef: forwardedRef,
 			hiddenUntilFound,
-			id: panelId,
+			id,
 			keepMounted,
 			mounted,
 			onOpenChange,
@@ -15096,8 +15178,8 @@ var SniffyProfiler = (function(exports) {
 			props: [
 				props,
 				{ style: {
-					[CollapsiblePanelCssVars.collapsiblePanelHeight]: height === void 0 ? "auto" : `${height}px`,
-					[CollapsiblePanelCssVars.collapsiblePanelWidth]: width === void 0 ? "auto" : `${width}px`
+					[collapsiblePanelHeight]: height === void 0 ? "auto" : `${height}px`,
+					[collapsiblePanelWidth]: width === void 0 ? "auto" : `${width}px`
 				} },
 				elementProps,
 				resolvedStyle ? { style: resolvedStyle } : void 0,
@@ -15108,19 +15190,7 @@ var SniffyProfiler = (function(exports) {
 		if (!shouldRender) return null;
 		return element;
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/useForcedRerendering.mjs
-	/**
-	* Returns a function that forces a rerender.
-	*/
-	function useForcedRerendering() {
-		const [, setState] = import_react.useState({});
-		return import_react.useCallback(() => {
-			setState({});
-		}, []);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/visuallyHidden.mjs
+	// node_modules/@base-ui/utils/visuallyHidden.mjs
 	var visuallyHiddenBase = {
 		clipPath: "inset(50%)",
 		overflow: "hidden",
@@ -15134,6 +15204,7 @@ var SniffyProfiler = (function(exports) {
 	var visuallyHidden = {
 		...visuallyHiddenBase,
 		position: "fixed",
+		margin: 0,
 		top: 0,
 		left: 0
 	};
@@ -15141,8 +15212,7 @@ var SniffyProfiler = (function(exports) {
 		...visuallyHiddenBase,
 		position: "absolute"
 	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/shared.mjs
+	// node_modules/@base-ui/utils/platform/shared.mjs
 	/**
 	* Reads `navigator.userAgent` / `navigator.platform` (legacy but universally
 	* supported) into a normalized shape. In development, prefers the modern
@@ -15168,8 +15238,7 @@ var SniffyProfiler = (function(exports) {
 	var { userAgent, platform: platform$1, maxTouchPoints } = readRawData();
 	var lowerUserAgent = userAgent.toLowerCase();
 	var lowerPlatform = platform$1.toLowerCase();
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/os.mjs
+	// node_modules/@base-ui/utils/platform/os.mjs
 	/** iPhone, iPad (including iPadOS 13+ reporting as macOS), iPod. */
 	var ios = /^i(os$|p)/.test(lowerPlatform) || lowerPlatform === "macintel" && maxTouchPoints > 1;
 	/** Android phones, tablets, and embedded Android browsers. */
@@ -15179,24 +15248,40 @@ var SniffyProfiler = (function(exports) {
 	var mac = !ios && lowerPlatform.startsWith("mac");
 	lowerPlatform.startsWith("win");
 	!android && /^(linux|chrome os)/.test(lowerPlatform);
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/engine.mjs
+	// node_modules/@base-ui/utils/platform/engine.mjs
 	var _CSS$supports;
 	var _CSS;
 	/** WebKit: Safari, all iOS browsers, GNOME Web. Excludes Blink. */
 	var webkit = typeof CSS !== "undefined" && !!((_CSS$supports = (_CSS = CSS).supports) === null || _CSS$supports === void 0 ? void 0 : _CSS$supports.call(_CSS, "-webkit-backdrop-filter:none"));
 	!webkit && lowerUserAgent.includes("firefox");
 	!webkit && lowerUserAgent.includes("chrom");
-	//#endregion
-	//#region node_modules/@base-ui/utils/platform/env.mjs
+	// node_modules/@base-ui/utils/platform/env.mjs
 	/** Running in jsdom or HappyDOM (used by unit tests). */
 	var jsdom = /jsdom|happydom/.test(lowerUserAgent);
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
-	var FOCUSABLE_ATTRIBUTE = "data-base-ui-focusable";
-	var TYPEABLE_SELECTOR = "input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/shadowDom.mjs
+	// node_modules/@base-ui/utils/stringifyLocale.mjs
+	function stringifyLocale(locale) {
+		if (Array.isArray(locale)) return locale.map((value) => stringifyLocale(value)).join(",");
+		if (locale == null) return "";
+		return String(locale);
+	}
+	// node_modules/@base-ui/utils/formatNumber.mjs
+	var cache = /* @__PURE__ */ new Map();
+	function getFormatter(locale, options) {
+		const optionsString = JSON.stringify({
+			locale: stringifyLocale(locale),
+			options
+		});
+		const cachedFormatter = cache.get(optionsString);
+		if (cachedFormatter) return cachedFormatter;
+		const formatter = new Intl.NumberFormat(locale, options);
+		cache.set(optionsString, formatter);
+		return formatter;
+	}
+	function formatNumber(value, locale, options) {
+		if (value == null) return "";
+		return getFormatter(locale, options).format(value);
+	}
+	// node_modules/@base-ui/utils/shadowDom.mjs
 	function activeElement(doc) {
 		var _element$shadowRoot;
 		let element = doc.activeElement;
@@ -15217,17 +15302,71 @@ var SniffyProfiler = (function(exports) {
 		}
 		return false;
 	}
+	/**
+	* Finds the closest matching element in the composed tree, crossing slots and shadow roots.
+	* `:scope` is not supported.
+	*/
+	function closest(node, selector) {
+		let current = node;
+		while (current) {
+			if (isElement(current) && current.matches(selector)) return current;
+			current = current.assignedSlot ?? current.parentNode ?? (isShadowRoot(current) ? current.host : null);
+		}
+		return null;
+	}
 	function getTarget(event) {
-		if ("composedPath" in event) return event.composedPath()[0];
+		if ("composedPath" in event) return event.composedPath()[0] ?? event.target;
 		return event.target;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
+	var FOCUSABLE_ATTRIBUTE = "data-base-ui-focusable";
+	var TYPEABLE_SELECTOR = "input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])";
+	// node_modules/@base-ui/react/utils/CommonPopupDataAttributes.mjs
+	/**
+	* Present when the popup is open.
+	*/
+	var open = "data-open";
+	/**
+	* Present when the popup is closed.
+	*/
+	var closed = "data-closed";
+	/**
+	* Present when the anchor is hidden.
+	*/
+	var anchorHidden = "data-anchor-hidden";
+	// node_modules/@base-ui/react/utils/popupStateMapping.mjs
+	var TRIGGER_HOOK = { ["data-popup-open"]: "" };
+	var POPUP_OPEN_HOOK = { [open]: "" };
+	var POPUP_CLOSED_HOOK = { [closed]: "" };
+	var ANCHOR_HIDDEN_HOOK = { [anchorHidden]: "" };
+	var triggerOpenStateMapping = { open(value) {
+		if (value) return TRIGGER_HOOK;
+		return null;
+	} };
+	var popupStateMapping = {
+		open(value) {
+			if (value) return POPUP_OPEN_HOOK;
+			return POPUP_CLOSED_HOOK;
+		},
+		anchorHidden(value) {
+			if (value) return ANCHOR_HIDDEN_HOOK;
+			return null;
+		}
+	};
+	var popupTransitionStateMapping = {
+		...popupStateMapping,
+		...transitionStatusMapping
+	};
+	/**
+	* Present when the trigger is disabled, either by the `disabled` prop or by a parent `<Tooltip.Root>` component.
+	*/
+	var triggerDisabled = "data-trigger-disabled";
+	// node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
 	function isTargetInsideEnabledTrigger(target, triggerElements) {
 		if (!isElement(target)) return false;
 		const targetElement = target;
-		if (triggerElements.hasElement(targetElement)) return !targetElement.hasAttribute("data-trigger-disabled");
-		for (const [, trigger] of triggerElements.entries()) if (contains(trigger, targetElement)) return !trigger.hasAttribute("data-trigger-disabled");
+		if (triggerElements.hasElement(targetElement)) return !targetElement.hasAttribute(triggerDisabled);
+		for (const [, trigger] of triggerElements.entries()) if (contains(trigger, targetElement)) return !trigger.hasAttribute(triggerDisabled);
 		return false;
 	}
 	function isEventTargetWithin(event, node) {
@@ -15243,7 +15382,7 @@ var SniffyProfiler = (function(exports) {
 		return isHTMLElement(element) && element.matches("input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])");
 	}
 	function isInteractiveElement(element) {
-		return (element === null || element === void 0 ? void 0 : element.closest(`button,a[href],[role="button"],select,[tabindex]:not([tabindex="-1"]),${TYPEABLE_SELECTOR}`)) != null;
+		return closest(element, `button,a[href],[role="button"],select,[tabindex]:not([tabindex="-1"]),${TYPEABLE_SELECTOR}`) != null;
 	}
 	function matchesFocusVisible(element) {
 		if (!element || jsdom) return true;
@@ -15253,22 +15392,21 @@ var SniffyProfiler = (function(exports) {
 			return true;
 		}
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
 	function getNodeChildren(nodes, id, onlyOpenChildren = true) {
 		return nodes.filter((node) => node.parentId === id).flatMap((child) => {
 			var _child$context;
 			return [...!onlyOpenChildren || ((_child$context = child.context) === null || _child$context === void 0 ? void 0 : _child$context.open) ? [child] : [], ...getNodeChildren(nodes, child.id, onlyOpenChildren)];
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
-	function stopEvent(event) {
-		event.preventDefault();
-		event.stopPropagation();
-	}
+	// node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
 	function isReactEvent(event) {
 		return "nativeEvent" in event;
+	}
+	function isVirtualClick(event) {
+		if (event.pointerType === "" && event.isTrusted) return true;
+		if (android && event.pointerType) return event.type === "click" && event.buttons === 1;
+		return event.detail === 0 && !event.pointerType;
 	}
 	function isMouseLikePointerType(pointerType, strict) {
 		const values = ["mouse", "pen"];
@@ -15279,18 +15417,7 @@ var SniffyProfiler = (function(exports) {
 		const type = event.type;
 		return type === "click" || type === "mousedown" || type === "keydown" || type === "keyup";
 	}
-	//#endregion
-	//#region node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
-	/**
-	* Custom positioning reference element.
-	* @see https://floating-ui.com/docs/virtual-elements
-	*/
-	var sides = [
-		"top",
-		"right",
-		"bottom",
-		"left"
-	];
+	// node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
 	var min = Math.min;
 	var max = Math.max;
 	var round = Math.round;
@@ -15408,8 +15535,7 @@ var SniffyProfiler = (function(exports) {
 			y
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
 	function isIndexOutOfListBounds(list, index) {
 		return index < 0 || index >= list.length;
 	}
@@ -15435,6 +15561,7 @@ var SniffyProfiler = (function(exports) {
 		const element = list[index];
 		if (!element) return false;
 		if (!isElementVisible(element)) return true;
+		if (element.matches(":disabled")) return true;
 		return !disabledIndices && (element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true");
 	}
 	function isHiddenByStyles(styles) {
@@ -15445,49 +15572,23 @@ var SniffyProfiler = (function(exports) {
 		if (typeof element.checkVisibility === "function") return element.checkVisibility();
 		return styles.display !== "none" && styles.display !== "contents";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
+	// node_modules/@base-ui/react/number-field/root/NumberFieldRootContext.mjs
 	var NumberFieldRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useNumberFieldRootContext() {
 		const context = import_react.useContext(NumberFieldRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(43));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
-	var FieldControlDataAttributes = /*#__PURE__*/ function(FieldControlDataAttributes) {
-		/**
-		* Present when the field is disabled.
-		*/
-		FieldControlDataAttributes["disabled"] = "data-disabled";
-		/**
-		* Present when the field is in a valid state.
-		*/
-		FieldControlDataAttributes["valid"] = "data-valid";
-		/**
-		* Present when the field is in an invalid state.
-		*/
-		FieldControlDataAttributes["invalid"] = "data-invalid";
-		/**
-		* Present when the field has been touched.
-		*/
-		FieldControlDataAttributes["touched"] = "data-touched";
-		/**
-		* Present when the field's value has changed.
-		*/
-		FieldControlDataAttributes["dirty"] = "data-dirty";
-		/**
-		* Present when the field is filled.
-		*/
-		FieldControlDataAttributes["filled"] = "data-filled";
-		/**
-		* Present when the field control is focused.
-		*/
-		FieldControlDataAttributes["focused"] = "data-focused";
-		return FieldControlDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-constants/constants.mjs
+	// node_modules/@base-ui/react/field/control/FieldControlDataAttributes.mjs
+	/**
+	* Present when the field is in a valid state.
+	*/
+	var valid = "data-valid";
+	/**
+	* Present when the field is in an invalid state.
+	*/
+	var invalid = "data-invalid";
+	// node_modules/@base-ui/react/internals/field-constants/constants.mjs
 	var DEFAULT_VALIDITY_STATE = {
 		badInput: false,
 		customError: false,
@@ -15501,24 +15602,20 @@ var SniffyProfiler = (function(exports) {
 		valid: null,
 		valueMissing: false
 	};
-	var DEFAULT_FIELD_STATE_ATTRIBUTES = {
+	var DEFAULT_FIELD_ROOT_STATE = {
+		disabled: false,
 		valid: null,
 		touched: false,
 		dirty: false,
 		filled: false,
 		focused: false
 	};
-	var DEFAULT_FIELD_ROOT_STATE = {
-		disabled: false,
-		...DEFAULT_FIELD_STATE_ATTRIBUTES
-	};
 	var fieldValidityMapping = { valid(value) {
 		if (value === null) return null;
-		if (value) return { [FieldControlDataAttributes.valid]: "" };
-		return { [FieldControlDataAttributes.invalid]: "" };
+		if (value) return { [valid]: "" };
+		return { [invalid]: "" };
 	} };
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
+	// node_modules/@base-ui/react/internals/field-root-context/FieldRootContext.mjs
 	var DEFAULT_FIELD_ROOT_CONTEXT = {
 		invalid: void 0,
 		name: void 0,
@@ -15531,25 +15628,21 @@ var SniffyProfiler = (function(exports) {
 		},
 		setValidityData: NOOP,
 		disabled: void 0,
-		touched: DEFAULT_FIELD_STATE_ATTRIBUTES.touched,
 		setTouched: NOOP,
-		dirty: DEFAULT_FIELD_STATE_ATTRIBUTES.dirty,
 		setDirty: NOOP,
-		filled: DEFAULT_FIELD_STATE_ATTRIBUTES.filled,
 		setFilled: NOOP,
-		focused: DEFAULT_FIELD_STATE_ATTRIBUTES.focused,
 		setFocused: NOOP,
-		validate: () => null,
+		focusOwnerRef: { current: void 0 },
 		validationMode: "onSubmit",
-		validationDebounceTime: 0,
 		shouldValidateOnChange: () => false,
 		state: DEFAULT_FIELD_ROOT_STATE,
-		markedDirtyRef: { current: false },
 		registerFieldControl: NOOP,
 		validation: {
 			getValidationProps: (_disabled, props = EMPTY_OBJECT) => props,
 			inputRef: { current: null },
+			registeredInputs: /* @__PURE__ */ new Map(),
 			registerInput: NOOP,
+			getInputControl: () => null,
 			commit: async () => {},
 			change: NOOP
 		}
@@ -15560,20 +15653,19 @@ var SniffyProfiler = (function(exports) {
 		if (context.setValidityData === NOOP && !optional) throw new Error(formatErrorMessage(28));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/form-context/FormContext.mjs
+	// node_modules/@base-ui/react/internals/form-context/FormContext.mjs
 	var FormContext = /*#__PURE__*/ import_react.createContext({
+		elementRef: { current: null },
 		formRef: { current: { fields: /* @__PURE__ */ new Map() } },
 		errors: {},
 		clearErrors: NOOP,
 		validationMode: "onSubmit",
-		submitAttemptedRef: { current: false }
+		submitCountRef: { current: 0 }
 	});
 	function useFormContext() {
 		return import_react.useContext(FormContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
+	// node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
 	/**
 	* A context for providing [labelable elements](https://html.spec.whatwg.org/multipage/forms.html#category-label)\
 	* with an accessible name (label) and description.
@@ -15581,6 +15673,7 @@ var SniffyProfiler = (function(exports) {
 	var LabelableContext = /*#__PURE__*/ import_react.createContext({
 		controlId: void 0,
 		registerControlId: NOOP,
+		resetControlId: NOOP,
 		labelId: void 0,
 		setLabelId: NOOP,
 		messageIds: [],
@@ -15590,34 +15683,31 @@ var SniffyProfiler = (function(exports) {
 	function useLabelableContext() {
 		return import_react.useContext(LabelableContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
+	// node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
 	function useLabelableId(params = {}) {
-		const { id, implicit = false, controlRef } = params;
-		const { controlId, registerControlId } = useLabelableContext();
-		const defaultId = useBaseUiId(id);
-		const controlIdForEffect = implicit ? controlId : void 0;
-		const controlSourceRef = useRefWithInit(() => Symbol("labelable-control"));
+		const { id, enabled = true } = params;
+		const { controlId, registerControlId, resetControlId } = useLabelableContext();
+		const defaultId = useBaseUiId();
+		const controlSourceRef = useRefWithInit(() => Symbol());
 		const hasRegisteredRef = import_react.useRef(false);
-		const hadExplicitIdRef = import_react.useRef(id != null);
+		const hadExplicitIdRef = import_react.useRef(false);
 		const unregisterControlId = useStableCallback(() => {
 			if (!hasRegisteredRef.current || registerControlId === NOOP) return;
 			hasRegisteredRef.current = false;
 			registerControlId(controlSourceRef.current, void 0);
 		});
 		useIsoLayoutEffect(() => {
-			if (registerControlId === NOOP) return;
+			if (!enabled || registerControlId === NOOP) {
+				unregisterControlId();
+				return;
+			}
 			let nextId;
-			if (implicit) {
-				const elem = controlRef === null || controlRef === void 0 ? void 0 : controlRef.current;
-				if (isElement(elem) && elem.closest("label") != null) nextId = id ?? null;
-				else nextId = controlIdForEffect ?? defaultId;
-			} else if (id != null) {
+			if (id !== void 0) {
 				hadExplicitIdRef.current = true;
 				nextId = id;
 			} else if (hadExplicitIdRef.current) nextId = defaultId;
 			else {
-				unregisterControlId();
+				resetControlId();
 				return;
 			}
 			if (nextId === void 0) {
@@ -15628,115 +15718,28 @@ var SniffyProfiler = (function(exports) {
 			registerControlId(controlSourceRef.current, nextId);
 		}, [
 			id,
-			controlRef,
-			controlIdForEffect,
+			enabled,
 			registerControlId,
-			implicit,
+			resetControlId,
 			defaultId,
 			controlSourceRef,
 			unregisterControlId
 		]);
-		import_react.useEffect(() => {
+		useIsoLayoutEffect(() => {
 			return unregisterControlId;
 		}, [unregisterControlId]);
-		return controlId ?? defaultId;
+		return (enabled ? controlId : void 0) ?? id ?? defaultId;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
-	var stateAttributesMapping$4 = {
+	// node_modules/@base-ui/react/number-field/utils/stateAttributesMapping.mjs
+	var stateAttributesMapping$3 = {
 		inputValue: () => null,
 		value: () => null,
 		...fieldValidityMapping
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/stringifyLocale.mjs
-	function stringifyLocale(locale) {
-		if (Array.isArray(locale)) return locale.map((value) => stringifyLocale(value)).join(",");
-		if (locale == null) return "";
-		return String(locale);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/formatNumber.mjs
-	var cache = /* @__PURE__ */ new Map();
-	function getFormatter(locale, options) {
-		const optionsString = JSON.stringify({
-			locale: stringifyLocale(locale),
-			options
-		});
-		const cachedFormatter = cache.get(optionsString);
-		if (cachedFormatter) return cachedFormatter;
-		const formatter = new Intl.NumberFormat(locale, options);
-		cache.set(optionsString, formatter);
-		return formatter;
-	}
-	function formatNumber(value, locale, options) {
-		if (value == null) return "";
-		return getFormatter(locale, options).format(value);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/parse.mjs
-	var HAN_NUMERALS = [
-		"零",
-		"〇",
-		"一",
-		"二",
-		"三",
-		"四",
-		"五",
-		"六",
-		"七",
-		"八",
-		"九"
-	];
-	var HAN_NUMERAL_TO_DIGIT = {
-		零: "0",
-		〇: "0",
-		一: "1",
-		二: "2",
-		三: "3",
-		四: "4",
-		五: "5",
-		六: "6",
-		七: "7",
-		八: "8",
-		九: "9"
-	};
-	var ARABIC_NUMERALS = [
-		"٠",
-		"١",
-		"٢",
-		"٣",
-		"٤",
-		"٥",
-		"٦",
-		"٧",
-		"٨",
-		"٩"
-	];
-	var PERSIAN_NUMERALS = [
-		"۰",
-		"۱",
-		"۲",
-		"۳",
-		"۴",
-		"۵",
-		"۶",
-		"۷",
-		"۸",
-		"۹"
-	];
-	var FULLWIDTH_NUMERALS = [
-		"０",
-		"１",
-		"２",
-		"３",
-		"４",
-		"５",
-		"６",
-		"７",
-		"８",
-		"９"
-	];
+	// node_modules/@base-ui/react/number-field/utils/parse.mjs
+	var HAN_NUMERALS = "零〇一二三四五六七八九";
+	var NON_ASCII_DIGIT_RE = /[٠-٩۰-۹０-９]/g;
+	var HAN_RE = /[零〇一二三四五六七八九]/g;
 	var PERCENTAGES = [
 		"%",
 		"٪",
@@ -15744,29 +15747,15 @@ var SniffyProfiler = (function(exports) {
 		"﹪"
 	];
 	var PERMILLE = ["‰", "؉"];
-	var UNICODE_MINUS_SIGNS = [
-		"−",
-		"－",
-		"‒",
-		"–",
-		"—",
-		"﹣"
-	];
-	var UNICODE_PLUS_SIGNS = ["＋", "﹢"];
-	var ARABIC_RE = new RegExp(`[${ARABIC_NUMERALS.join("")}]`, "g");
-	var PERSIAN_RE = new RegExp(`[${PERSIAN_NUMERALS.join("")}]`, "g");
-	var FULLWIDTH_RE = new RegExp(`[${FULLWIDTH_NUMERALS.join("")}]`, "g");
-	var HAN_RE = new RegExp(`[${HAN_NUMERALS.join("")}]`, "g");
-	var PERCENT_RE = new RegExp(`[${PERCENTAGES.join("")}]`);
-	var PERMILLE_RE = new RegExp(`[${PERMILLE.join("")}]`);
-	var PERCENT_GLOBAL_RE = new RegExp(PERCENT_RE.source, "g");
-	var PERMILLE_GLOBAL_RE = new RegExp(PERMILLE_RE.source, "g");
-	var ARABIC_DETECT_RE = new RegExp(`[${ARABIC_NUMERALS.join("")}]`);
-	var PERSIAN_DETECT_RE = new RegExp(`[${PERSIAN_NUMERALS.join("")}]`);
-	var HAN_DETECT_RE = new RegExp(`[${HAN_NUMERALS.join("")}]`);
-	var FULLWIDTH_DETECT_RE = new RegExp(`[${FULLWIDTH_NUMERALS.join("")}]`);
+	var PERCENT_RE = /[%٪％﹪]/;
+	var PERMILLE_RE = /[‰؉]/;
+	var PERCENT_GLOBAL_RE = /[%٪％﹪]/g;
+	var PERMILLE_GLOBAL_RE = /[‰؉]/g;
+	var ARABIC_PERSIAN_DETECT_RE = /[٠-٩۰-۹]/;
+	var HAN_DETECT_RE = /[零〇一二三四五六七八九]/;
+	var ANY_NUMERAL_DETECT_RE = /[0-9٠-٩۰-۹０-９零〇一二三四五六七八九]/;
 	function isNumeralChar(char) {
-		return char >= "0" && char <= "9" || ARABIC_DETECT_RE.test(char) || PERSIAN_DETECT_RE.test(char) || HAN_DETECT_RE.test(char) || FULLWIDTH_DETECT_RE.test(char);
+		return ANY_NUMERAL_DETECT_RE.test(char);
 	}
 	var BASE_NON_NUMERIC_SYMBOLS = [
 		".",
@@ -15777,50 +15766,66 @@ var SniffyProfiler = (function(exports) {
 		"٬"
 	];
 	var SPACE_SEPARATOR_RE = /\p{Zs}/u;
-	var PLUS_SIGNS_WITH_ASCII = ["+", ...UNICODE_PLUS_SIGNS];
-	var MINUS_SIGNS_WITH_ASCII = ["-", ...UNICODE_MINUS_SIGNS];
+	var FORMAT_CONTROL_DETECT_RE = /\p{Cf}/u;
+	var FORMAT_CONTROL_GLOBAL_RE = /\p{Cf}/gu;
+	var PLUS_SIGNS_WITH_ASCII = [
+		"+",
+		"＋",
+		"﹢"
+	];
+	var MINUS_SIGNS_WITH_ASCII = [
+		"-",
+		"−",
+		"－",
+		"‒",
+		"–",
+		"—",
+		"﹣"
+	];
 	var escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	var escapeClassChar = (s) => s.replace(/[-\\\]^]/g, (m) => `\\${m}`);
 	function shiftDecimal(value, exponentDelta) {
 		const [coefficient, exponent = "0"] = String(value).split("e");
 		return Number(`${coefficient}e${Number(exponent) + exponentDelta}`);
 	}
-	var charClassFrom = (chars) => `[${chars.map(escapeClassChar).join("")}]`;
-	var ANY_MINUS_CLASS = charClassFrom(["-"].concat(UNICODE_MINUS_SIGNS));
-	var ANY_PLUS_CLASS = charClassFrom(["+"].concat(UNICODE_PLUS_SIGNS));
-	var ANY_MINUS_RE = new RegExp(ANY_MINUS_CLASS, "gu");
-	var ANY_PLUS_RE = new RegExp(ANY_PLUS_CLASS, "gu");
-	var ANY_MINUS_DETECT_RE = new RegExp(ANY_MINUS_CLASS);
-	var ANY_PLUS_DETECT_RE = new RegExp(ANY_PLUS_CLASS);
+	var ANY_MINUS_RE = /[-−－‒–—﹣]/gu;
+	var ANY_PLUS_RE = /[+＋﹢]/gu;
+	var ANY_MINUS_DETECT_RE = /[-−－‒–—﹣]/;
+	var ANY_PLUS_DETECT_RE = /[+＋﹢]/;
+	var SAMPLE_FORMAT_NUMBER = 11111.1;
+	/**
+	* Returns the `Intl.NumberFormat` parts of a representative number, which surface every
+	* non-numeric symbol a given locale/format renders.
+	*/
+	function getFormatParts(locale, options) {
+		return getFormatter(locale, options).formatToParts(SAMPLE_FORMAT_NUMBER);
+	}
 	function getNumberLocaleDetails(locale, options) {
-		const parts = getFormatter(locale, options).formatToParts(11111.1);
+		const parts = getFormatParts(locale, options);
 		const result = {};
 		parts.forEach((part) => {
 			result[part.type] = part.value;
 		});
+		let decimal = ".";
 		getFormatter(locale).formatToParts(.1).forEach((part) => {
-			if (part.type === "decimal") result[part.type] = part.value;
+			if (part.type === "decimal") decimal = part.value;
 		});
-		return result;
+		return {
+			...result,
+			decimal
+		};
 	}
 	function parseNumber(formattedNumber, locale, options) {
-		if (formattedNumber == null) return null;
-		let input = String(formattedNumber).replace(/\p{Cf}/gu, "").trim();
+		let input = formattedNumber.replace(FORMAT_CONTROL_GLOBAL_RE, "").trim();
 		input = input.replace(ANY_MINUS_RE, "-").replace(ANY_PLUS_RE, "+");
 		let isNegative = false;
-		const trailing = input.match(/([+-])\s*$/);
-		if (trailing) {
-			if (trailing[1] === "-") isNegative = true;
-			input = input.replace(/([+-])\s*$/, "");
-		}
-		const leading = input.match(/^\s*([+-])/);
-		if (leading) {
-			if (leading[1] === "-") isNegative = true;
-			input = input.replace(/^\s*[+-]/, "");
-		}
+		const takeSign = (match, sign) => {
+			if (sign === "-") isNegative = true;
+			return "";
+		};
+		input = input.replace(/([+-])\s*$/, takeSign).replace(/^\s*([+-])/, takeSign);
 		let computedLocale = locale;
 		if (computedLocale === void 0) {
-			if (ARABIC_DETECT_RE.test(input) || PERSIAN_DETECT_RE.test(input)) computedLocale = "ar";
+			if (ARABIC_PERSIAN_DETECT_RE.test(input)) computedLocale = "ar";
 			else if (HAN_DETECT_RE.test(input)) computedLocale = "zh";
 		}
 		const { group, decimal, currency, exponentSeparator } = getNumberLocaleDetails(computedLocale, options);
@@ -15835,67 +15840,18 @@ var SniffyProfiler = (function(exports) {
 			else groupRegex = new RegExp(escapeRegExp(group), "g");
 		}
 		let unformatted = [
-			{
-				regex: groupRegex,
-				replacement: ""
-			},
-			{
-				regex: decimal ? new RegExp(escapeRegExp(decimal), "g") : null,
-				replacement: "."
-			},
-			{
-				regex: /．/g,
-				replacement: "."
-			},
-			{
-				regex: /，/g,
-				replacement: ""
-			},
-			{
-				regex: /٫/g,
-				replacement: "."
-			},
-			{
-				regex: /٬/g,
-				replacement: ""
-			},
-			{
-				regex: currency ? new RegExp(escapeRegExp(currency), "g") : null,
-				replacement: ""
-			},
-			{
-				regex: unitRegex,
-				replacement: ""
-			},
-			{
-				regex: PERCENT_GLOBAL_RE,
-				replacement: ""
-			},
-			{
-				regex: PERMILLE_GLOBAL_RE,
-				replacement: ""
-			},
-			{
-				regex: exponentSeparator ? new RegExp(escapeRegExp(exponentSeparator), "g") : null,
-				replacement: "e"
-			},
-			{
-				regex: ARABIC_RE,
-				replacement: (ch) => String(ARABIC_NUMERALS.indexOf(ch))
-			},
-			{
-				regex: PERSIAN_RE,
-				replacement: (ch) => String(PERSIAN_NUMERALS.indexOf(ch))
-			},
-			{
-				regex: FULLWIDTH_RE,
-				replacement: (ch) => String(FULLWIDTH_NUMERALS.indexOf(ch))
-			},
-			{
-				regex: HAN_RE,
-				replacement: (ch) => HAN_NUMERAL_TO_DIGIT[ch]
-			}
-		].reduce((acc, { regex, replacement }) => {
+			[groupRegex, ""],
+			[new RegExp(escapeRegExp(decimal), "g"), "."],
+			[/[．٫]/g, "."],
+			[/[，٬]/g, ""],
+			[currency ? new RegExp(escapeRegExp(currency), "g") : null, ""],
+			[unitRegex, ""],
+			[PERCENT_GLOBAL_RE, ""],
+			[PERMILLE_GLOBAL_RE, ""],
+			[exponentSeparator ? new RegExp(escapeRegExp(exponentSeparator), "g") : null, "e"],
+			[NON_ASCII_DIGIT_RE, (ch) => String(ch.charCodeAt(0) % 16)],
+			[HAN_RE, (ch) => String(Math.max(HAN_NUMERALS.indexOf(ch) - 1, 0))]
+		].reduce((acc, [regex, replacement]) => {
 			return regex ? acc.replace(regex, replacement) : acc;
 		}, input);
 		const lastDot = unformatted.lastIndexOf(".");
@@ -15911,13 +15867,11 @@ var SniffyProfiler = (function(exports) {
 		if (!Number.isFinite(num)) return null;
 		return num;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/clamp.mjs
+	// node_modules/@base-ui/utils/clamp.mjs
 	function clamp(val, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER) {
 		return Math.max(min, Math.min(val, max));
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/utils/validate.mjs
+	// node_modules/@base-ui/react/number-field/utils/validate.mjs
 	var STEP_EPSILON_FACTOR = 1e-10;
 	var MAX_FLOATING_POINT_CLEANUP_DELTA = 1e-10;
 	function hasNumberFormatRoundingOptions(format) {
@@ -15941,28 +15895,24 @@ var SniffyProfiler = (function(exports) {
 		if (roundedValue === null) return value;
 		return formatter.format(roundedValue) === roundedText ? roundedValue : value;
 	}
-	function snapToStep(value, base, step, mode = "directional") {
+	function snapToStep(value, base, step, nearest) {
 		const stepSize = Math.abs(step);
 		const direction = Math.sign(step);
 		const tolerance = stepSize * STEP_EPSILON_FACTOR * direction;
 		const rawSteps = value - base + tolerance;
-		if (mode === "nearest") return base + Math.round(rawSteps / step) * step;
+		if (nearest) return base + Math.round(rawSteps / step) * step;
 		return base + (direction > 0 ? Math.floor(rawSteps / stepSize) : Math.ceil(rawSteps / stepSize)) * stepSize;
 	}
-	function toValidatedNumber(value, { step, minWithDefault, maxWithDefault, minWithZeroDefault, format, snapOnStep, small, clamp: shouldClamp }) {
+	function toValidatedNumber(value, step, minWithDefault, maxWithDefault, minWithZeroDefault, format, snapOnStep, small, shouldClamp) {
 		if (value === null) return value;
 		let nextValue = value;
-		if (step != null && snapOnStep && step !== 0) {
-			const base = small || minWithDefault === Number.MIN_SAFE_INTEGER ? minWithZeroDefault : minWithDefault;
-			nextValue = snapToStep(nextValue, base, step, small ? "nearest" : "directional");
-		}
+		if (step != null && snapOnStep && step !== 0) nextValue = snapToStep(nextValue, small || minWithDefault === Number.MIN_SAFE_INTEGER ? minWithZeroDefault : minWithDefault, step, small);
 		if (shouldClamp) nextValue = clamp(nextValue, minWithDefault, maxWithDefault);
 		if (step == null && !hasNumberFormatRoundingOptions(format)) return nextValue;
 		const roundedValue = removeFloatingPointErrors(nextValue, format);
 		return shouldClamp ? clamp(roundedValue, minWithDefault, maxWithDefault) : roundedValue;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
+	// node_modules/@base-ui/react/number-field/root/NumberFieldRoot.mjs
 	/**
 	* Groups all parts of the number field and manages its state.
 	* Renders a `<div>` element.
@@ -15970,8 +15920,8 @@ var SniffyProfiler = (function(exports) {
 	* Documentation: [Base UI Number Field](https://base-ui.com/react/components/number-field)
 	*/
 	var NumberFieldRoot = /*#__PURE__*/ import_react.forwardRef(function NumberFieldRoot(componentProps, forwardedRef) {
-		const { id: idProp, min, max, smallStep = .1, step: stepProp = 1, largeStep = 10, required = false, disabled: disabledProp = false, readOnly = false, form, name: nameProp, defaultValue, value: valueProp, onValueChange: onValueChangeProp, onValueCommitted: onValueCommittedProp, allowWheelScrub = false, snapOnStep = false, allowOutOfRange = false, format, locale, render, className, inputRef: inputRefProp, style, ...elementProps } = componentProps;
-		const { setDirty, validityData, disabled: fieldDisabled, setFilled, invalid, name: fieldName, state: fieldState, validation } = useFieldRootContext();
+		const { id: idProp, min, max, smallStep = .1, step: stepProp = 1, largeStep = 10, required = false, disabled: disabledProp = false, readOnly = false, form, name: nameProp, defaultValue = null, value: valueProp, onValueChange: onValueChangeProp, onValueCommitted: onValueCommittedProp, allowWheelScrub = false, snapOnStep = false, allowOutOfRange = false, format, locale, render, className, inputRef: inputRefProp, style, ...elementProps } = componentProps;
+		const { setDirty, validityData, disabled: fieldDisabled, setFilled, name: fieldName, state: fieldState, validation } = useFieldRootContext();
 		const { clearErrors } = useFormContext();
 		const disabled = fieldDisabled || disabledProp;
 		const name = fieldName ?? nameProp;
@@ -15984,13 +15934,12 @@ var SniffyProfiler = (function(exports) {
 		const inputRef = import_react.useRef(null);
 		const hiddenInputRef = useMergedRefs(inputRefProp, validation.inputRef);
 		const id = useLabelableId({ id: idProp });
-		const [valueUnwrapped, setValueUnwrapped] = useControlled({
+		const [value, setValueUnwrapped] = useControlled({
 			controlled: valueProp,
 			default: defaultValue,
 			name: "NumberField",
 			state: "value"
 		});
-		const value = valueUnwrapped ?? null;
 		const valueRef = useValueAsRef(value);
 		useIsoLayoutEffect(() => {
 			setFilled(value !== null);
@@ -16007,25 +15956,23 @@ var SniffyProfiler = (function(exports) {
 		const [inputValue, setInputValue] = import_react.useState(() => formatNumber(value, locale, format));
 		const [inputMode, setInputMode] = import_react.useState("numeric");
 		const getAllowedNonNumericKeys = useStableCallback(() => {
-			const { decimal, group, currency, literal } = getNumberLocaleDetails(locale, format);
-			const keys = /* @__PURE__ */ new Set();
-			BASE_NON_NUMERIC_SYMBOLS.forEach((symbol) => keys.add(symbol));
-			if (decimal) keys.add(decimal);
-			if (group) {
-				keys.add(group);
-				if (SPACE_SEPARATOR_RE.test(group)) keys.add(" ");
-			}
+			var _parts$find;
+			const parts = getFormatParts(locale, format);
+			const keys = new Set(BASE_NON_NUMERIC_SYMBOLS);
+			const addAll = (chars) => chars.forEach((char) => keys.add(char));
+			const decimal = ((_parts$find = parts.find((part) => part.type === "decimal")) === null || _parts$find === void 0 ? void 0 : _parts$find.value) ?? getNumberLocaleDetails(locale, format).decimal;
+			keys.add(decimal);
+			parts.forEach((part) => {
+				if (part.type === "integer" || part.type === "fraction" || part.type === "exponentInteger" || part.type === "compact") return;
+				addAll(Array.from(part.value));
+				if (SPACE_SEPARATOR_RE.test(part.value)) keys.add(" ");
+			});
 			const allowPercentSymbols = formatStyle === "percent" || formatStyle === "unit" && (format === null || format === void 0 ? void 0 : format.unit) === "percent";
 			const allowPermilleSymbols = formatStyle === "percent" || formatStyle === "unit" && (format === null || format === void 0 ? void 0 : format.unit) === "permille";
-			if (allowPercentSymbols) PERCENTAGES.forEach((key) => keys.add(key));
-			if (allowPermilleSymbols) PERMILLE.forEach((key) => keys.add(key));
-			if (formatStyle === "currency" && currency) keys.add(currency);
-			if (literal) {
-				Array.from(literal).forEach((char) => keys.add(char));
-				if (SPACE_SEPARATOR_RE.test(literal)) keys.add(" ");
-			}
-			PLUS_SIGNS_WITH_ASCII.forEach((key) => keys.add(key));
-			if (minWithDefault < 0 || allowOutOfRange) MINUS_SIGNS_WITH_ASCII.forEach((key) => keys.add(key));
+			if (allowPercentSymbols) addAll(PERCENTAGES);
+			if (allowPermilleSymbols) addAll(PERMILLE);
+			addAll(PLUS_SIGNS_WITH_ASCII);
+			if (minWithDefault < 0 || allowOutOfRange) addAll(MINUS_SIGNS_WITH_ASCII);
 			return keys;
 		});
 		const getStepAmount = useStableCallback((event) => {
@@ -16036,18 +15983,9 @@ var SniffyProfiler = (function(exports) {
 		const setValue = useStableCallback((unvalidatedValue, details) => {
 			const eventWithOptionalKeyState = details.event;
 			const dir = details.direction;
-			const isInputReason = details.reason === "input-change" || details.reason === "input-clear" || details.reason === "input-blur" || details.reason === "input-paste" || details.reason === "none";
+			const isInputReason = details.reason.startsWith("input-") || details.reason === "none";
 			const shouldClampValue = !allowOutOfRange || !isInputReason;
-			const validatedValue = toValidatedNumber(unvalidatedValue, {
-				step: dir ? getStepAmount(eventWithOptionalKeyState) * dir : void 0,
-				format: formatOptionsRef.current,
-				minWithDefault,
-				maxWithDefault,
-				minWithZeroDefault,
-				snapOnStep,
-				small: (eventWithOptionalKeyState === null || eventWithOptionalKeyState === void 0 ? void 0 : eventWithOptionalKeyState.altKey) ?? false,
-				clamp: shouldClampValue
-			});
+			const validatedValue = toValidatedNumber(unvalidatedValue, dir ? getStepAmount(eventWithOptionalKeyState) * dir : void 0, minWithDefault, maxWithDefault, minWithZeroDefault, formatOptionsRef.current, snapOnStep, (eventWithOptionalKeyState === null || eventWithOptionalKeyState === void 0 ? void 0 : eventWithOptionalKeyState.altKey) ?? false, shouldClampValue);
 			const shouldFireChange = validatedValue !== value || isInputReason && (unvalidatedValue !== value || allowInputSyncRef.current === false);
 			if (shouldFireChange) {
 				onValueChangeProp === null || onValueChangeProp === void 0 || onValueChangeProp(validatedValue, details);
@@ -16078,19 +16016,29 @@ var SniffyProfiler = (function(exports) {
 			if (minWithDefault >= 0) computedInputMode = "decimal";
 			setInputMode(computedInputMode);
 		}, [minWithDefault]);
+		const focusInput = useStableCallback(() => {
+			const input = inputRef.current;
+			if (!input) return;
+			const length = input.value.length;
+			input.setSelectionRange(length, length);
+			input.focus();
+		});
 		import_react.useEffect(function registerElementWheelListener() {
 			const element = inputRef.current;
 			if (disabled || readOnly || !allowWheelScrub || !element) return;
 			function handleWheel(event) {
 				if (event.ctrlKey || activeElement(ownerDocument(inputRef.current)) !== inputRef.current) return;
+				const isHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+				const delta = event.shiftKey && isHorizontal ? event.deltaX : event.deltaY;
+				if (delta === 0 || !event.shiftKey && isHorizontal) return;
 				event.preventDefault();
 				allowInputSyncRef.current = true;
 				const amount = getStepAmount(event);
 				if (incrementValue(amount, {
-					direction: event.deltaY > 0 ? -1 : 1,
+					direction: delta > 0 ? -1 : 1,
 					event,
 					reason: "wheel"
-				})) onValueCommitted(lastChangedValueRef.current ?? valueRef.current, createGenericEventDetails(wheel, event));
+				})) onValueCommitted(lastChangedValueRef.current, createGenericEventDetails(wheel, event));
 			}
 			return addEventListener(element, "wheel", handleWheel);
 		}, [
@@ -16122,12 +16070,9 @@ var SniffyProfiler = (function(exports) {
 		]);
 		const contextValue = import_react.useMemo(() => ({
 			inputRef,
-			inputValue,
-			value,
+			focusInput,
 			minWithDefault,
 			maxWithDefault,
-			disabled,
-			readOnly,
 			id,
 			setValue,
 			incrementValue,
@@ -16139,26 +16084,20 @@ var SniffyProfiler = (function(exports) {
 			hasPendingCommitRef,
 			name,
 			nameProp,
-			required,
-			invalid,
 			inputMode,
 			getAllowedNonNumericKeys,
 			min,
 			max,
 			setInputValue,
 			locale,
-			isScrubbing,
 			setIsScrubbing,
 			state,
 			onValueCommitted
 		}), [
 			inputRef,
-			inputValue,
-			value,
+			focusInput,
 			minWithDefault,
 			maxWithDefault,
-			disabled,
-			readOnly,
 			id,
 			setValue,
 			incrementValue,
@@ -16167,15 +16106,12 @@ var SniffyProfiler = (function(exports) {
 			valueRef,
 			name,
 			nameProp,
-			required,
-			invalid,
 			inputMode,
 			getAllowedNonNumericKeys,
 			min,
 			max,
 			setInputValue,
 			locale,
-			isScrubbing,
 			state,
 			onValueCommitted
 		]);
@@ -16183,15 +16119,14 @@ var SniffyProfiler = (function(exports) {
 			ref: forwardedRef,
 			state,
 			props: elementProps,
-			stateAttributesMapping: stateAttributesMapping$4
+			stateAttributesMapping: stateAttributesMapping$3
 		});
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(NumberFieldRootContext.Provider, {
 			value: contextValue,
 			children: [element, /*#__PURE__*/ (0, import_jsx_runtime.jsx)("input", {
 				...validation.getValidationProps(disabled, {
 					onFocus() {
-						var _inputRef$current;
-						(_inputRef$current = inputRef.current) === null || _inputRef$current === void 0 || _inputRef$current.focus();
+						focusInput();
 					},
 					onChange(event) {
 						if (event.nativeEvent.defaultPrevented || disabled || readOnly) return;
@@ -16221,8 +16156,7 @@ var SniffyProfiler = (function(exports) {
 			})]
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
+	// node_modules/@base-ui/react/number-field/group/NumberFieldGroup.mjs
 	/**
 	* Groups the input with the increment and decrement buttons.
 	* Renders a `<div>` element.
@@ -16236,52 +16170,10 @@ var SniffyProfiler = (function(exports) {
 			ref: forwardedRef,
 			state,
 			props: [{ role: "group" }, elementProps],
-			stateAttributesMapping: stateAttributesMapping$4
+			stateAttributesMapping: stateAttributesMapping$3
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/useTimeout.mjs
-	var EMPTY$1 = 0;
-	var Timeout = class Timeout {
-		constructor() {
-			_defineProperty(this, "currentId", EMPTY$1);
-			_defineProperty(this, "clear", () => {
-				if (this.currentId !== EMPTY$1) {
-					clearTimeout(this.currentId);
-					this.currentId = EMPTY$1;
-				}
-			});
-			_defineProperty(this, "disposeEffect", () => {
-				return this.clear;
-			});
-		}
-		static create() {
-			return new Timeout();
-		}
-		/**
-		* Executes `fn` after `delay`, clearing any previously scheduled call.
-		*/
-		start(delay, fn) {
-			this.clear();
-			this.currentId = setTimeout(() => {
-				this.currentId = EMPTY$1;
-				fn();
-			}, delay);
-		}
-		isStarted() {
-			return this.currentId !== EMPTY$1;
-		}
-	};
-	/**
-	* A `setTimeout` with automatic cleanup and guard.
-	*/
-	function useTimeout() {
-		const timeout = useRefWithInit(Timeout.create).current;
-		useOnMount(timeout.disposeEffect);
-		return timeout;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/useInterval.mjs
+	// node_modules/@base-ui/utils/useInterval.mjs
 	var EMPTY = 0;
 	var Interval = class Interval extends Timeout {
 		constructor(..._args) {
@@ -16314,8 +16206,7 @@ var SniffyProfiler = (function(exports) {
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/usePressAndHold.mjs
+	// node_modules/@base-ui/react/internals/usePressAndHold.mjs
 	var DEFAULT_TICK_DELAY = 60;
 	var DEFAULT_START_DELAY = 400;
 	var DEFAULT_SCROLL_DISTANCE = 8;
@@ -16331,7 +16222,7 @@ var SniffyProfiler = (function(exports) {
 	* inputs correctly, including Android-specific quirks.
 	*/
 	function usePressAndHold(params) {
-		const { disabled, readOnly = false, tick, onStop, tickDelay = DEFAULT_TICK_DELAY, startDelay = DEFAULT_START_DELAY, scrollDistance = DEFAULT_SCROLL_DISTANCE, elementRef } = params;
+		const { disabled, tick, onStop, tickDelay = DEFAULT_TICK_DELAY, startDelay = DEFAULT_START_DELAY, scrollDistance = DEFAULT_SCROLL_DISTANCE, elementRef } = params;
 		const startTickTimeout = useTimeout();
 		const tickInterval = useInterval();
 		const intentionalTouchCheckTimeout = useTimeout();
@@ -16382,6 +16273,14 @@ var SniffyProfiler = (function(exports) {
 			stopAutoChange();
 			unsubscribeFromGlobalPointerUpRef.current();
 		}, [stopAutoChange]);
+		import_react.useEffect(() => {
+			if (disabled) {
+				isPressedRef.current = false;
+				isTouchingButtonRef.current = false;
+				pointerTypeRef.current = "";
+				stopAutoChange();
+			}
+		}, [disabled, stopAutoChange]);
 		return {
 			pointerHandlers: {
 				onTouchStart() {
@@ -16391,8 +16290,7 @@ var SniffyProfiler = (function(exports) {
 					isTouchingButtonRef.current = false;
 				},
 				onPointerDown(event) {
-					const isMainButton = !event.button || event.button === 0;
-					if (event.defaultPrevented || !isMainButton || disabled || readOnly) return;
+					if (event.defaultPrevented || event.button || disabled) return;
 					pointerTypeRef.current = event.pointerType;
 					ignoreClickRef.current = false;
 					isPressedRef.current = true;
@@ -16419,15 +16317,15 @@ var SniffyProfiler = (function(exports) {
 					if (isTouchLikePointerType(event.pointerType)) isPressedRef.current = false;
 				},
 				onPointerMove(event) {
-					if (disabled || readOnly || !isTouchLikePointerType(event.pointerType) || !isPressedRef.current) return;
-					if (movesAfterTouchRef.current != null) movesAfterTouchRef.current += 1;
+					if (disabled || !isTouchLikePointerType(event.pointerType) || !isPressedRef.current) return;
+					movesAfterTouchRef.current += 1;
 					const { x, y } = downCoordsRef.current;
 					const dx = x - event.clientX;
 					const dy = y - event.clientY;
 					if (dx ** 2 + dy ** 2 > scrollDistance ** 2) stopAutoChange();
 				},
 				onMouseEnter(event) {
-					if (event.defaultPrevented || disabled || readOnly || !isPressedRef.current || isTouchingButtonRef.current || isTouchLikePointerType(pointerTypeRef.current)) return;
+					if (event.defaultPrevented || disabled || !isPressedRef.current || isTouchingButtonRef.current || isTouchLikePointerType(pointerTypeRef.current)) return;
 					startAutoChange(event.nativeEvent);
 				},
 				onMouseLeave() {
@@ -16446,14 +16344,20 @@ var SniffyProfiler = (function(exports) {
 			})
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/useNumberFieldButton.mjs
+	// node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
 	var SELECT_NONE_STYLE = {
 		WebkitUserSelect: "none",
 		userSelect: "none"
 	};
-	function useNumberFieldButton(params) {
-		const { allowInputSyncRef, disabled, formatOptionsRef, getStepAmount, id, incrementValue, inputRef, inputValue, isIncrement, locale, readOnly, setValue, valueRef, lastChangedValueRef, onValueCommitted } = params;
+	/**
+	* Shared implementation for the increment and decrement stepper buttons. They differ only in the
+	* direction they step and the boundary (`max` vs `min`) at which they become disabled.
+	*/
+	function useNumberFieldStepperButton(componentProps, forwardedRef, isIncrement) {
+		const { render, className, disabled: disabledProp = false, nativeButton = true, style, ...elementProps } = componentProps;
+		const { allowInputSyncRef, formatOptionsRef, getStepAmount, id, incrementValue, inputRef, focusInput, maxWithDefault, minWithDefault, setValue, state, valueRef, locale, lastChangedValueRef, onValueCommitted } = useNumberFieldRootContext();
+		const { disabled: contextDisabled, readOnly, value, inputValue } = state;
+		const disabled = disabledProp || contextDisabled || value != null && (isIncrement ? value >= maxWithDefault : value <= minWithDefault);
 		const pressReason = isIncrement ? incrementPress : decrementPress;
 		function commitValue(nativeEvent) {
 			const shouldCommitInputValue = !allowInputSyncRef.current;
@@ -16472,9 +16376,6 @@ var SniffyProfiler = (function(exports) {
 		const { pointerHandlers, shouldSkipClick } = usePressAndHold({
 			disabled: disabled || readOnly,
 			elementRef: inputRef,
-			tickDelay: 60,
-			startDelay: 400,
-			scrollDistance: 8,
 			tick(triggerEvent) {
 				const amount = getStepAmount(triggerEvent);
 				return incrementValue(amount, {
@@ -16488,7 +16389,7 @@ var SniffyProfiler = (function(exports) {
 				onValueCommitted(committed, createGenericEventDetails(pressReason, nativeEvent));
 			}
 		});
-		return {
+		const props = {
 			disabled,
 			"aria-label": isIncrement ? "Increase" : "Decrease",
 			"aria-controls": id,
@@ -16510,45 +16411,13 @@ var SniffyProfiler = (function(exports) {
 				if (committed !== prev) onValueCommitted(committed, createGenericEventDetails(pressReason, event.nativeEvent));
 			},
 			onPointerDown(event) {
-				const isMainButton = !event.button || event.button === 0;
-				if (event.defaultPrevented || readOnly || !isMainButton || disabled) return;
+				if (event.defaultPrevented || readOnly || event.button || disabled) return;
 				commitValue(event.nativeEvent);
 				lastChangedValueRef.current = null;
-				if (!isTouchLikePointerType(event.pointerType)) {
-					var _inputRef$current;
-					(_inputRef$current = inputRef.current) === null || _inputRef$current === void 0 || _inputRef$current.focus();
-				}
+				if (!isTouchLikePointerType(event.pointerType)) focusInput();
 				pointerHandlers.onPointerDown(event);
 			}
 		};
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/root/useNumberFieldStepperButton.mjs
-	/**
-	* Shared implementation for the increment and decrement stepper buttons. They differ only in the
-	* direction they step and the boundary (`max` vs `min`) at which they become disabled.
-	*/
-	function useNumberFieldStepperButton(componentProps, forwardedRef, isIncrement) {
-		const { render, className, disabled: disabledProp = false, nativeButton = true, style, ...elementProps } = componentProps;
-		const { allowInputSyncRef, disabled: contextDisabled, formatOptionsRef, getStepAmount, id, incrementValue, inputRef, inputValue, maxWithDefault, minWithDefault, readOnly, setValue, state, value, valueRef, locale, lastChangedValueRef, onValueCommitted } = useNumberFieldRootContext();
-		const disabled = disabledProp || contextDisabled || value != null && (isIncrement ? value >= maxWithDefault : value <= minWithDefault);
-		const props = useNumberFieldButton({
-			isIncrement,
-			inputRef,
-			inputValue,
-			disabled,
-			readOnly,
-			id,
-			setValue,
-			getStepAmount,
-			incrementValue,
-			allowInputSyncRef,
-			formatOptionsRef,
-			valueRef,
-			locale,
-			lastChangedValueRef,
-			onValueCommitted
-		});
 		const { getButtonProps, buttonRef } = useButton({
 			disabled: disabled || readOnly,
 			native: nativeButton,
@@ -16566,11 +16435,10 @@ var SniffyProfiler = (function(exports) {
 				elementProps,
 				getButtonProps
 			],
-			stateAttributesMapping: stateAttributesMapping$4
+			stateAttributesMapping: stateAttributesMapping$3
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
+	// node_modules/@base-ui/react/number-field/increment/NumberFieldIncrement.mjs
 	/**
 	* A stepper button that increases the field value when clicked.
 	* Renders a `<button>` element.
@@ -16580,8 +16448,7 @@ var SniffyProfiler = (function(exports) {
 	var NumberFieldIncrement = /*#__PURE__*/ import_react.forwardRef(function NumberFieldIncrement(componentProps, forwardedRef) {
 		return useNumberFieldStepperButton(componentProps, forwardedRef, true);
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
+	// node_modules/@base-ui/react/number-field/decrement/NumberFieldDecrement.mjs
 	/**
 	* A stepper button that decreases the field value when clicked.
 	* Renders a `<button>` element.
@@ -16591,15 +16458,46 @@ var SniffyProfiler = (function(exports) {
 	var NumberFieldDecrement = /*#__PURE__*/ import_react.forwardRef(function NumberFieldDecrement(componentProps, forwardedRef) {
 		return useNumberFieldStepperButton(componentProps, forwardedRef, false);
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
+	// node_modules/@base-ui/react/internals/field-root-context/useSetFieldFocused.mjs
+	/**
+	* Returns the field's `setFocused`, recording which control the focused state belongs to.
+	*
+	* Disabling or unmounting a focused control moves focus away without firing `blur`, so the focused
+	* state would otherwise stay latched. A field can have several focus targets, so a control only
+	* clears the shared state when focus last landed on itself. The stable callback doubles as that
+	* identity.
+	*/
+	function useSetFieldFocused(disabled, focusTargetRef, onFocusedChange) {
+		const { setFocused, focusOwnerRef } = useFieldRootContext();
+		const setFieldFocused = useStableCallback((focused) => {
+			if (focused ? !disabled : focusOwnerRef.current === setFieldFocused) {
+				focusOwnerRef.current = focused && setFieldFocused;
+				onFocusedChange === null || onFocusedChange === void 0 || onFocusedChange(focused);
+				setFocused(focused);
+			}
+		});
+		useIsoLayoutEffect(() => {
+			const el = focusTargetRef.current;
+			const root = el === null || el === void 0 ? void 0 : el.getRootNode();
+			if ((root === null || root === void 0 ? void 0 : root.activeElement) === el) setFieldFocused(true);
+			return () => setFieldFocused(false);
+		}, [
+			disabled,
+			focusTargetRef,
+			setFieldFocused
+		]);
+		return setFieldFocused;
+	}
+	// node_modules/@base-ui/react/internals/field-register-control/useRegisterFieldControl.mjs
 	function useRegisterFieldControl(controlRef, id, value, getFormValueOverride, enabled = true, name) {
 		const { registerFieldControl } = useFieldRootContext();
-		const sourceRef = import_react.useRef(null);
-		if (!sourceRef.current) sourceRef.current = Symbol();
+		const sourceRef = useRefWithInit(() => Symbol());
 		useIsoLayoutEffect(() => {
 			const source = sourceRef.current;
-			if (!source || !enabled) return;
+			if (!enabled) {
+				registerFieldControl(source, void 0);
+				return;
+			}
 			registerFieldControl(source, {
 				controlRef,
 				getValue: getFormValueOverride,
@@ -16607,9 +16505,6 @@ var SniffyProfiler = (function(exports) {
 				name,
 				value
 			});
-			return () => {
-				registerFieldControl(source, void 0);
-			};
 		}, [
 			controlRef,
 			enabled,
@@ -16617,24 +16512,26 @@ var SniffyProfiler = (function(exports) {
 			id,
 			name,
 			registerFieldControl,
+			sourceRef,
 			value
 		]);
+		useIsoLayoutEffect(() => {
+			const source = sourceRef.current;
+			return () => {
+				registerFieldControl(source, void 0);
+			};
+		}, [registerFieldControl, sourceRef]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/useValueChanged.mjs
+	// node_modules/@base-ui/react/internals/useValueChanged.mjs
 	function useValueChanged(value, onChange) {
 		const valueRef = import_react.useRef(value);
 		const onChangeCallback = useStableCallback(onChange);
 		useIsoLayoutEffect(() => {
-			if (valueRef.current === value) return;
-			onChangeCallback(valueRef.current);
-		}, [value, onChangeCallback]);
-		useIsoLayoutEffect(() => {
+			if (valueRef.current !== value) onChangeCallback(valueRef.current);
 			valueRef.current = value;
-		}, [value]);
+		}, [value, onChangeCallback]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
+	// node_modules/@base-ui/react/number-field/input/NumberFieldInput.mjs
 	var NAVIGATE_KEYS = /* @__PURE__ */ new Set([
 		"Backspace",
 		"Delete",
@@ -16652,11 +16549,12 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var NumberFieldInput = /*#__PURE__*/ import_react.forwardRef(function NumberFieldInput(componentProps, forwardedRef) {
 		const { render, className, style, ...elementProps } = componentProps;
-		const { allowInputSyncRef, disabled, formatOptionsRef, getAllowedNonNumericKeys, getStepAmount, id, incrementValue, inputMode, inputValue, max, min, name, nameProp, readOnly, required, setValue, state, setInputValue, locale, inputRef, value, onValueCommitted, lastChangedValueRef, hasPendingCommitRef, valueRef } = useNumberFieldRootContext();
+		const { allowInputSyncRef, formatOptionsRef, getAllowedNonNumericKeys, getStepAmount, id, incrementValue, inputMode, max, min, name, nameProp, setValue, state, setInputValue, locale, inputRef, onValueCommitted, lastChangedValueRef, hasPendingCommitRef, valueRef } = useNumberFieldRootContext();
+		const { disabled, readOnly, required, value, inputValue } = state;
 		const { clearErrors } = useFormContext();
-		const { validationMode, setTouched, setFocused, invalid, shouldValidateOnChange, validation } = useFieldRootContext();
+		const { validationMode, setTouched, invalid, shouldValidateOnChange, validation } = useFieldRootContext();
 		const { labelId } = useLabelableContext();
-		const hasTouchedInputRef = import_react.useRef(false);
+		const setFocused = useSetFieldFocused(disabled, inputRef);
 		const blockRevalidationRef = import_react.useRef(false);
 		const pendingCaretRef = import_react.useRef(null);
 		useRegisterFieldControl(inputRef, id, value, void 0, !disabled, nameProp);
@@ -16698,11 +16596,6 @@ var SniffyProfiler = (function(exports) {
 					onFocus(event) {
 						if (event.defaultPrevented || disabled) return;
 						setFocused(true);
-						if (hasTouchedInputRef.current) return;
-						hasTouchedInputRef.current = true;
-						const target = event.currentTarget;
-						const length = target.value.length;
-						target.setSelectionRange(length, length);
 					},
 					onBlur(event) {
 						if (event.defaultPrevented || disabled) return;
@@ -16740,7 +16633,7 @@ var SniffyProfiler = (function(exports) {
 								blockRevalidationRef.current = false;
 								return;
 							}
-							committedValue = lastChangedValueRef.current ?? committed;
+							committedValue = lastChangedValueRef.current;
 							if (committedValue === value) blockRevalidationRef.current = false;
 						}
 						if (validationMode === "onBlur") validation.commit(committedValue);
@@ -16758,7 +16651,7 @@ var SniffyProfiler = (function(exports) {
 							return;
 						}
 						const allowedNonNumericKeys = getAllowedNonNumericKeys();
-						if (!Array.from(targetValue).every((ch) => isNumeralChar(ch) || ANY_MINUS_DETECT_RE.test(ch) || allowedNonNumericKeys.has(ch))) return;
+						if (!Array.from(targetValue).every((ch) => isNumeralChar(ch) || ANY_MINUS_DETECT_RE.test(ch) || allowedNonNumericKeys.has(ch) || FORMAT_CONTROL_DETECT_RE.test(ch))) return;
 						const parsedValue = parseNumber(targetValue, locale, formatOptionsRef.current);
 						setInputValue(targetValue);
 						if (parsedValue !== null) setValue(parsedValue, createChangeEventDetails(inputChange, event.nativeEvent));
@@ -16789,22 +16682,24 @@ var SniffyProfiler = (function(exports) {
 							if (event.key === symbol) {
 								const symbolIndex = inputValue.indexOf(symbol);
 								const isSymbolHighlighted = selectionContainsIndex(symbolIndex);
-								isAllowedNonNumericKey = !inputValue.includes(symbol) || isAllSelected || isSymbolHighlighted;
+								isAllowedNonNumericKey = symbolIndex === -1 || isAllSelected || isSymbolHighlighted;
 							}
 						});
 						const isNavigateKey = NAVIGATE_KEYS.has(event.key);
 						const isStepKey = event.key === "ArrowUp" || event.key === "ArrowDown";
 						if (event.which === 229 || event.altKey && !isStepKey || event.ctrlKey || event.metaKey || isAllowedNonNumericKey || isNumeralChar(event.key) || isNavigateKey) return;
-						const willSetHome = event.key === "Home" && min != null;
-						const willSetEnd = event.key === "End" && max != null;
-						if (event.key.length > 1 && !isStepKey && !willSetHome && !willSetEnd) return;
+						let boundaryValue = null;
+						if (event.key === "Home" && min != null) boundaryValue = min;
+						else if (event.key === "End" && max != null) boundaryValue = max;
+						if (event.key.length > 1 && !isStepKey && boundaryValue === null) return;
 						const currentValue = hadManualInput ? parseNumber(inputValue, locale, formatOptionsRef.current) : null;
 						const amount = getStepAmount(event);
-						stopEvent(event);
+						event.preventDefault();
+						event.stopPropagation();
 						const commitDetails = createGenericEventDetails(keyboard, nativeEvent);
 						let changed = false;
-						if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-							allowInputSyncRef.current = true;
+						if (isStepKey || boundaryValue !== null) allowInputSyncRef.current = true;
+						if (isStepKey) {
 							if (!hadManualInput) lastChangedValueRef.current = valueRef.current;
 							changed = incrementValue(amount, {
 								direction: event.key === "ArrowUp" ? 1 : -1,
@@ -16812,14 +16707,8 @@ var SniffyProfiler = (function(exports) {
 								event: nativeEvent,
 								reason: keyboard
 							});
-						} else if (willSetHome) {
-							allowInputSyncRef.current = true;
-							changed = setValue(min, createChangeEventDetails(keyboard, nativeEvent));
-						} else if (willSetEnd) {
-							allowInputSyncRef.current = true;
-							changed = setValue(max, createChangeEventDetails(keyboard, nativeEvent));
-						}
-						if (changed) onValueCommitted(lastChangedValueRef.current ?? valueRef.current, commitDetails);
+						} else if (boundaryValue !== null) changed = setValue(boundaryValue, createChangeEventDetails(keyboard, nativeEvent));
+						if (changed) onValueCommitted(lastChangedValueRef.current, commitDetails);
 					},
 					onPaste(event) {
 						if (event.defaultPrevented || readOnly || disabled) return;
@@ -16832,8 +16721,8 @@ var SniffyProfiler = (function(exports) {
 						}
 						event.preventDefault();
 						const input = event.currentTarget;
-						const selectionStart = input.selectionStart ?? inputValue.length;
-						const selectionEnd = input.selectionEnd ?? inputValue.length;
+						const selectionStart = input.selectionStart;
+						const selectionEnd = input.selectionEnd;
 						const nextText = inputValue.slice(0, selectionStart) + pastedData + inputValue.slice(selectionEnd);
 						const parsedValue = parseNumber(nextText, locale, formatOptionsRef.current);
 						if (parsedValue !== null) {
@@ -16847,11 +16736,10 @@ var SniffyProfiler = (function(exports) {
 				elementProps,
 				(props) => validation.getValidationProps(disabled, props)
 			],
-			stateAttributesMapping: stateAttributesMapping$4
+			stateAttributesMapping: stateAttributesMapping$3
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/mergeCleanups.mjs
+	// node_modules/@base-ui/utils/mergeCleanups.mjs
 	/**
 	* Combines multiple cleanup functions into a single cleanup function.
 	*/
@@ -16863,83 +16751,38 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
+	// node_modules/@base-ui/react/switch/root/SwitchRootContext.mjs
 	var SwitchRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useSwitchRootContext() {
 		const context = import_react.useContext(SwitchRootContext);
 		if (context === void 0) throw new Error(formatErrorMessage(63));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRootDataAttributes.mjs
-	var SwitchRootDataAttributes = /*#__PURE__*/ function(SwitchRootDataAttributes) {
-		/**
-		* Present when the switch is checked.
-		*/
-		SwitchRootDataAttributes["checked"] = "data-checked";
-		/**
-		* Present when the switch is not checked.
-		*/
-		SwitchRootDataAttributes["unchecked"] = "data-unchecked";
-		/**
-		* Present when the switch is disabled.
-		*/
-		SwitchRootDataAttributes["disabled"] = "data-disabled";
-		/**
-		* Present when the switch is readonly.
-		*/
-		SwitchRootDataAttributes["readonly"] = "data-readonly";
-		/**
-		* Present when the switch is required.
-		*/
-		SwitchRootDataAttributes["required"] = "data-required";
-		/**
-		* Present when the switch is in a valid state (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["valid"] = "data-valid";
-		/**
-		* Present when the switch is in an invalid state (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["invalid"] = "data-invalid";
-		/**
-		* Present when the switch has been touched (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["touched"] = "data-touched";
-		/**
-		* Present when the switch's value has changed (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["dirty"] = "data-dirty";
-		/**
-		* Present when the switch is active (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["filled"] = "data-filled";
-		/**
-		* Present when the switch is focused (when wrapped in Field.Root).
-		*/
-		SwitchRootDataAttributes["focused"] = "data-focused";
-		return SwitchRootDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/stateAttributesMapping.mjs
-	var stateAttributesMapping$3 = {
+	// node_modules/@base-ui/react/switch/root/SwitchRootDataAttributes.mjs
+	/**
+	* Present when the switch is checked.
+	*/
+	var checked = "data-checked";
+	/**
+	* Present when the switch is not checked.
+	*/
+	var unchecked = "data-unchecked";
+	// node_modules/@base-ui/react/switch/stateAttributesMapping.mjs
+	var stateAttributesMapping$2 = {
 		...fieldValidityMapping,
 		checked(value) {
-			if (value) return { [SwitchRootDataAttributes.checked]: "" };
-			return { [SwitchRootDataAttributes.unchecked]: "" };
+			if (value) return { [checked]: "" };
+			return { [unchecked]: "" };
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
-	/**
-	* @internal
-	*/
-	function useAriaLabelledBy(explicitAriaLabelledBy, labelId, labelSourceRef, enableFallback = true, labelSourceId) {
+	// node_modules/@base-ui/react/internals/labelable-provider/useAriaLabelledBy.mjs
+	function useAriaLabelledBy(explicitAriaLabelledBy, labelId, labelSourceRef, enableFallback = true, labelSourceId, ariaLabel) {
 		const [fallbackAriaLabelledBy, setFallbackAriaLabelledBy] = import_react.useState();
 		const generatedLabelId = useBaseUiId(labelSourceId ? `${labelSourceId}-label` : void 0);
-		const ariaLabelledBy = explicitAriaLabelledBy ?? labelId ?? fallbackAriaLabelledBy;
+		const hasAriaLabel = Boolean(ariaLabel === null || ariaLabel === void 0 ? void 0 : ariaLabel.trim());
+		const ariaLabelledBy = explicitAriaLabelledBy ?? (hasAriaLabel ? void 0 : labelId) ?? fallbackAriaLabelledBy;
 		useIsoLayoutEffect(() => {
-			const nextAriaLabelledBy = explicitAriaLabelledBy || labelId || !enableFallback ? void 0 : getAriaLabelledBy(labelSourceRef.current, generatedLabelId);
+			const nextAriaLabelledBy = explicitAriaLabelledBy || labelId || hasAriaLabel || !enableFallback ? void 0 : getAriaLabelledBy(labelSourceRef.current, generatedLabelId);
 			if (fallbackAriaLabelledBy !== nextAriaLabelledBy) setFallbackAriaLabelledBy(nextAriaLabelledBy);
 		});
 		return ariaLabelledBy;
@@ -16962,8 +16805,7 @@ var SniffyProfiler = (function(exports) {
 		const labels = labelSource.labels;
 		return labels && labels[0];
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
+	// node_modules/@base-ui/react/switch/root/SwitchRoot.mjs
 	/**
 	* Represents the switch itself.
 	* Renders a `<span>` element and a hidden `<input>` beside.
@@ -16973,19 +16815,16 @@ var SniffyProfiler = (function(exports) {
 	var SwitchRoot = /*#__PURE__*/ import_react.forwardRef(function SwitchRoot(componentProps, forwardedRef) {
 		const { checked: checkedProp, className, defaultChecked, "aria-labelledby": ariaLabelledByProp, form, id: idProp, inputRef: externalInputRef, name: nameProp, nativeButton = false, onCheckedChange, readOnly = false, required = false, disabled: disabledProp = false, render, uncheckedValue, value, style, ...elementProps } = componentProps;
 		const { clearErrors } = useFormContext();
-		const { state: fieldState, setTouched, setDirty, validityData, setFilled, setFocused, validationMode, disabled: fieldDisabled, name: fieldName, validation } = useFieldRootContext();
+		const { state: fieldState, setTouched, setDirty, validityData, setFilled, validationMode, disabled: fieldDisabled, name: fieldName, validation } = useFieldRootContext();
 		const { labelId } = useLabelableContext();
 		const disabled = fieldDisabled || disabledProp;
 		const name = fieldName ?? nameProp;
 		const inputRef = import_react.useRef(null);
 		const handleInputRef = useMergedRefs(inputRef, externalInputRef, validation.inputRef);
 		const switchRef = import_react.useRef(null);
+		const setFocused = useSetFieldFocused(disabled, switchRef);
 		const id = useBaseUiId();
-		const controlId = useLabelableId({
-			id: idProp,
-			implicit: false,
-			controlRef: switchRef
-		});
+		const controlId = useLabelableId({ id: idProp });
 		const hiddenInputId = nativeButton ? void 0 : controlId;
 		const [checked, setCheckedState] = useControlled({
 			controlled: checkedProp,
@@ -16995,19 +16834,18 @@ var SniffyProfiler = (function(exports) {
 		});
 		useRegisterFieldControl(switchRef, id, checked, void 0, !disabled, nameProp);
 		useIsoLayoutEffect(() => {
-			if (inputRef.current) setFilled(inputRef.current.checked);
-		}, [inputRef, setFilled]);
+			setFilled(checked);
+		}, [checked, setFilled]);
 		useValueChanged(checked, () => {
 			clearErrors(name);
 			setDirty(checked !== validityData.initialValue);
-			setFilled(checked);
 			validation.change(checked);
 		});
 		const { getButtonProps, buttonRef } = useButton({
 			disabled,
 			native: nativeButton
 		});
-		const ariaLabelledBy = useAriaLabelledBy(ariaLabelledByProp, labelId, inputRef, !nativeButton, hiddenInputId);
+		const ariaLabelledBy = useAriaLabelledBy(ariaLabelledByProp, labelId, inputRef, !nativeButton, hiddenInputId, elementProps["aria-label"]);
 		const rootProps = {
 			id: nativeButton ? controlId : id,
 			role: "switch",
@@ -17016,7 +16854,7 @@ var SniffyProfiler = (function(exports) {
 			"aria-required": required || void 0,
 			"aria-labelledby": ariaLabelledBy,
 			onFocus() {
-				if (!disabled) setFocused(true);
+				setFocused(true);
 			},
 			onBlur() {
 				const element = inputRef.current;
@@ -17030,16 +16868,11 @@ var SniffyProfiler = (function(exports) {
 				event.preventDefault();
 				const input = inputRef.current;
 				if (!input) return;
-				input.dispatchEvent(new (getWindow(input)).PointerEvent("click", {
-					bubbles: true,
-					shiftKey: event.shiftKey,
-					ctrlKey: event.ctrlKey,
-					altKey: event.altKey,
-					metaKey: event.metaKey
-				}));
+				dispatchClickWithModifiers(input, event);
 			}
 		};
-		const inputProps = mergeProps({
+		const inputProps = {
+			...validation.getValidationProps(disabled),
 			checked,
 			disabled,
 			form,
@@ -17063,11 +16896,15 @@ var SniffyProfiler = (function(exports) {
 				if (eventDetails.isCanceled) return;
 				setCheckedState(nextChecked);
 			},
+			onClick(event) {
+				event.stopPropagation();
+			},
 			onFocus() {
 				var _switchRef$current;
 				(_switchRef$current = switchRef.current) === null || _switchRef$current === void 0 || _switchRef$current.focus();
-			}
-		}, (props) => validation.getValidationProps(disabled, props), value !== void 0 ? { value } : EMPTY_OBJECT);
+			},
+			...value !== void 0 ? { value } : EMPTY_OBJECT
+		};
 		const state = import_react.useMemo(() => ({
 			...fieldState,
 			checked,
@@ -17094,7 +16931,7 @@ var SniffyProfiler = (function(exports) {
 				getButtonProps,
 				(props) => validation.getValidationProps(disabled, props)
 			],
-			stateAttributesMapping: stateAttributesMapping$3
+			stateAttributesMapping: stateAttributesMapping$2
 		});
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(SwitchRootContext.Provider, {
 			value: state,
@@ -17114,8 +16951,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/switch/thumb/SwitchThumb.mjs
+	// node_modules/@base-ui/react/switch/thumb/SwitchThumb.mjs
 	/**
 	* The movable part of the switch that indicates whether the switch is on or off.
 	* Renders a `<span>`.
@@ -17127,126 +16963,142 @@ var SniffyProfiler = (function(exports) {
 		return useRenderElement("span", componentProps, {
 			state: useSwitchRootContext(),
 			ref: forwardedRef,
-			stateAttributesMapping: stateAttributesMapping$3,
+			stateAttributesMapping: stateAttributesMapping$2,
 			props: elementProps
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
+	// node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
 	var CompositeListContext = /*#__PURE__*/ import_react.createContext({
 		register: () => {},
 		unregister: () => {},
-		subscribeMapChange: () => {
-			return () => {};
-		},
-		elementsRef: { current: [] },
+		subscribeMapChange: () => () => {},
 		nextIndexRef: { current: 0 }
 	});
 	function useCompositeListContext() {
 		return import_react.useContext(CompositeListContext);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
+	// node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
 	/**
 	* Provides context for a list of items in a composite component.
-	* @internal
 	*/
 	function CompositeList(props) {
 		const { children, elementsRef, labelsRef, onMapChange: onMapChangeProp } = props;
 		const onMapChange = useStableCallback(onMapChangeProp);
-		const nextIndexRef = import_react.useRef(0);
+		const [, setMapTick] = import_react.useState(0);
 		const listeners = useRefWithInit(createListeners).current;
 		const map = useRefWithInit(createMap).current;
-		const [mapTick, setMapTick] = import_react.useState(0);
-		const lastTickRef = import_react.useRef(mapTick);
-		const register = useStableCallback((node, metadata) => {
-			map.set(node, metadata ?? null);
-			lastTickRef.current += 1;
-			setMapTick(lastTickRef.current);
+		const nextIndexRef = import_react.useRef(0);
+		const isDirtyRef = import_react.useRef(true);
+		const itemsRef = import_react.useRef(null);
+		const mutationObserverRef = import_react.useRef(null);
+		const scheduleMapUpdate = useStableCallback(() => {
+			if (isDirtyRef.current) return;
+			isDirtyRef.current = true;
+			setMapTick((tick) => tick + 1);
+		});
+		const register = useStableCallback((node, registration) => {
+			map.set(node, registration);
+			scheduleMapUpdate();
 		});
 		const unregister = useStableCallback((node) => {
 			map.delete(node);
-			lastTickRef.current += 1;
-			setMapTick(lastTickRef.current);
+			scheduleMapUpdate();
 		});
-		const sortedMap = import_react.useMemo(() => {
-			const newMap = /* @__PURE__ */ new Map();
-			Array.from(map.keys()).filter((node) => node.isConnected).sort(sortByDocumentPosition).forEach((node, index) => {
-				const metadata = map.get(node) ?? {};
-				newMap.set(node, {
-					...metadata,
-					index
+		const syncRefs = useStableCallback((items) => {
+			const nextMap = /* @__PURE__ */ new Map();
+			elementsRef.current.length = 0;
+			if (labelsRef) labelsRef.current.length = 0;
+			items.forEach((item) => {
+				nextMap.set(item.element, {
+					...item.registration.metadata ?? {},
+					index: item.index
 				});
-			});
-			return newMap;
-		}, [map, mapTick]);
-		useIsoLayoutEffect(() => {
-			if (typeof MutationObserver !== "function" || sortedMap.size === 0) return;
-			const mutationObserver = new MutationObserver((entries) => {
-				const diff = /* @__PURE__ */ new Set();
-				const updateDiff = (node) => diff.has(node) ? diff.delete(node) : diff.add(node);
-				entries.forEach((entry) => {
-					entry.removedNodes.forEach(updateDiff);
-					entry.addedNodes.forEach(updateDiff);
-				});
-				if (diff.size === 0) {
-					lastTickRef.current += 1;
-					setMapTick(lastTickRef.current);
+				elementsRef.current[item.index] = item.element;
+				if (labelsRef) {
+					var _item$registration$te;
+					labelsRef.current[item.index] = item.registration.label !== void 0 ? item.registration.label : ((_item$registration$te = item.registration.textRef) === null || _item$registration$te === void 0 || (_item$registration$te = _item$registration$te.current) === null || _item$registration$te === void 0 ? void 0 : _item$registration$te.textContent) ?? item.element.textContent;
 				}
 			});
-			sortedMap.forEach((_, node) => {
-				if (node.parentElement) mutationObserver.observe(node.parentElement, { childList: true });
+			nextIndexRef.current = elementsRef.current.length;
+			return nextMap;
+		});
+		function observe(sortedNodes) {
+			var _mutationObserverRef$;
+			(_mutationObserverRef$ = mutationObserverRef.current) === null || _mutationObserverRef$ === void 0 || _mutationObserverRef$.disconnect();
+			mutationObserverRef.current = null;
+			if (typeof MutationObserver !== "function" || sortedNodes.length < 2) return;
+			const mutationObserver = new MutationObserver((entries) => {
+				if (!hasMovedNode(entries)) return;
+				let previousConnectedNode = null;
+				for (const node of sortedNodes) {
+					if (!node.isConnected) continue;
+					if (previousConnectedNode && sortByDocumentPosition(previousConnectedNode, node) > 0) {
+						mutationObserver.disconnect();
+						scheduleMapUpdate();
+						return;
+					}
+					previousConnectedNode = node;
+				}
 			});
-			return () => {
-				mutationObserver.disconnect();
-			};
-		}, [sortedMap]);
-		useIsoLayoutEffect(() => {
-			if (lastTickRef.current === mapTick) {
-				if (elementsRef.current.length !== sortedMap.size) elementsRef.current.length = sortedMap.size;
-				if (labelsRef && labelsRef.current.length !== sortedMap.size) labelsRef.current.length = sortedMap.size;
-				nextIndexRef.current = sortedMap.size;
+			mutationObserverRef.current = mutationObserver;
+			const roots = /* @__PURE__ */ new Set();
+			for (let i = 1; i < sortedNodes.length; i += 1) {
+				const root = getCommonAncestor(sortedNodes[i - 1], sortedNodes[i]);
+				if (root) roots.add(root);
 			}
-			onMapChange(sortedMap);
-		}, [
-			onMapChange,
-			sortedMap,
-			elementsRef,
-			labelsRef,
-			mapTick
-		]);
+			roots.forEach((root) => mutationObserver.observe(root, { childList: true }));
+		}
+		const flush = useStableCallback(() => {
+			const [items, automaticNodes] = getCompositeListSnapshot(map);
+			const nextMap = syncRefs(items);
+			const previousItems = itemsRef.current;
+			const changed = !previousItems || previousItems.length !== items.length || items.some((item, index) => {
+				const previousItem = previousItems[index];
+				return item.index !== previousItem.index || item.element !== previousItem.element || item.registration.index !== previousItem.registration.index || item.registration.metadata !== previousItem.registration.metadata;
+			});
+			observe(automaticNodes);
+			itemsRef.current = items;
+			isDirtyRef.current = false;
+			if (!changed) return;
+			listeners.forEach((listener) => listener(nextMap));
+			onMapChange(nextMap);
+		});
 		useIsoLayoutEffect(() => {
+			if (!isDirtyRef.current && itemsRef.current) syncRefs(itemsRef.current);
 			return () => {
 				elementsRef.current = [];
-			};
-		}, [elementsRef]);
-		useIsoLayoutEffect(() => {
-			return () => {
 				if (labelsRef) labelsRef.current = [];
 			};
-		}, [labelsRef]);
+		}, [
+			elementsRef,
+			labelsRef,
+			syncRefs
+		]);
+		useIsoLayoutEffect(() => {
+			if (isDirtyRef.current) flush();
+		});
+		useIsoLayoutEffect(() => {
+			return () => {
+				var _mutationObserverRef$2;
+				(_mutationObserverRef$2 = mutationObserverRef.current) === null || _mutationObserverRef$2 === void 0 || _mutationObserverRef$2.disconnect();
+				isDirtyRef.current = true;
+			};
+		}, []);
 		const subscribeMapChange = useStableCallback((fn) => {
 			listeners.add(fn);
 			return () => {
 				listeners.delete(fn);
 			};
 		});
-		useIsoLayoutEffect(() => {
-			listeners.forEach((l) => l(sortedMap));
-		}, [listeners, sortedMap]);
 		const contextValue = import_react.useMemo(() => ({
 			register,
 			unregister,
 			subscribeMapChange,
-			elementsRef,
-			labelsRef,
 			nextIndexRef
 		}), [
 			register,
 			unregister,
 			subscribeMapChange,
-			elementsRef,
-			labelsRef,
 			nextIndexRef
 		]);
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeListContext.Provider, {
@@ -17260,14 +17112,50 @@ var SniffyProfiler = (function(exports) {
 	function createListeners() {
 		return /* @__PURE__ */ new Set();
 	}
-	function sortByDocumentPosition(a, b) {
-		const position = a.compareDocumentPosition(b);
-		if (position & Node.DOCUMENT_POSITION_FOLLOWING || position & Node.DOCUMENT_POSITION_CONTAINED_BY) return -1;
-		if (position & Node.DOCUMENT_POSITION_PRECEDING || position & Node.DOCUMENT_POSITION_CONTAINS) return 1;
-		return 0;
+	function getCompositeListSnapshot(map) {
+		const reservedIndices = /* @__PURE__ */ new Set();
+		const items = [];
+		const automaticItems = [];
+		map.forEach((registration, node) => {
+			if (!node.isConnected) return;
+			const index = registration.index;
+			const item = {
+				index: index ?? -1,
+				element: node,
+				registration
+			};
+			if (index === null) automaticItems.push(item);
+			else if (index >= 0) {
+				reservedIndices.add(index);
+				items.push(item);
+			}
+		});
+		let nextAutomaticIndex = 0;
+		automaticItems.sort((a, b) => sortByDocumentPosition(a.element, b.element));
+		automaticItems.forEach((item) => {
+			while (reservedIndices.has(nextAutomaticIndex)) nextAutomaticIndex += 1;
+			item.index = nextAutomaticIndex;
+			items.push(item);
+			nextAutomaticIndex += 1;
+		});
+		if (reservedIndices.size > 0) items.sort((a, b) => a.index - b.index);
+		return [items, automaticItems.map((item) => item.element)];
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs
+	function getCommonAncestor(firstNode, lastNode) {
+		let ancestor = firstNode.parentElement;
+		while (ancestor && !ancestor.contains(lastNode)) ancestor = ancestor.parentElement;
+		return ancestor;
+	}
+	function hasMovedNode(entries) {
+		for (const entry of entries) for (let i = 0; i < entry.removedNodes.length; i += 1) if (entry.removedNodes[i].isConnected) return true;
+		return false;
+	}
+	function sortByDocumentPosition(a, b) {
+		if (a.nextElementSibling === b) return -1;
+		if (b.nextElementSibling === a) return 1;
+		return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+	}
+	// node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs
 	/**
 	* @internal
 	*/
@@ -17277,26 +17165,15 @@ var SniffyProfiler = (function(exports) {
 		if (context === void 0) throw new Error(formatErrorMessage(64));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs
-	var TabsRootDataAttributes = /*#__PURE__*/ function(TabsRootDataAttributes) {
-		/**
-		* Indicates the direction of the activation (based on the previous active tab).
-		* @type {'left' | 'right' | 'up' | 'down' | 'none'}
-		*/
-		TabsRootDataAttributes["activationDirection"] = "data-activation-direction";
-		/**
-		* Indicates the orientation of the tabs.
-		* @type {'horizontal' | 'vertical'}
-		*/
-		TabsRootDataAttributes["orientation"] = "data-orientation";
-		return TabsRootDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs
-	var tabsStateAttributesMapping = { tabActivationDirection: (dir) => ({ [TabsRootDataAttributes.activationDirection]: dir }) };
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/root/TabsRoot.mjs
+	// node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs
+	/**
+	* Indicates the direction of the activation (based on the previous active tab).
+	* @type {'left' | 'right' | 'up' | 'down' | 'none'}
+	*/
+	var activationDirection = "data-activation-direction";
+	// node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs
+	var tabsStateAttributesMapping = { tabActivationDirection: (dir) => ({ [activationDirection]: dir }) };
+	// node_modules/@base-ui/react/tabs/root/TabsRoot.mjs
 	/**
 	* Groups the tabs and the corresponding panels.
 	* Renders a `<div>` element.
@@ -17317,11 +17194,7 @@ var SniffyProfiler = (function(exports) {
 		const isControlled = valueProp !== void 0;
 		const [tabMap, setTabMap] = import_react.useState(() => /* @__PURE__ */ new Map());
 		const lastKnownTabElementRef = import_react.useRef(void 0);
-		const getTabElementBySelectedValue = import_react.useCallback((selectedValue) => {
-			if (selectedValue === void 0) return null;
-			for (const [tabElement, tabMetadata] of tabMap.entries()) if (tabMetadata != null && selectedValue === (tabMetadata.value ?? tabMetadata.index)) return tabElement;
-			return null;
-		}, [tabMap]);
+		const getTabElementBySelectedValue = import_react.useCallback((selectedValue) => findTabElement(tabMap, selectedValue), [tabMap]);
 		const [activationDirectionState, setActivationDirectionState] = import_react.useState(() => ({
 			previousValue: value,
 			tabActivationDirection: "none"
@@ -17350,32 +17223,31 @@ var SniffyProfiler = (function(exports) {
 			eventDetails.activationDirection = computeActivationDirection(value, newValue, orientation, tabMap);
 			onValueChangeProp === null || onValueChangeProp === void 0 || onValueChangeProp(newValue, eventDetails);
 			if (eventDetails.isCanceled) return;
-			setValue(newValue);
+			setValue(() => newValue);
 		});
 		const notifyAutomaticValueChange = useStableCallback((nextValue, reason) => {
 			onValueChangeProp === null || onValueChangeProp === void 0 || onValueChangeProp(nextValue, createChangeEventDetails(reason, void 0, void 0, { activationDirection: "none" }));
 		});
 		const registerMountedTabPanel = useStableCallback((panelValue, panelId) => {
 			setMountedTabPanels((prev) => {
-				if (prev.get(panelValue) === panelId) return prev;
 				const next = new Map(prev);
 				next.set(panelValue, panelId);
 				return next;
 			});
-		});
-		const unregisterMountedTabPanel = useStableCallback((panelValue, panelId) => {
-			setMountedTabPanels((prev) => {
-				if (!prev.has(panelValue) || prev.get(panelValue) !== panelId) return prev;
-				const next = new Map(prev);
-				next.delete(panelValue);
-				return next;
-			});
+			return () => {
+				setMountedTabPanels((prev) => {
+					if (prev.get(panelValue) !== panelId) return prev;
+					const next = new Map(prev);
+					next.delete(panelValue);
+					return next;
+				});
+			};
 		});
 		const getTabPanelIdByValue = import_react.useCallback((tabValue) => {
 			return mountedTabPanels.get(tabValue);
 		}, [mountedTabPanels]);
 		const getTabIdByPanelValue = import_react.useCallback((tabPanelValue) => {
-			for (const tabMetadata of tabMap.values()) if (tabPanelValue === (tabMetadata === null || tabMetadata === void 0 ? void 0 : tabMetadata.value)) return tabMetadata === null || tabMetadata === void 0 ? void 0 : tabMetadata.id;
+			for (const tabMetadata of tabMap.values()) if (tabPanelValue === tabMetadata.value) return tabMetadata.id;
 		}, [tabMap]);
 		const tabsContextValue = import_react.useMemo(() => ({
 			getTabElementBySelectedValue,
@@ -17385,7 +17257,6 @@ var SniffyProfiler = (function(exports) {
 			orientation,
 			registerMountedTabPanel,
 			setTabMap,
-			unregisterMountedTabPanel,
 			tabActivationDirection,
 			value
 		}), [
@@ -17396,15 +17267,14 @@ var SniffyProfiler = (function(exports) {
 			orientation,
 			registerMountedTabPanel,
 			setTabMap,
-			unregisterMountedTabPanel,
 			tabActivationDirection,
 			value
 		]);
 		const selectedTabMetadata = import_react.useMemo(() => {
-			for (const tabMetadata of tabMap.values()) if (tabMetadata != null && tabMetadata.value === value) return tabMetadata;
+			for (const tabMetadata of tabMap.values()) if (tabMetadata.value === value) return tabMetadata;
 		}, [tabMap, value]);
 		const firstEnabledTabValue = import_react.useMemo(() => {
-			for (const tabMetadata of tabMap.values()) if (tabMetadata != null && !tabMetadata.disabled) return tabMetadata.value;
+			for (const tabMetadata of tabMap.values()) if (!tabMetadata.disabled) return tabMetadata.value;
 		}, [tabMap]);
 		const shouldNotifyInitialValueChangeRef = import_react.useRef(!hasExplicitDefaultValueProp);
 		const initialDefaultValueRef = import_react.useRef(defaultValueProp);
@@ -17413,13 +17283,10 @@ var SniffyProfiler = (function(exports) {
 		useIsoLayoutEffect(() => {
 			if (isControlled) return;
 			function commitAutomaticValueChange(fallbackValue, fallbackReason) {
-				setValue(fallbackValue);
-				setActivationDirectionState((prev) => {
-					if (prev.previousValue === fallbackValue && prev.tabActivationDirection === "none") return prev;
-					return {
-						previousValue: fallbackValue,
-						tabActivationDirection: "none"
-					};
+				setValue(() => fallbackValue);
+				setActivationDirectionState({
+					previousValue: fallbackValue,
+					tabActivationDirection: "none"
 				});
 				notifyAutomaticValueChange(fallbackValue, fallbackReason);
 				shouldNotifyInitialValueChangeRef.current = false;
@@ -17478,112 +17345,85 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	});
+	function findTabElement(tabMap, value) {
+		for (const [tabElement, tabMetadata] of tabMap.entries()) if (value === tabMetadata.value) return tabElement;
+		return null;
+	}
 	function computeActivationDirection(oldValue, newValue, orientation, tabMap) {
 		if (oldValue == null || newValue == null) return "none";
-		let oldTab = null;
-		let newTab = null;
-		for (const [tabElement, tabMetadata] of tabMap.entries()) {
-			if (tabMetadata == null) continue;
-			const tabValue = tabMetadata.value ?? tabMetadata.index;
-			if (oldValue === tabValue) oldTab = tabElement;
-			if (newValue === tabValue) newTab = tabElement;
-			if (oldTab != null && newTab != null) break;
-		}
+		const [positionProp, backward, forward] = orientation === "horizontal" ? [
+			"left",
+			"left",
+			"right"
+		] : [
+			"top",
+			"up",
+			"down"
+		];
+		const oldTab = findTabElement(tabMap, oldValue);
+		const newTab = findTabElement(tabMap, newValue);
 		if (oldTab == null || newTab == null) {
-			if (oldTab !== newTab && (typeof oldValue === "number" || typeof oldValue === "string") && typeof oldValue === typeof newValue) {
-				if (orientation === "horizontal") return newValue > oldValue ? "right" : "left";
-				return newValue > oldValue ? "down" : "up";
-			}
+			if (oldTab !== newTab && (typeof oldValue === "number" || typeof oldValue === "string") && typeof oldValue === typeof newValue) return newValue > oldValue ? forward : backward;
 			return "none";
 		}
-		const oldRect = oldTab.getBoundingClientRect();
-		const newRect = newTab.getBoundingClientRect();
-		if (orientation === "horizontal") {
-			if (newRect.left < oldRect.left) return "left";
-			if (newRect.left > oldRect.left) return "right";
-		} else {
-			if (newRect.top < oldRect.top) return "up";
-			if (newRect.top > oldRect.top) return "down";
-		}
+		const oldPosition = oldTab.getBoundingClientRect()[positionProp];
+		const newPosition = newTab.getBoundingClientRect()[positionProp];
+		if (newPosition < oldPosition) return backward;
+		if (newPosition > oldPosition) return forward;
 		return "none";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/constants.mjs
+	// node_modules/@base-ui/react/internals/composite/constants.mjs
 	var ACTIVE_COMPOSITE_ITEM = "data-composite-item-active";
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
-	var IndexGuessBehavior = /*#__PURE__*/ function(IndexGuessBehavior) {
-		IndexGuessBehavior[IndexGuessBehavior["None"] = 0] = "None";
-		IndexGuessBehavior[IndexGuessBehavior["GuessFromOrder"] = 1] = "GuessFromOrder";
-		return IndexGuessBehavior;
-	}({});
+	// node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs
 	/**
 	* Used to register a list item and its index (DOM position) in the `CompositeList`.
 	*/
 	function useCompositeListItem(params = {}) {
-		const { label, metadata, textRef, indexGuessBehavior, index: externalIndex } = params;
-		const { register, unregister, subscribeMapChange, elementsRef, labelsRef, nextIndexRef } = useCompositeListContext();
+		const { guess, label, metadata, textRef, index: externalIndex } = params;
+		const { register, unregister, subscribeMapChange, nextIndexRef } = useCompositeListContext();
 		const indexRef = import_react.useRef(-1);
-		const [index, setIndex] = import_react.useState(externalIndex ?? (indexGuessBehavior === IndexGuessBehavior.GuessFromOrder ? () => {
+		const [internalIndex, setInternalIndex] = import_react.useState(externalIndex == null && guess ? () => {
 			if (indexRef.current === -1) {
 				const newIndex = nextIndexRef.current;
 				nextIndexRef.current += 1;
 				indexRef.current = newIndex;
 			}
 			return indexRef.current;
-		} : -1));
+		} : -1);
+		const index = externalIndex ?? internalIndex;
 		const componentRef = import_react.useRef(null);
 		const ref = import_react.useCallback((node) => {
+			const previousNode = componentRef.current;
+			if (previousNode) unregister(previousNode);
 			componentRef.current = node;
-			if (index !== -1 && node !== null) {
-				elementsRef.current[index] = node;
-				if (labelsRef) {
-					var _textRef$current;
-					const isLabelDefined = label !== void 0;
-					labelsRef.current[index] = isLabelDefined ? label : (textRef === null || textRef === void 0 || (_textRef$current = textRef.current) === null || _textRef$current === void 0 ? void 0 : _textRef$current.textContent) ?? node.textContent;
-				}
-			}
-		}, [
-			index,
-			elementsRef,
-			labelsRef,
-			label,
-			textRef
-		]);
-		useIsoLayoutEffect(() => {
-			if (externalIndex != null) return;
-			const node = componentRef.current;
-			if (node) {
-				register(node, metadata);
-				return () => {
-					unregister(node);
-				};
-			}
+			if (node) register(node, {
+				metadata: metadata ?? null,
+				index: externalIndex ?? null,
+				label,
+				textRef
+			});
 		}, [
 			externalIndex,
 			register,
 			unregister,
-			metadata
+			metadata,
+			label,
+			textRef
 		]);
 		useIsoLayoutEffect(() => {
 			if (externalIndex != null) return;
 			return subscribeMapChange((map) => {
 				var _map$get;
 				const i = componentRef.current ? (_map$get = map.get(componentRef.current)) === null || _map$get === void 0 ? void 0 : _map$get.index : null;
-				if (i != null) setIndex(i);
+				if (i != null) setInternalIndex(i);
 			});
-		}, [
-			externalIndex,
-			subscribeMapChange,
-			setIndex
-		]);
+		}, [externalIndex, subscribeMapChange]);
 		return {
 			ref,
 			index
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
+	// node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
 	function useCompositeItem(params = {}) {
 		const { highlightItemOnHover, highlightedIndex, onHighlightedIndexChange } = useCompositeRootContext();
 		const { ref, index } = useCompositeListItem(params);
@@ -17607,16 +17447,14 @@ var SniffyProfiler = (function(exports) {
 			index
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/list/TabsListContext.mjs
+	// node_modules/@base-ui/react/tabs/list/TabsListContext.mjs
 	var TabsListContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTabsListContext() {
 		const context = import_react.useContext(TabsListContext);
 		if (context === void 0) throw new Error(formatErrorMessage(65));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/tab/TabsTab.mjs
+	// node_modules/@base-ui/react/tabs/tab/TabsTab.mjs
 	/**
 	* An individual interactive tab button that toggles the corresponding panel.
 	* Renders a `<button>` element.
@@ -17625,8 +17463,9 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var TabsTab = /*#__PURE__*/ import_react.forwardRef(function TabsTab(componentProps, forwardedRef) {
 		const { className, disabled = false, render, value, id: idProp, nativeButton = true, style, ...elementProps } = componentProps;
-		const { value: activeTabValue, getTabPanelIdByValue, orientation, tabActivationDirection } = useTabsRootContext();
-		const { activateOnFocus, highlightedTabIndex, onTabActivation, registerTabResizeObserverElement, setHighlightedTabIndex, tabsListElement } = useTabsListContext();
+		const { value: activeTabValue, getTabPanelIdByValue, onValueChange, orientation, tabActivationDirection } = useTabsRootContext();
+		const { activateOnFocus, registerTabResizeObserverElement, tabsListElement } = useTabsListContext();
+		const { highlightedIndex, onHighlightedIndexChange } = useCompositeRootContext();
 		const id = useBaseUiId(idProp);
 		const { compositeProps, compositeRef, index } = useCompositeItem({ metadata: import_react.useMemo(() => ({
 			disabled,
@@ -17639,29 +17478,29 @@ var SniffyProfiler = (function(exports) {
 		]) });
 		const active = value === activeTabValue;
 		const isNavigatingRef = import_react.useRef(false);
-		const tabElementRef = import_react.useRef(null);
-		useIsoLayoutEffect(() => {
-			const tabElement = tabElementRef.current;
-			if (!tabElement) return;
-			return registerTabResizeObserverElement(tabElement);
-		}, [registerTabResizeObserverElement]);
+		const unobserveTabElementRef = import_react.useRef(null);
+		const observeTabElement = useStableCallback((element) => {
+			var _unobserveTabElementR;
+			(_unobserveTabElementR = unobserveTabElementRef.current) === null || _unobserveTabElementR === void 0 || _unobserveTabElementR.call(unobserveTabElementRef);
+			unobserveTabElementRef.current = element ? registerTabResizeObserverElement(element) : null;
+		});
 		useIsoLayoutEffect(() => {
 			if (isNavigatingRef.current) {
 				isNavigatingRef.current = false;
 				return;
 			}
-			if (!(active && index > -1 && highlightedTabIndex !== index)) return;
+			if (!(active && index > -1 && highlightedIndex !== index)) return;
 			const listElement = tabsListElement;
 			if (listElement != null) {
 				const activeEl = activeElement(ownerDocument(listElement));
 				if (activeEl && contains(listElement, activeEl)) return;
 			}
-			if (!disabled) setHighlightedTabIndex(index);
+			if (!disabled) onHighlightedIndexChange(index);
 		}, [
 			active,
 			index,
-			highlightedTabIndex,
-			setHighlightedTabIndex,
+			highlightedIndex,
+			onHighlightedIndexChange,
 			disabled,
 			tabsListElement
 		]);
@@ -17673,27 +17512,30 @@ var SniffyProfiler = (function(exports) {
 		const tabPanelId = getTabPanelIdByValue(value);
 		const isPressingRef = import_react.useRef(false);
 		const isMainButtonRef = import_react.useRef(false);
+		function activate(event) {
+			onValueChange(value, createChangeEventDetails(none, event.nativeEvent, void 0, { activationDirection: "none" }));
+		}
 		function onClick(event) {
 			if (active || disabled) return;
-			onTabActivation(value, createChangeEventDetails(none, event.nativeEvent, void 0, { activationDirection: "none" }));
+			activate(event);
 		}
 		function onFocus(event) {
-			if (active) return;
-			if (index > -1 && !disabled) setHighlightedTabIndex(index);
-			if (disabled) return;
-			if (activateOnFocus && (!isPressingRef.current || isPressingRef.current && isMainButtonRef.current)) onTabActivation(value, createChangeEventDetails(none, event.nativeEvent, void 0, { activationDirection: "none" }));
+			if (active || disabled) return;
+			if (activateOnFocus && (!isPressingRef.current || isMainButtonRef.current)) activate(event);
 		}
 		function onPointerDown(event) {
 			if (active || disabled) return;
 			isPressingRef.current = true;
-			function handlePointerUp() {
+			isMainButtonRef.current = event.button === 0;
+			const doc = ownerDocument(event.currentTarget);
+			function handlePointerEnd() {
 				isPressingRef.current = false;
 				isMainButtonRef.current = false;
+				doc.removeEventListener("pointerup", handlePointerEnd);
+				doc.removeEventListener("pointercancel", handlePointerEnd);
 			}
-			if (!event.button || event.button === 0) {
-				isMainButtonRef.current = true;
-				ownerDocument(event.currentTarget).addEventListener("pointerup", handlePointerUp, { once: true });
-			}
+			doc.addEventListener("pointerup", handlePointerEnd);
+			doc.addEventListener("pointercancel", handlePointerEnd);
 		}
 		return useRenderElement("button", componentProps, {
 			state: {
@@ -17706,7 +17548,7 @@ var SniffyProfiler = (function(exports) {
 				forwardedRef,
 				buttonRef,
 				compositeRef,
-				tabElementRef
+				observeTabElement
 			],
 			props: [
 				compositeProps,
@@ -17729,26 +17571,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: tabsStateAttributesMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/getCssDimensions.mjs
-	function getCssDimensions$1(element) {
-		const css = getComputedStyle$1(element);
-		let width = parseFloat(css.width) || 0;
-		let height = parseFloat(css.height) || 0;
-		const hasOffset = isHTMLElement(element);
-		const offsetWidth = hasOffset ? element.offsetWidth : width;
-		const offsetHeight = hasOffset ? element.offsetHeight : height;
-		if (round(width) !== offsetWidth || round(height) !== offsetHeight) {
-			width = offsetWidth;
-			height = offsetHeight;
-		}
-		return {
-			width,
-			height
-		};
-	}
-	//#endregion
-	//#region node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
+	// node_modules/@base-ui/utils/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
 	/**
 	* @license React
 	* use-sync-external-store-shim.production.js
@@ -17758,7 +17581,7 @@ var SniffyProfiler = (function(exports) {
 	* This source code is licensed under the MIT license found in the
 	* LICENSE file in the root directory of this source tree.
 	*/
-	var require_use_sync_external_store_shim_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var require_use_sync_external_store_shim_production$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		var React = require_react();
 		function is(x, y) {
 			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
@@ -17807,85 +17630,176 @@ var SniffyProfiler = (function(exports) {
 		var shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 		exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 	}));
-	//#endregion
-	//#region node_modules/use-sync-external-store/shim/index.js
-	var require_shim = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = require_use_sync_external_store_shim_production();
+	// node_modules/@base-ui/utils/node_modules/use-sync-external-store/shim/index.js
+	var require_shim$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = require_use_sync_external_store_shim_production$1();
 	}));
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useIsHydrating.mjs
-	var import_shim = require_shim();
-	function subscribe() {
-		return NOOP;
+	// node_modules/@base-ui/utils/hydration.mjs
+	var import_shim$1 = require_shim$1();
+	var emptySubscribe = () => () => {};
+	var getTrue = () => true;
+	var getFalse = () => false;
+	function useIsHydratedModern() {
+		return (0, import_shim$1.useSyncExternalStore)(emptySubscribe, getTrue, getFalse);
 	}
-	function getSnapshot() {
-		return false;
+	/**
+	* React 17 path. The shim only forwards to React's own implementation when
+	* there is one; its fallback takes `(subscribe, getSnapshot)` and drops
+	* `getServerSnapshot`, so a shim-based hook would report `true` on the server —
+	* the opposite of what this exists for.
+	*
+	* `useState` cannot tell hydration from a client-only mount, so both report
+	* "not hydrated" for one render before settling.
+	*/
+	function useIsHydratedLegacy() {
+		const [hydrated, setHydrated] = import_react.useState(false);
+		import_react.useEffect(() => {
+			setHydrated(true);
+		}, []);
+		return hydrated;
 	}
-	function getServerSnapshot() {
-		return true;
-	}
+	/** Returns `true` once React has taken over on the client. */
+	var useIsHydrated = isReactVersionAtLeast(18) ? useIsHydratedModern : useIsHydratedLegacy;
 	/**
 	* Returns `true` while React is hydrating server-rendered markup and `false`
-	* for fresh client-only mounts.
+	* for fresh client-only mounts — the exact inverse of {@link useIsHydrated}.
 	*/
 	function useIsHydrating() {
-		return (0, import_shim.useSyncExternalStore)(subscribe, getSnapshot, getServerSnapshot);
+		return !useIsHydrated();
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs
-	var TabsIndicatorCssVars = /*#__PURE__*/ function(TabsIndicatorCssVars) {
-		/**
-		* Indicates the distance on the left side from the parent's container if the tab is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabLeft"] = "--active-tab-left";
-		/**
-		* Indicates the distance on the right side from the parent's container if the tab is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabRight"] = "--active-tab-right";
-		/**
-		* Indicates the distance on the top side from the parent's container if the tab is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabTop"] = "--active-tab-top";
-		/**
-		* Indicates the distance on the bottom side from the parent's container if the tab is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabBottom"] = "--active-tab-bottom";
-		/**
-		* Indicates the width of the tab if it is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabWidth"] = "--active-tab-width";
-		/**
-		* Indicates the height of the tab if it is active.
-		* @type {number}
-		*/
-		TabsIndicatorCssVars["activeTabHeight"] = "--active-tab-height";
-		return TabsIndicatorCssVars;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
-	/**
-	* @internal
-	*/
+	// node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
 	var CSPContext = /*#__PURE__*/ import_react.createContext(void 0);
 	var DEFAULT_CSP_CONTEXT_VALUE = { disableStyleElements: false };
-	/**
-	* @internal
-	*/
 	function useCSPContext() {
 		return import_react.useContext(CSPContext) ?? DEFAULT_CSP_CONTEXT_VALUE;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs
-	var stateAttributesMapping$2 = {
+	// node_modules/@base-ui/react/internals/PrehydrationScript.mjs
+	/**
+	* Renders an inline script that runs before React hydrates, used by components that need
+	* to position server-rendered content ahead of hydration (e.g. `Tabs.Indicator`,
+	* `Slider.Thumb`).
+	*
+	* The `script` source is imported by the caller through the package's `#prehydration/*`
+	* subpath import, whose `browser` condition resolves to a stub module exporting an empty
+	* string — so the script body is excluded from client bundles. It only ever executes from
+	* server-rendered HTML.
+	*
+	* Render this only when the script should be emitted (i.e. gate `renderBeforeHydration`
+	* and any structural conditions at the call site). The element is still rendered (with
+	* empty content) on the client during the hydration pass so the React tree matches the
+	* server markup; `suppressHydrationWarning` bridges the content difference and React keeps
+	* the already-executed server script. Once `isHydrating` flips to `false` the element
+	* unmounts.
+	*
+	* The component must stay in client bundles: returning `null` on the client (e.g. by
+	* stubbing the whole component) would drop an element the server emitted and trigger a
+	* recoverable hydration error (React #418) in consumers' apps. Only the script body is
+	* excluded from client bundles, via the `#prehydration/*` `browser` condition.
+	*
+	* When adding a new consumer, register a matching `#prehydration/*` entry (with `browser`
+	* and `default` conditions) in `packages/react/package.json` `imports`; the `browser`
+	* condition reuses the shared `internals/prehydrationScript.stub.ts`.
+	*/
+	function PrehydrationScript(props) {
+		const { script } = props;
+		const { nonce } = useCSPContext();
+		if (!useIsHydrating()) return null;
+		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("script", {
+			nonce,
+			dangerouslySetInnerHTML: { __html: script },
+			suppressHydrationWarning: true
+		});
+	}
+	// node_modules/@base-ui/react/utils/getCssDimensions.mjs
+	function getCssDimensions$1(element) {
+		const css = getComputedStyle$1(element);
+		let width = parseFloat(css.width) || 0;
+		let height = parseFloat(css.height) || 0;
+		const hasOffset = isHTMLElement(element);
+		const offsetWidth = hasOffset ? element.offsetWidth : width;
+		const offsetHeight = hasOffset ? element.offsetHeight : height;
+		if (round(width) !== offsetWidth || round(height) !== offsetHeight) {
+			width = offsetWidth;
+			height = offsetHeight;
+		}
+		return {
+			width,
+			height
+		};
+	}
+	// node_modules/@base-ui/react/utils/getElementTransform.mjs
+	/**
+	* Extracts the 2D translation and scale from the element's computed `transform` matrix.
+	* Note that the `translate`, `rotate`, and `scale` longhands are separate properties and
+	* are not reflected in the computed `transform` value.
+	*
+	* Pass `computedStyle` when the caller has already resolved it to avoid a second lookup.
+	*/
+	function getElementTransform(element, computedStyle) {
+		const transform = (computedStyle ?? getWindow(element).getComputedStyle(element)).transform;
+		let translateX = 0;
+		let translateY = 0;
+		let scale = 1;
+		if (transform && transform !== "none") {
+			const matrix = transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+			if (matrix) {
+				const values = matrix[1].split(", ").map(parseFloat);
+				if (values.length === 6) {
+					translateX = values[4];
+					translateY = values[5];
+					scale = Math.sqrt(values[0] * values[0] + values[1] * values[1]);
+				} else if (values.length === 16) {
+					translateX = values[12];
+					translateY = values[13];
+					scale = values[0];
+				}
+			}
+		}
+		return {
+			x: translateX,
+			y: translateY,
+			scale
+		};
+	}
+	// node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs
+	/**
+	* Indicates the distance on the left side from the parent's container if the tab is active.
+	* @type {number}
+	*/
+	var activeTabLeft = "--active-tab-left";
+	/**
+	* Indicates the distance on the right side from the parent's container if the tab is active.
+	* @type {number}
+	*/
+	var activeTabRight = "--active-tab-right";
+	/**
+	* Indicates the distance on the top side from the parent's container if the tab is active.
+	* @type {number}
+	*/
+	var activeTabTop = "--active-tab-top";
+	/**
+	* Indicates the distance on the bottom side from the parent's container if the tab is active.
+	* @type {number}
+	*/
+	var activeTabBottom = "--active-tab-bottom";
+	/**
+	* Indicates the width of the tab if it is active.
+	* @type {number}
+	*/
+	var activeTabWidth = "--active-tab-width";
+	/**
+	* Indicates the height of the tab if it is active.
+	* @type {number}
+	*/
+	var activeTabHeight = "--active-tab-height";
+	// node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs
+	var _PrehydrationScript;
+	var stateAttributesMapping$1 = {
 		...tabsStateAttributesMapping,
 		activeTabPosition: () => null,
 		activeTabSize: () => null
 	};
+	var MAX_LAYOUT_ROUNDING_ERROR = 2;
 	/**
 	* A visual indicator that can be styled to match the position of the currently active tab.
 	* Renders a `<span>` element.
@@ -17894,10 +17808,8 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var TabsIndicator = /*#__PURE__*/ import_react.forwardRef(function TabsIndicator(componentProps, forwardedRef) {
 		const { className, render, renderBeforeHydration = false, style: styleProp, ...elementProps } = componentProps;
-		const { nonce } = useCSPContext();
 		const { getTabElementBySelectedValue, orientation, tabActivationDirection, value } = useTabsRootContext();
 		const { tabsListElement, registerIndicatorUpdateListener } = useTabsListContext();
-		const isHydrating = useIsHydrating();
 		const rerender = useForcedRerendering();
 		import_react.useEffect(() => {
 			return registerIndicatorUpdateListener(rerender);
@@ -17919,14 +17831,15 @@ var SniffyProfiler = (function(exports) {
 				const tabsListRect = tabsListElement.getBoundingClientRect();
 				const scaleX = tabListWidth > 0 ? tabsListRect.width / tabListWidth : 1;
 				const scaleY = tabListHeight > 0 ? tabsListRect.height / tabListHeight : 1;
-				if (Math.abs(scaleX) > Number.EPSILON && Math.abs(scaleY) > Number.EPSILON) {
-					const tabLeftDelta = tabRect.left - tabsListRect.left;
-					const tabTopDelta = tabRect.top - tabsListRect.top;
-					left = tabLeftDelta / scaleX + tabsListElement.scrollLeft - tabsListElement.clientLeft;
-					top = tabTopDelta / scaleY + tabsListElement.scrollTop - tabsListElement.clientTop;
-				} else {
-					left = activeTab.offsetLeft;
-					top = activeTab.offsetTop;
+				const layoutOffset = getLayoutOffset(activeTab, tabsListElement);
+				left = layoutOffset.left;
+				top = layoutOffset.top;
+				const rectLeft = (tabRect.left - tabsListRect.left) / scaleX + tabsListElement.scrollLeft - tabsListElement.clientLeft;
+				const rectTop = (tabRect.top - tabsListRect.top) / scaleY + tabsListElement.scrollTop - tabsListElement.clientTop;
+				const tabTranslation = getActiveTabTranslation(activeTab);
+				if (Math.abs(rectLeft - tabTranslation.x - left) <= MAX_LAYOUT_ROUNDING_ERROR && Math.abs(rectTop - tabTranslation.y - top) <= MAX_LAYOUT_ROUNDING_ERROR) {
+					left = rectLeft;
+					top = rectTop;
 				}
 				width = computedWidth;
 				height = computedHeight;
@@ -17945,12 +17858,12 @@ var SniffyProfiler = (function(exports) {
 			height
 		} : null;
 		const style = isTabSelected ? {
-			[TabsIndicatorCssVars.activeTabLeft]: `${left}px`,
-			[TabsIndicatorCssVars.activeTabRight]: `${right}px`,
-			[TabsIndicatorCssVars.activeTabTop]: `${top}px`,
-			[TabsIndicatorCssVars.activeTabBottom]: `${bottom}px`,
-			[TabsIndicatorCssVars.activeTabWidth]: `${width}px`,
-			[TabsIndicatorCssVars.activeTabHeight]: `${height}px`
+			[activeTabLeft]: `${left}px`,
+			[activeTabRight]: `${right}px`,
+			[activeTabTop]: `${top}px`,
+			[activeTabBottom]: `${bottom}px`,
+			[activeTabWidth]: `${width}px`,
+			[activeTabHeight]: `${height}px`
 		} : void 0;
 		const element = useRenderElement("span", componentProps, {
 			state: {
@@ -17969,55 +17882,80 @@ var SniffyProfiler = (function(exports) {
 				elementProps,
 				{ suppressHydrationWarning: true }
 			],
-			stateAttributesMapping: stateAttributesMapping$2
+			stateAttributesMapping: stateAttributesMapping$1
 		});
 		if (value == null) return null;
-		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [element, isHydrating && renderBeforeHydration && /*#__PURE__*/ (0, import_jsx_runtime.jsx)("script", {
-			nonce,
-			dangerouslySetInnerHTML: { __html: "!function(){const t=document.currentScript.previousElementSibling;if(!t)return;const e=t.closest('[role=\"tablist\"]');if(!e)return;const i=e.querySelector(\"[data-active]\");if(!i)return;if(0===i.offsetWidth||0===e.offsetWidth)return;let o=0,n=0,h=0,l=0,r=0,f=0;function s(t){const e=getComputedStyle(t);let i=parseFloat(e.width)||0,o=parseFloat(e.height)||0;return(Math.round(i)!==t.offsetWidth||Math.round(o)!==t.offsetHeight)&&(i=t.offsetWidth,o=t.offsetHeight),{width:i,height:o}}if(null!=i&&null!=e){const{width:t,height:c}=s(i),{width:u,height:d}=s(e),a=i.getBoundingClientRect(),g=e.getBoundingClientRect(),p=u>0?g.width/u:1,b=d>0?g.height/d:1;if(Math.abs(p)>Number.EPSILON&&Math.abs(b)>Number.EPSILON){const t=a.left-g.left,i=a.top-g.top;o=t/p+e.scrollLeft-e.clientLeft,h=i/b+e.scrollTop-e.clientTop}else o=i.offsetLeft,h=i.offsetTop;r=t,f=c,n=e.scrollWidth-o-r,l=e.scrollHeight-h-f}function c(e,i){t.style.setProperty(`--active-tab-${e}`,`${i}px`)}c(\"left\",o),c(\"right\",n),c(\"top\",h),c(\"bottom\",l),c(\"width\",r),c(\"height\",f),r>0&&f>0&&t.removeAttribute(\"hidden\")}();" },
-			suppressHydrationWarning: true
-		})] });
+		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [element, renderBeforeHydration && (_PrehydrationScript || (_PrehydrationScript = /*#__PURE__*/ (0, import_jsx_runtime.jsx)(PrehydrationScript, { script: "" })))] });
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/inertValue.mjs
+	function getLayoutOffset(element, ancestor) {
+		const elementOffset = getCumulativeOffset(element);
+		const ancestorOffset = getCumulativeOffset(ancestor);
+		let left = elementOffset.left - ancestorOffset.left - ancestor.clientLeft;
+		let top = elementOffset.top - ancestorOffset.top - ancestor.clientTop;
+		let node = getParentNode(element);
+		while (isHTMLElement(node) && node !== ancestor && !isLastTraversableNode(node)) {
+			left -= node.scrollLeft;
+			top -= node.scrollTop;
+			node = getParentNode(node);
+		}
+		return {
+			left,
+			top
+		};
+	}
+	function getCumulativeOffset(element) {
+		let left = 0;
+		let top = 0;
+		let currentElement = element;
+		while (currentElement != null) {
+			left += currentElement.offsetLeft;
+			top += currentElement.offsetTop;
+			const offsetParent = currentElement.offsetParent;
+			if (offsetParent != null) {
+				left += offsetParent.clientLeft;
+				top += offsetParent.clientTop;
+			}
+			currentElement = offsetParent;
+		}
+		return {
+			left,
+			top
+		};
+	}
+	function getActiveTabTranslation(element) {
+		const computedStyle = getWindow(element).getComputedStyle(element);
+		const { x, y } = getElementTransform(element, computedStyle);
+		let translateX = x;
+		let translateY = y;
+		const { translate } = computedStyle;
+		if (translate && translate !== "none") {
+			const parts = translate.split(" ");
+			translateX += resolveTranslateLength(parts[0], element.offsetWidth);
+			translateY += resolveTranslateLength(parts[1], element.offsetHeight);
+		}
+		return {
+			x: translateX,
+			y: translateY
+		};
+	}
+	function resolveTranslateLength(value, referenceSize) {
+		if (!value) return 0;
+		const numeric = parseFloat(value);
+		if (!Number.isFinite(numeric)) return 0;
+		return value.endsWith("%") ? numeric / 100 * referenceSize : numeric;
+	}
+	// node_modules/@base-ui/utils/inertValue.mjs
 	function inertValue(value) {
 		if (isReactVersionAtLeast(19)) return value;
 		return value ? "true" : void 0;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs
-	var TabsPanelDataAttributes = function(TabsPanelDataAttributes) {
-		/**
-		* Indicates the index of the tab panel.
-		*/
-		TabsPanelDataAttributes["index"] = "data-index";
-		/**
-		* Indicates the direction of the activation (based on the previous active tab).
-		* @type {'left' | 'right' | 'up' | 'down' | 'none'}
-		*/
-		TabsPanelDataAttributes["activationDirection"] = "data-activation-direction";
-		/**
-		* Indicates the orientation of the tabs.
-		* @type {'horizontal' | 'vertical'}
-		*/
-		TabsPanelDataAttributes["orientation"] = "data-orientation";
-		/**
-		* Present when the panel is hidden.
-		*/
-		TabsPanelDataAttributes["hidden"] = "data-hidden";
-		/**
-		* Present when the panel is animating in.
-		*/
-		TabsPanelDataAttributes[TabsPanelDataAttributes["startingStyle"] = TransitionStatusDataAttributes.startingStyle] = "startingStyle";
-		/**
-		* Present when the panel is animating out.
-		*/
-		TabsPanelDataAttributes[TabsPanelDataAttributes["endingStyle"] = TransitionStatusDataAttributes.endingStyle] = "endingStyle";
-		return TabsPanelDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs
-	var stateAttributesMapping$1 = {
+	// node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs
+	/**
+	* Indicates the index of the tab panel.
+	*/
+	var index$1 = "data-index";
+	// node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs
+	var stateAttributesMapping = {
 		...tabsStateAttributesMapping,
 		...transitionStatusMapping
 	};
@@ -18029,12 +17967,9 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var TabsPanel = /*#__PURE__*/ import_react.forwardRef(function TabsPanel(componentProps, forwardedRef) {
 		const { className, value, render, keepMounted = false, style, ...elementProps } = componentProps;
-		const { value: selectedValue, getTabIdByPanelValue, orientation, tabActivationDirection, registerMountedTabPanel, unregisterMountedTabPanel } = useTabsRootContext();
+		const { value: selectedValue, getTabIdByPanelValue, orientation, tabActivationDirection, registerMountedTabPanel } = useTabsRootContext();
 		const id = useBaseUiId();
-		const { ref: listItemRef, index } = useCompositeListItem({ metadata: import_react.useMemo(() => ({
-			id,
-			value
-		}), [id, value]) });
+		const { ref: listItemRef, index } = useCompositeListItem();
 		const open = value === selectedValue;
 		const { mounted, transitionStatus, setMounted } = useTransitionStatus(open);
 		const hidden = !mounted;
@@ -18060,9 +17995,9 @@ var SniffyProfiler = (function(exports) {
 				role: "tabpanel",
 				tabIndex: open ? 0 : -1,
 				inert: inertValue(!open),
-				[TabsPanelDataAttributes.index]: index
+				[index$1]: index
 			}, elementProps],
-			stateAttributesMapping: stateAttributesMapping$1
+			stateAttributesMapping
 		});
 		useOpenChangeComplete({
 			open,
@@ -18072,61 +18007,41 @@ var SniffyProfiler = (function(exports) {
 			}
 		});
 		useIsoLayoutEffect(() => {
-			if (hidden && !keepMounted) return;
-			if (id == null) return;
-			registerMountedTabPanel(value, id);
-			return () => {
-				unregisterMountedTabPanel(value, id);
-			};
+			if (id == null || hidden && !keepMounted) return;
+			return registerMountedTabPanel(value, id);
 		}, [
 			hidden,
 			keepMounted,
 			value,
 			id,
-			registerMountedTabPanel,
-			unregisterMountedTabPanel
+			registerMountedTabPanel
 		]);
 		if (!(keepMounted || mounted)) return null;
 		return element;
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/isElementDisabled.mjs
+	// node_modules/@base-ui/utils/isElementDisabled.mjs
 	function isElementDisabled(element) {
 		return element == null || element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/composite.mjs
+	// node_modules/@base-ui/react/internals/composite/composite.mjs
 	var ARROW_UP = "ArrowUp";
 	var ARROW_DOWN = "ArrowDown";
 	var ARROW_LEFT = "ArrowLeft";
 	var ARROW_RIGHT = "ArrowRight";
-	var HOME = "Home";
-	var HORIZONTAL_KEYS = /* @__PURE__ */ new Set([ARROW_LEFT, ARROW_RIGHT]);
-	var HORIZONTAL_KEYS_WITH_EXTRA_KEYS = /* @__PURE__ */ new Set([
-		ARROW_LEFT,
-		ARROW_RIGHT,
-		HOME,
-		"End"
-	]);
-	var VERTICAL_KEYS = /* @__PURE__ */ new Set([ARROW_UP, ARROW_DOWN]);
-	var VERTICAL_KEYS_WITH_EXTRA_KEYS = /* @__PURE__ */ new Set([
+	var COMPOSITE_KEYS = /* @__PURE__ */ new Set([
 		ARROW_UP,
 		ARROW_DOWN,
-		HOME,
+		ARROW_LEFT,
+		ARROW_RIGHT,
+		"Home",
 		"End"
 	]);
-	var ARROW_KEYS = /* @__PURE__ */ new Set([...HORIZONTAL_KEYS, ...VERTICAL_KEYS]);
-	var COMPOSITE_KEYS = /* @__PURE__ */ new Set([
-		...ARROW_KEYS,
-		HOME,
-		"End"
-	]);
-	var MODIFIER_KEYS = /* @__PURE__ */ new Set([
+	var MODIFIER_KEYS = [
 		"Shift",
 		"Control",
 		"Alt",
 		"Meta"
-	]);
+	];
 	function isInputElement(element) {
 		return isHTMLElement(element) && element.tagName === "INPUT";
 	}
@@ -18150,7 +18065,7 @@ var SniffyProfiler = (function(exports) {
 				else if (elementOffsetLeft - elementStyles.scrollMarginLeft < scrollContainer.scrollLeft + containerStyles.scrollPaddingLeft) targetX = elementOffsetLeft - elementStyles.scrollMarginLeft - containerStyles.scrollPaddingLeft;
 			}
 			if (direction === "rtl") {
-				if (elementOffsetLeft - elementStyles.scrollMarginRight < scrollContainer.scrollLeft + containerStyles.scrollPaddingLeft) targetX = elementOffsetLeft - elementStyles.scrollMarginLeft - containerStyles.scrollPaddingLeft;
+				if (elementOffsetLeft - elementStyles.scrollMarginLeft < scrollContainer.scrollLeft + containerStyles.scrollPaddingLeft) targetX = elementOffsetLeft - elementStyles.scrollMarginLeft - containerStyles.scrollPaddingLeft;
 				else if (elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight > scrollContainer.scrollLeft + scrollContainer.clientWidth - containerStyles.scrollPaddingRight) targetX = elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight - scrollContainer.clientWidth + containerStyles.scrollPaddingRight;
 			}
 		}
@@ -18190,19 +18105,19 @@ var SniffyProfiler = (function(exports) {
 			scrollPaddingLeft: parseFloat(styles.scrollPaddingLeft) || 0
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
-	var EMPTY_ARRAY = [];
+	// node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 	function useCompositeRoot(params) {
-		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation = false, disabledIndices, modifierKeys = EMPTY_ARRAY } = params;
+		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY } = params;
 		const [internalHighlightedIndex, internalSetHighlightedIndex] = import_react.useState(0);
 		const isGrid = grid != null;
 		const rootRef = import_react.useRef(null);
 		const mergedRef = useMergedRefs(rootRef, externalRef);
 		const elementsRef = import_react.useRef([]);
 		const hasSetDefaultIndexRef = import_react.useRef(false);
+		const highlightedElementRef = import_react.useRef(null);
 		const highlightedIndex = externalHighlightedIndex ?? internalHighlightedIndex;
 		const onHighlightedIndexChange = useStableCallback((index, shouldScrollIntoView = false) => {
+			highlightedElementRef.current = elementsRef.current[index] ?? null;
 			(externalSetHighlightedIndex ?? internalSetHighlightedIndex)(index);
 			if (shouldScrollIntoView) {
 				const newActiveItem = elementsRef.current[index];
@@ -18210,11 +18125,22 @@ var SniffyProfiler = (function(exports) {
 			}
 		});
 		const onMapChange = useStableCallback((map) => {
-			if (map.size === 0 || hasSetDefaultIndexRef.current) return;
+			var _map$get;
+			if (map.size === 0) return;
+			if (hasSetDefaultIndexRef.current) {
+				const elements = elementsRef.current;
+				const nextIndex = elements.indexOf(highlightedElementRef.current);
+				if (nextIndex === -1) {
+					const replacement = elements[highlightedIndex];
+					if (!replacement || isListIndexDisabled(elements, highlightedIndex, disabledIndices)) onHighlightedIndexChange(getFallbackIndex(elements, disabledIndices));
+					else highlightedElementRef.current = replacement;
+				} else if (nextIndex !== highlightedIndex) onHighlightedIndexChange(nextIndex);
+				return;
+			}
 			hasSetDefaultIndexRef.current = true;
 			const sortedElements = Array.from(map.keys());
 			const activeItem = sortedElements.find((compositeElement) => compositeElement === null || compositeElement === void 0 ? void 0 : compositeElement.hasAttribute("data-composite-item-active")) ?? null;
-			const activeIndex = activeItem ? sortedElements.indexOf(activeItem) : -1;
+			const activeIndex = activeItem ? ((_map$get = map.get(activeItem)) === null || _map$get === void 0 ? void 0 : _map$get.index) ?? -1 : -1;
 			if (activeIndex !== -1) onHighlightedIndexChange(activeIndex);
 			else if (isListIndexDisabled(sortedElements, highlightedIndex, disabledIndices)) {
 				const firstEnabledIndex = findNonDisabledListIndex(sortedElements, { disabledIndices });
@@ -18241,28 +18167,20 @@ var SniffyProfiler = (function(exports) {
 			return onLoop(event, prevIndex, nextIndex, elementsRef);
 		});
 		const onKeyDown = useStableCallback((event) => {
-			const RELEVANT_KEYS = enableHomeAndEndKeys ? COMPOSITE_KEYS : ARROW_KEYS;
-			if (!RELEVANT_KEYS.has(event.key)) return;
+			const isHomeOrEnd = event.key === "Home" || event.key === "End";
+			if (!COMPOSITE_KEYS.has(event.key) || !enableHomeAndEndKeys && isHomeOrEnd) return;
 			if (isModifierKeySet(event, modifierKeys)) return;
 			if (!rootRef.current) return;
 			const isRtl = direction === "rtl";
 			const horizontalForwardKey = isRtl ? ARROW_LEFT : ARROW_RIGHT;
-			const forwardKey = {
-				horizontal: horizontalForwardKey,
-				vertical: ARROW_DOWN,
-				both: horizontalForwardKey
-			}[orientation];
 			const horizontalBackwardKey = isRtl ? ARROW_RIGHT : ARROW_LEFT;
-			const backwardKey = {
-				horizontal: horizontalBackwardKey,
-				vertical: ARROW_UP,
-				both: horizontalBackwardKey
-			}[orientation];
+			const forwardKey = orientation === "vertical" ? ARROW_DOWN : horizontalForwardKey;
+			const backwardKey = orientation === "vertical" ? ARROW_UP : horizontalBackwardKey;
 			const target = getTarget(event.nativeEvent);
 			if (target != null && isNativeInput(target) && !isElementDisabled(target)) {
 				const selectionStart = target.selectionStart;
 				const selectionEnd = target.selectionEnd;
-				const textContent = target.value ?? "";
+				const textContent = target.value;
 				if (selectionStart == null || event.shiftKey || selectionStart !== selectionEnd) return;
 				if (event.key !== backwardKey && selectionStart < textContent.length) return;
 				if (event.key !== forwardKey && selectionStart > 0) return;
@@ -18282,39 +18200,28 @@ var SniffyProfiler = (function(exports) {
 				orientation,
 				rtl: isRtl
 			});
-			const forwardKeys = {
-				horizontal: [horizontalForwardKey],
-				vertical: [ARROW_DOWN],
-				both: [horizontalForwardKey, ARROW_DOWN]
-			}[orientation];
-			const backwardKeys = {
-				horizontal: [horizontalBackwardKey],
-				vertical: [ARROW_UP],
-				both: [horizontalBackwardKey, ARROW_UP]
-			}[orientation];
-			const preventedKeys = isGrid ? RELEVANT_KEYS : {
-				horizontal: enableHomeAndEndKeys ? HORIZONTAL_KEYS_WITH_EXTRA_KEYS : HORIZONTAL_KEYS,
-				vertical: enableHomeAndEndKeys ? VERTICAL_KEYS_WITH_EXTRA_KEYS : VERTICAL_KEYS,
-				both: RELEVANT_KEYS
-			}[orientation];
+			const isForwardKey = orientation !== "vertical" && event.key === horizontalForwardKey || orientation !== "horizontal" && event.key === "ArrowDown";
+			const isBackwardKey = orientation !== "vertical" && event.key === horizontalBackwardKey || orientation !== "horizontal" && event.key === "ArrowUp";
 			if (enableHomeAndEndKeys) {
 				if (event.key === "Home") nextIndex = minIndex;
 				else if (event.key === "End") nextIndex = maxIndex;
 			}
-			if (nextIndex === highlightedIndex && (forwardKeys.includes(event.key) || backwardKeys.includes(event.key))) if (loopFocus && nextIndex === maxIndex && forwardKeys.includes(event.key)) {
-				nextIndex = minIndex;
-				if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
-			} else if (loopFocus && nextIndex === minIndex && backwardKeys.includes(event.key)) {
-				nextIndex = maxIndex;
-				if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
-			} else nextIndex = findNonDisabledListIndex(elementsRef.current, {
-				startingIndex: nextIndex,
-				decrement: backwardKeys.includes(event.key),
-				disabledIndices
-			});
+			if (nextIndex === highlightedIndex && (isForwardKey || isBackwardKey)) {
+				if (loopFocus && nextIndex === maxIndex && isForwardKey) {
+					nextIndex = minIndex;
+					if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+				} else if (loopFocus && nextIndex === minIndex && isBackwardKey) {
+					nextIndex = maxIndex;
+					if (onLoop) nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+				} else nextIndex = findNonDisabledListIndex(elementsRef.current, {
+					startingIndex: nextIndex,
+					decrement: isBackwardKey,
+					disabledIndices
+				});
+			}
 			if (nextIndex !== highlightedIndex && !isIndexOutOfListBounds(elementsRef.current, nextIndex)) {
 				if (stopEventPropagation) event.stopPropagation();
-				if (preventedKeys.has(event.key)) event.preventDefault();
+				if (isGrid || isHomeOrEnd || isForwardKey || isBackwardKey) event.preventDefault();
 				onHighlightedIndexChange(nextIndex, true);
 				queueMicrotask(() => {
 					var _elementsRef$current$;
@@ -18329,42 +18236,43 @@ var SniffyProfiler = (function(exports) {
 					const element = rootRef.current;
 					const target = getTarget(event.nativeEvent);
 					if (!element || target == null || !isNativeInput(target)) return;
-					target.setSelectionRange(0, target.value.length ?? 0);
+					target.setSelectionRange(0, target.value.length);
 				},
 				onKeyDown
 			},
 			highlightedIndex,
 			onHighlightedIndexChange,
 			elementsRef,
-			disabledIndices,
 			onMapChange,
 			relayKeyboardEvent: onKeyDown
 		};
 	}
+	function getFallbackIndex(elements, disabledIndices) {
+		let fallbackIndex = -1;
+		for (let index = 0; index < elements.length; index += 1) {
+			const element = elements[index];
+			if (!element || isListIndexDisabled(elements, index, disabledIndices)) continue;
+			if (element.hasAttribute("data-composite-item-active")) return index;
+			if (fallbackIndex === -1) fallbackIndex = index;
+		}
+		return Math.max(fallbackIndex, 0);
+	}
 	function isModifierKeySet(event, ignoredModifierKeys) {
-		for (const key of MODIFIER_KEYS.values()) {
+		for (const key of MODIFIER_KEYS) {
 			if (ignoredModifierKeys.includes(key)) continue;
 			if (event.getModifierState(key)) return true;
 		}
 		return false;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
-	/**
-	* @internal
-	*/
+	// node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
 	var DirectionContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useDirection() {
 		const context = import_react.useContext(DirectionContext);
 		return (context === null || context === void 0 ? void 0 : context.direction) ?? "ltr";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
-	/**
-	* @internal
-	*/
+	// node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 	function CompositeRoot(componentProps) {
-		const { render, className, style, refs = EMPTY_ARRAY$1, props = EMPTY_ARRAY$1, state = EMPTY_OBJECT, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, refs = EMPTY_ARRAY, props = EMPTY_ARRAY, state = EMPTY_OBJECT, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
 		const { props: defaultProps, highlightedIndex, onHighlightedIndexChange, elementsRef, onMapChange: onMapChangeUnwrapped, relayKeyboardEvent } = useCompositeRoot({
 			grid,
 			loopFocus,
@@ -18412,8 +18320,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/list/TabsList.mjs
+	// node_modules/@base-ui/react/tabs/list/TabsList.mjs
 	/**
 	* Groups the individual tab buttons.
 	* Renders a `<div>` element.
@@ -18422,7 +18329,7 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var TabsList = /*#__PURE__*/ import_react.forwardRef(function TabsList(componentProps, forwardedRef) {
 		const { activateOnFocus = false, className, loopFocus = true, render, style, ...elementProps } = componentProps;
-		const { onValueChange, orientation, value, setTabMap, tabActivationDirection } = useTabsRootContext();
+		const { orientation, setTabMap, tabActivationDirection } = useTabsRootContext();
 		const [highlightedTabIndex, setHighlightedTabIndex] = import_react.useState(0);
 		const [tabsListElement, setTabsListElement] = import_react.useState(null);
 		const indicatorUpdateListenersRef = import_react.useRef(/* @__PURE__ */ new Set());
@@ -18461,9 +18368,6 @@ var SniffyProfiler = (function(exports) {
 				(_resizeObserverRef$cu2 = resizeObserverRef.current) === null || _resizeObserverRef$cu2 === void 0 || _resizeObserverRef$cu2.unobserve(element);
 			};
 		});
-		const onTabActivation = useStableCallback((newValue, eventDetails) => {
-			if (newValue !== value) onValueChange(newValue, eventDetails);
-		});
 		const state = {
 			orientation,
 			tabActivationDirection
@@ -18474,19 +18378,13 @@ var SniffyProfiler = (function(exports) {
 		};
 		const tabsListContextValue = import_react.useMemo(() => ({
 			activateOnFocus,
-			highlightedTabIndex,
 			registerIndicatorUpdateListener,
 			registerTabResizeObserverElement,
-			onTabActivation,
-			setHighlightedTabIndex,
 			tabsListElement
 		}), [
 			activateOnFocus,
-			highlightedTabIndex,
 			registerIndicatorUpdateListener,
 			registerTabResizeObserverElement,
-			onTabActivation,
-			setHighlightedTabIndex,
 			tabsListElement
 		]);
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TabsListContext.Provider, {
@@ -18505,12 +18403,11 @@ var SniffyProfiler = (function(exports) {
 				orientation,
 				onHighlightedIndexChange: setHighlightedTabIndex,
 				onMapChange: setTabMap,
-				disabledIndices: EMPTY_ARRAY$1
+				disabledIndices: EMPTY_ARRAY
 			})
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tabs/index.parts.mjs
+	// node_modules/@base-ui/react/tabs/index.parts.mjs
 	var index_parts_exports = /* @__PURE__ */ __exportAll({
 		Indicator: () => TabsIndicator,
 		List: () => TabsList,
@@ -18518,8 +18415,7 @@ var SniffyProfiler = (function(exports) {
 		Root: () => TabsRoot,
 		Tab: () => TabsTab
 	});
-	//#endregion
-	//#region node_modules/@base-ui/utils/fastHooks.mjs
+	// node_modules/@base-ui/utils/fastHooks.mjs
 	var hooks = [];
 	var currentInstance = void 0;
 	function getInstance() {
@@ -18528,6 +18424,40 @@ var SniffyProfiler = (function(exports) {
 	function register(hook) {
 		hooks.push(hook);
 	}
+	/**
+	* Wraps a component function to enable performance optimizations for internal hooks.
+	*
+	* **Performance Optimization:**
+	* Components wrapped with `fastComponent` have access to a shared "instance" context that enables
+	* specialized hook implementations to batch operations and reduce overhead. The wrapper creates a
+	* stable instance object that persists across renders, sets it as the current context, calls
+	* registered hooks before and after rendering, then clears the context. The primary benefit is
+	* with `useStore`, where multiple store subscriptions within the same component are collapsed into
+	* a single `useSyncExternalStore` subscription per store, significantly reducing re-render overhead.
+	* This optimization is only active on React 19+; on earlier versions `useStore` falls back to a
+	* separate subscription per call.
+	*
+	* **Requirements:**
+	* - The component function should follow standard React component patterns
+	* - `useStore` calls must keep a stable order and count across renders, as batched hooks are
+	*   matched by call index
+	* - Do not rely on the instance context outside of specialized hooks
+	*
+	* @param fn - The component function to wrap
+	* @returns A wrapped component with the same signature as the input function
+	*
+	* @example
+	* ```tsx
+	* // Wrapping a component to enable optimized useStore batching
+	* export const TooltipRoot = fastComponent(function TooltipRoot(props) {
+	*   // These useStore calls share a single subscription
+	*   const open = useStore(store, (state) => state.open);
+	*   const disabled = useStore(store, (state) => state.disabled);
+	*   const value = useStore(store, (state) => state.value);
+	*   // ...
+	* });
+	* ```
+	*/
 	function fastComponent(fn) {
 		const FastComponent = (props, forwardedRef) => {
 			const instance = useRefWithInit(createInstance).current;
@@ -18546,22 +18476,44 @@ var SniffyProfiler = (function(exports) {
 		FastComponent.displayName = fn.displayName || fn.name;
 		return FastComponent;
 	}
+	/**
+	* Wraps a component function with ref forwarding to enable performance optimizations for internal hooks.
+	*
+	* This is a convenience wrapper that combines `fastComponent` with `React.forwardRef`, enabling
+	* both performance optimizations and proper ref forwarding. See `fastComponent` for details on
+	* the performance benefits.
+	*
+	* @param fn - The component function that accepts props and a forwarded ref
+	* @returns A wrapped component with ref forwarding enabled
+	*
+	* @example
+	* ```tsx
+	* // Wrapping a component with ref forwarding and optimized hooks
+	* export const TooltipTrigger = fastComponentRef(function TooltipTrigger(
+	*   props,
+	*   forwardedRef
+	* ) {
+	*   const store = useContext(TooltipContext);
+	*   const open = useStore(store, (state) => state.open);
+	*   // ... component logic with ref
+	*   return <button ref={forwardedRef} {...props} />;
+	* });
+	* ```
+	*/
 	function fastComponentRef(fn) {
 		return /*#__PURE__*/ import_react.forwardRef(fastComponent(fn));
 	}
 	function createInstance() {
 		return { didInitialize: false };
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
+	// node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
 	var TooltipRootContext = /*#__PURE__*/ import_react.createContext(void 0);
 	function useTooltipRootContext(optional) {
 		const context = import_react.useContext(TooltipRootContext);
 		if (context === void 0 && !optional) throw new Error(formatErrorMessage(72));
 		return context;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
 	function resolveValue(value, pointerType) {
 		if (pointerType != null && !isMouseLikePointerType(pointerType)) return 0;
 		if (typeof value === "function") return value();
@@ -18582,8 +18534,7 @@ var SniffyProfiler = (function(exports) {
 	function isHoverOpenEvent(openEventType) {
 		return (openEventType === null || openEventType === void 0 ? void 0 : openEventType.includes("mouse")) && openEventType !== "mousedown";
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
 	var FloatingDelayGroupContext = /*#__PURE__*/ import_react.createContext({
 		hasProvider: false,
 		timeoutMs: 0,
@@ -18648,26 +18599,18 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/FloatingDelayGroup
 	* @internal
 	*/
-	function useDelayGroup(context, options = { open: false }) {
+	function useDelayGroup(store, options = { open: false }) {
 		const { open } = options;
-		const store = "rootStore" in context ? context.rootStore : context;
 		const floatingId = store.useState("floatingId");
 		const { currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, hasProvider, timeout } = import_react.useContext(FloatingDelayGroupContext);
 		const [isInstantPhase, setIsInstantPhase] = import_react.useState(false);
 		const openRef = import_react.useRef(open);
-		const isUnmountedRef = import_react.useRef(false);
 		useIsoLayoutEffect(() => {
 			openRef.current = open;
 		}, [open]);
 		useIsoLayoutEffect(() => {
-			return () => {
-				isUnmountedRef.current = true;
-			};
-		}, []);
-		useIsoLayoutEffect(() => {
 			function unset() {
 				var _currentContextRef$cu;
-				if (!isUnmountedRef.current) setIsInstantPhase(false);
 				(_currentContextRef$cu = currentContextRef.current) === null || _currentContextRef$cu === void 0 || _currentContextRef$cu.setIsInstantPhase(false);
 				currentIdRef.current = null;
 				currentContextRef.current = null;
@@ -18751,34 +18694,29 @@ var SniffyProfiler = (function(exports) {
 			timeout
 		]);
 		return import_react.useMemo(() => ({
+			activeIdRef: currentIdRef,
 			hasProvider,
 			delayRef,
 			isInstantPhase
 		}), [
+			currentIdRef,
 			hasProvider,
 			delayRef,
 			isInstantPhase
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
 	function createAttribute(name) {
 		return `data-base-ui-${name}`;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/internals/constants.mjs
+	// node_modules/@base-ui/react/internals/constants.mjs
 	var DISABLED_TRANSITIONS_STYLE = { style: { transition: "none" } };
-	var BASE_UI_SWIPE_IGNORE_ATTRIBUTE = "data-base-ui-swipe-ignore";
-	var LEGACY_SWIPE_IGNORE_ATTRIBUTE = "data-swipe-ignore";
-	`${BASE_UI_SWIPE_IGNORE_ATTRIBUTE}`;
-	`${LEGACY_SWIPE_IGNORE_ATTRIBUTE}`;
 	/**
 	* Used by regular popups that usually aren't scrollable and are allowed to
 	* freely flip to any axis of placement.
 	*/
 	var POPUP_COLLISION_AVOIDANCE = { fallbackAxisSide: "end" };
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
 	var PortalContext = /*#__PURE__*/ import_react.createContext(null);
 	var usePortalContext = () => import_react.useContext(PortalContext);
 	var attr = createAttribute("portal");
@@ -18802,7 +18740,6 @@ var SniffyProfiler = (function(exports) {
 				}
 				return;
 			}
-			if (uniqueId == null) return;
 			const resolvedContainer = (containerProp && (isNode(containerProp) ? containerProp : containerProp.current)) ?? parentPortalNode ?? document.body;
 			if (resolvedContainer == null) {
 				if (containerRef.current) {
@@ -18817,11 +18754,7 @@ var SniffyProfiler = (function(exports) {
 				setPortalNode(null);
 				setContainerElement(resolvedContainer);
 			}
-		}, [
-			containerProp,
-			parentPortalNode,
-			uniqueId
-		]);
+		}, [containerProp, parentPortalNode]);
 		const portalElement = useRenderElement("div", componentProps, {
 			ref: [ref, setPortalNodeRef],
 			props: [{
@@ -18829,13 +18762,14 @@ var SniffyProfiler = (function(exports) {
 				[attr]: ""
 			}, elementProps]
 		});
+		const portalSubtree = containerElement && portalElement ? /*#__PURE__*/ import_react_dom.createPortal(portalElement, containerElement) : null;
 		return {
-			portalNode,
-			portalSubtree: containerElement && portalElement ? /*#__PURE__*/ import_react_dom.createPortal(portalElement, containerElement) : null
+			node: portalNode,
+			nodeId: /*#__PURE__*/ import_react.isValidElement(portalElement) ? portalElement.props.id : void 0,
+			subtree: portalSubtree
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
+	// node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
 	function createEventEmitter() {
 		const map = /* @__PURE__ */ new Map();
 		return {
@@ -18853,8 +18787,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
 	var FloatingNodeContext = /*#__PURE__*/ import_react.createContext(null);
 	var FloatingTreeContext = /*#__PURE__*/ import_react.createContext(null);
 	var useFloatingParentNodeId = () => {
@@ -18868,8 +18801,7 @@ var SniffyProfiler = (function(exports) {
 		const contextTree = import_react.useContext(FloatingTreeContext);
 		return externalTree ?? contextTree;
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
 	function createVirtualElement(domElement, data) {
 		let offsetX = null;
 		let offsetY = null;
@@ -18887,24 +18819,17 @@ var SniffyProfiler = (function(exports) {
 				const isXAxis = data.axis === "x" || data.axis === "both";
 				const isYAxis = data.axis === "y" || data.axis === "both";
 				const canTrackCursorOnAutoUpdate = ["mouseenter", "mousemove"].includes(((_data$dataRef$current = data.dataRef.current.openEvent) === null || _data$dataRef$current === void 0 ? void 0 : _data$dataRef$current.type) || "") && data.pointerType !== "touch";
-				let width = domRect.width;
-				let height = domRect.height;
+				const width = data.axis === "y" ? domRect.width : 0;
+				const height = data.axis === "x" ? domRect.height : 0;
 				let x = domRect.x;
 				let y = domRect.y;
 				if (offsetX == null && data.x && isXAxis) offsetX = domRect.x - data.x;
 				if (offsetY == null && data.y && isYAxis) offsetY = domRect.y - data.y;
 				x -= offsetX || 0;
 				y -= offsetY || 0;
-				width = 0;
-				height = 0;
 				if (!isAutoUpdateEvent || canTrackCursorOnAutoUpdate) {
-					width = data.axis === "y" ? domRect.width : 0;
-					height = data.axis === "x" ? domRect.height : 0;
 					x = isXAxis && data.x != null ? data.x : x;
 					y = isYAxis && data.y != null ? data.y : y;
-				} else if (isAutoUpdateEvent && !canTrackCursorOnAutoUpdate) {
-					height = data.axis === "x" ? domRect.height : height;
-					width = data.axis === "y" ? domRect.width : width;
 				}
 				isAutoUpdateEvent = true;
 				return {
@@ -18928,9 +18853,8 @@ var SniffyProfiler = (function(exports) {
 	* such as the mouse position. By default, it follows the mouse cursor.
 	* @see https://floating-ui.com/docs/useClientPoint
 	*/
-	function useClientPoint(context, props = {}) {
+	function useClientPoint(store, props = {}) {
 		const { enabled = true, axis = "both" } = props;
-		const store = "rootStore" in context ? context.rootStore : context;
 		const open = store.useState("open");
 		const floating = store.useState("floatingElement");
 		const domReference = store.useState("domReferenceElement");
@@ -19017,8 +18941,7 @@ var SniffyProfiler = (function(exports) {
 			trigger: reference
 		} : {}, [enabled, reference]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
 	function alwaysFalse() {
 		return false;
 	}
@@ -19033,12 +18956,11 @@ var SniffyProfiler = (function(exports) {
 	* the user presses the `escape` key or outside of the floating element.
 	* @see https://floating-ui.com/docs/useDismiss
 	*/
-	function useDismiss(context, props = {}) {
+	function useDismiss(store, props = {}) {
 		const { enabled = true, escapeKey: escapeKey$1 = true, outsidePress: outsidePressProp = true, outsidePressEvent = "sloppy", referencePress = alwaysFalse, bubbles, externalTree } = props;
-		const store = "rootStore" in context ? context.rootStore : context;
 		const open = store.useState("open");
 		const floatingElement = store.useState("floatingElement");
-		const { dataRef } = store.context;
+		const { dataRef, events } = store.context;
 		const tree = useFloatingTree(externalTree);
 		const outsidePressFn = useStableCallback(typeof outsidePressProp === "function" ? outsidePressProp : () => false);
 		const outsidePress$1 = typeof outsidePressProp === "function" ? outsidePressFn : outsidePressProp;
@@ -19048,11 +18970,13 @@ var SniffyProfiler = (function(exports) {
 		const pressStartedInsideRef = import_react.useRef(false);
 		const pressStartPreventedRef = import_react.useRef(false);
 		const suppressNextOutsideClickRef = import_react.useRef(false);
+		const sawPressWhileOpenRef = import_react.useRef(false);
 		const isComposingRef = import_react.useRef(false);
 		const currentPointerTypeRef = import_react.useRef("");
 		const touchStateRef = import_react.useRef(null);
 		const cancelDismissOnEndTimeout = useTimeout();
 		const clearInsideReactTreeTimeout = useTimeout();
+		const compositionTimeout = useTimeout();
 		const clearInsideReactTree = useStableCallback(() => {
 			clearInsideReactTreeTimeout.clear();
 			dataRef.current.insideReactTree = false;
@@ -19074,9 +18998,10 @@ var SniffyProfiler = (function(exports) {
 		});
 		const closeOnEscapeKeyDown = useStableCallback((event) => {
 			if (!open || !enabled || !escapeKey$1 || event.key !== "Escape") return;
-			if (isComposingRef.current) return;
+			const native = isReactEvent(event) ? event.nativeEvent : event;
+			if (isComposingRef.current || native.isComposing) return;
 			if (!escapeKeyBubbles && hasBlockingChild("__escapeKeyBubbles")) return;
-			const eventDetails = createChangeEventDetails(escapeKey, isReactEvent(event) ? event.nativeEvent : event);
+			const eventDetails = createChangeEventDetails(escapeKey, native);
 			store.setOpen(false, eventDetails);
 			if (!eventDetails.isCanceled) event.preventDefault();
 			if (!escapeKeyBubbles && !eventDetails.isPropagationAllowed) event.stopPropagation();
@@ -19100,16 +19025,35 @@ var SniffyProfiler = (function(exports) {
 			if (pressStartedInsideRef.current) pressStartPreventedRef.current = true;
 		});
 		import_react.useEffect(() => {
-			if (!open || !enabled) return;
+			function handleOpenChange(details) {
+				if (!details.open) sawPressWhileOpenRef.current = false;
+			}
+			events.on("openchange", handleOpenChange);
+			return () => {
+				events.off("openchange", handleOpenChange);
+			};
+		}, [events]);
+		import_react.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
+		import_react.useEffect(() => {
+			if (!open || !enabled) {
+				if (!open) {
+					sawPressWhileOpenRef.current = false;
+					isComposingRef.current = false;
+					currentPointerTypeRef.current = "";
+					touchStateRef.current = null;
+				}
+				return clearInsideReactTree;
+			}
 			dataRef.current.__escapeKeyBubbles = escapeKeyBubbles;
 			dataRef.current.__outsidePressBubbles = outsidePressBubbles;
-			const compositionTimeout = new Timeout();
 			const preventedPressSuppressionTimeout = new Timeout();
+			const doc = ownerDocument(floatingElement);
 			function handleCompositionStart() {
 				compositionTimeout.clear();
 				isComposingRef.current = true;
 			}
 			function handleCompositionEnd() {
+				isComposingRef.current = true;
 				compositionTimeout.start(webkit ? 5 : 0, () => {
 					isComposingRef.current = false;
 				});
@@ -19185,10 +19129,13 @@ var SniffyProfiler = (function(exports) {
 					if (pressedVerticalScrollbar || pressedHorizontalScrollbar) return;
 				}
 				if (isEventWithinFloatingTree(event)) return;
-				if (getOutsidePressEvent() === "intentional" && suppressNextOutsideClickRef.current) {
-					preventedPressSuppressionTimeout.clear();
-					suppressNextOutsideClickRef.current = false;
-					return;
+				if (getOutsidePressEvent() === "intentional") {
+					if (event.detail !== 0 && !isVirtualClick(event) && !sawPressWhileOpenRef.current) return;
+					if (suppressNextOutsideClickRef.current) {
+						preventedPressSuppressionTimeout.clear();
+						suppressNextOutsideClickRef.current = false;
+						return;
+					}
 				}
 				if (typeof outsidePress$1 === "function" && !outsidePress$1(event)) return;
 				if (hasBlockingChild("__outsidePressBubbles")) return;
@@ -19232,7 +19179,10 @@ var SniffyProfiler = (function(exports) {
 			}
 			function closeOnPressOutsideCapture(event) {
 				cancelDismissOnEndTimeout.clear();
-				if (event.type === "pointerdown") currentPointerTypeRef.current = event.pointerType;
+				if (event.type === "pointerdown") {
+					if (event.button === 0) sawPressWhileOpenRef.current = true;
+					currentPointerTypeRef.current = event.pointerType;
+				}
 				if (event.type === "mousedown" && touchStateRef.current && !touchStateRef.current.dismissOnMouseDown) return;
 				addTargetEventListenerOnce(event, (targetEvent) => {
 					if (targetEvent.type === "pointerdown") handlePointerDown(targetEvent);
@@ -19240,6 +19190,7 @@ var SniffyProfiler = (function(exports) {
 				});
 			}
 			function handlePressEndCapture(event) {
+				if (event.type === "pointercancel") sawPressWhileOpenRef.current = false;
 				if (!pressStartedInsideRef.current) return;
 				const pressStartedInsideDefaultPrevented = pressStartPreventedRef.current;
 				resetPressStartState();
@@ -19284,11 +19235,18 @@ var SniffyProfiler = (function(exports) {
 			function handleTouchEndCapture(event) {
 				addTargetEventListenerOnce(event, handleTouchEnd);
 			}
-			const doc = ownerDocument(floatingElement);
-			const unsubscribe = mergeCleanups(escapeKey$1 && mergeCleanups(addEventListener(doc, "keydown", closeOnEscapeKeyDown), addEventListener(doc, "compositionstart", handleCompositionStart), addEventListener(doc, "compositionend", handleCompositionEnd)), outsidePressEnabled && mergeCleanups(addEventListener(doc, "click", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerdown", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerup", handlePressEndCapture, true), addEventListener(doc, "pointercancel", handlePressEndCapture, true), addEventListener(doc, "mousedown", closeOnPressOutsideCapture, true), addEventListener(doc, "mouseup", handlePressEndCapture, true), addEventListener(doc, "touchstart", handleTouchStartCapture, true), addEventListener(doc, "touchmove", handleTouchMoveCapture, true), addEventListener(doc, "touchend", handleTouchEndCapture, true)));
+			const unsubscribe = mergeCleanups(escapeKey$1 && mergeCleanups(addEventListener(doc, "keydown", closeOnEscapeKeyDown), addEventListener(doc, "compositionstart", handleCompositionStart), addEventListener(doc, "compositionend", handleCompositionEnd)), outsidePressEnabled && mergeCleanups(addEventListener(doc, "click", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerdown", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerup", handlePressEndCapture, true), addEventListener(doc, "pointercancel", handlePressEndCapture, true), addEventListener(doc, "mousedown", closeOnPressOutsideCapture, true), addEventListener(doc, "mouseup", handlePressEndCapture, true), addEventListener(doc, "touchstart", handleTouchStartCapture, {
+				capture: true,
+				passive: true
+			}), addEventListener(doc, "touchmove", handleTouchMoveCapture, {
+				capture: true,
+				passive: true
+			}), addEventListener(doc, "touchend", handleTouchEndCapture, {
+				capture: true,
+				passive: true
+			})));
 			return () => {
 				unsubscribe();
-				compositionTimeout.clear();
 				preventedPressSuppressionTimeout.clear();
 				resetPressStartState();
 				suppressNextOutsideClickRef.current = false;
@@ -19310,9 +19268,9 @@ var SniffyProfiler = (function(exports) {
 			isEventWithinOwnElements,
 			tree,
 			store,
-			cancelDismissOnEndTimeout
+			cancelDismissOnEndTimeout,
+			compositionTimeout
 		]);
-		import_react.useEffect(clearInsideReactTree, [outsidePress$1, clearInsideReactTree]);
 		const reference = import_react.useMemo(() => ({
 			onKeyDown: closeOnEscapeKeyDown,
 			onPointerDown: closeOnReferencePress,
@@ -19350,8 +19308,1944 @@ var SniffyProfiler = (function(exports) {
 			floating
 		]);
 	}
-	//#endregion
-	//#region node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
+	/**
+	* Narrowed to the store members this hook uses so consumers do not need to provide
+	* unrelated store capabilities.
+	*/
+	/**
+	* Keeps the provided FloatingRootStore in sync with the provided PopupStore.
+	*/
+	function useSyncedFloatingRootContext(options) {
+		const { popupStore, treatPopupAsFloatingElement = false, floatingRootContext: store, floatingId, nested, onOpenChange } = options;
+		const open = popupStore.useState("open");
+		const referenceElement = popupStore.useState("activeTriggerElement");
+		const floatingElement = popupStore.useState(treatPopupAsFloatingElement ? "popupElement" : "positionerElement");
+		const handleOpenChange = onOpenChange;
+		popupStore.useSyncedValue("floatingId", floatingId);
+		useIsoLayoutEffect(() => {
+			const valuesToSync = {
+				open,
+				floatingId,
+				referenceElement,
+				floatingElement
+			};
+			if (isElement(referenceElement)) valuesToSync.domReferenceElement = referenceElement;
+			if (store.state.positionReference === store.state.referenceElement) valuesToSync.positionReference = referenceElement;
+			store.update(valuesToSync);
+		}, [
+			open,
+			floatingId,
+			referenceElement,
+			floatingElement,
+			store
+		]);
+		store.context.onOpenChange = handleOpenChange;
+		store.context.nested = nested;
+		return store;
+	}
+	// node_modules/@base-ui/react/internals/useUnmountAfterClose.mjs
+	/**
+	* Keeps a popup mounted through its closing animation and unmounts it once the animation
+	* finishes, unless the close cycle opted out through `preventUnmountOnClose`.
+	* Store-agnostic: hosts sync `mounted` and `transitionStatus` wherever they need them.
+	*
+	* @returns `forceUnmount` unmounts the popup immediately. It is a no-op once the popup is already
+	*   unmounted, so calling it after the automatic unmount doesn't repeat the completion callback,
+	*   and a call while the popup is open only takes effect if a close commits in the same batch.
+	*/
+	function useUnmountAfterClose(parameters) {
+		const { open, ref, preventUnmountOnClose, setPreventUnmountOnClose: setPreventUnmountOnCloseParam, onUnmount, animateInitialOpen } = parameters;
+		const setPreventUnmountOnClose = useStableCallback(setPreventUnmountOnCloseParam);
+		const { mounted, setMounted, transitionStatus } = useTransitionStatus(open, false, false, animateInitialOpen);
+		const preventUnmountingOnClose = open ? false : preventUnmountOnClose;
+		useIsoLayoutEffect(() => {
+			if (open) setPreventUnmountOnClose(false);
+		}, [open, setPreventUnmountOnClose]);
+		const mountedRef = import_react.useRef(mounted);
+		const pendingUnmountRef = import_react.useRef(false);
+		const rerender = useForcedRerendering();
+		const unmount = () => {
+			mountedRef.current = false;
+			setMounted(false);
+			onUnmount();
+		};
+		useIsoLayoutEffect(() => {
+			mountedRef.current = mounted;
+			if (pendingUnmountRef.current) {
+				pendingUnmountRef.current = false;
+				if (!open && mounted) unmount();
+			}
+		});
+		const forceUnmount = useStableCallback(() => {
+			if (!mountedRef.current) return;
+			if (open) {
+				pendingUnmountRef.current = true;
+				rerender();
+				return;
+			}
+			unmount();
+		});
+		useOpenChangeComplete({
+			enabled: mounted && !open && !preventUnmountingOnClose,
+			open,
+			ref,
+			onComplete() {
+				if (!open) forceUnmount();
+			}
+		});
+		return {
+			mounted,
+			transitionStatus,
+			preventUnmountingOnClose,
+			forceUnmount
+		};
+	}
+	// node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
+	var FOCUSABLE_POPUP_PROPS = {
+		tabIndex: -1,
+		[FOCUSABLE_ATTRIBUTE]: ""
+	};
+	/**
+	* The subset of a popup handle that a Root needs to bind its store to. Both the real handle classes
+	* and any test double satisfy it.
+	*/
+	/**
+	* Creates and owns a popup store on behalf of a Root part. The store is created exactly once, with
+	* controlled props and root state synced separately after creation. Sets up the synced floating
+	* root context and returns the store.
+	*
+	* @param createStore Factory that builds the store. Called exactly once, receiving the floating id
+	* and whether the popup is nested inside another floating element, both resolved on the first render.
+	* @param treatPopupAsFloatingElement Whether the popup element is passed to Floating UI as the
+	* floating element instead of the default positioner.
+	*/
+	function usePopupRootStore(createStore, treatPopupAsFloatingElement = false) {
+		const floatingId = useId$1();
+		const nested = useFloatingParentNodeId() != null;
+		const store = useRefWithInit(() => createStore(floatingId, nested)).current;
+		useSyncedFloatingRootContext({
+			popupStore: store,
+			treatPopupAsFloatingElement,
+			floatingRootContext: store.state.floatingRootContext,
+			floatingId,
+			nested,
+			onOpenChange: store.setOpen
+		});
+		return store;
+	}
+	/**
+	* Attaches a Root's store to a handle for this component's committed lifetime. Popup Roots render
+	* it before their interactions and user children so its layout effect runs before descendant layout
+	* effects. This lets descendants call the handle during the Root's initial commit without attaching
+	* during render, which would leak suspended or abandoned stores. Store subscribers are notified by
+	* `attachStore` in this ordinary layout phase, where React permits synchronous updates.
+	*
+	* Popup Roots must render this component only when a handle is present so handle-less Roots avoid
+	* mounting an extra fiber and layout effect.
+	*/
+	function PopupHandleAttachment({ handle, store }) {
+		useIsoLayoutEffect(() => {
+			return handle.attachStore(store);
+		}, [handle, store]);
+		return null;
+	}
+	function syncTriggerCount(store) {
+		const triggerCount = store.context.triggerElements.size;
+		if (store.select("open") && store.state.triggerCount !== triggerCount) store.set("triggerCount", triggerCount);
+	}
+	/**
+	* Returns a stable callback ref that registers/unregisters the trigger element in the store.
+	*
+	* Stable so a downstream ref merger that retains the callback it was first given still reaches the
+	* trigger's current store. The registration is tracked as a `(store, id, element)` triple, so
+	* unregistering targets the store the element was actually registered in.
+	*
+	* Since the callback never changes, the caller must re-run it from a layout effect keyed on
+	* `[store, id]` to migrate an already-registered element. That effect is also what registers the
+	* element in the first place when `id` only resolves after the first commit (React 17's `useId`
+	* fallback), because the register call made while the id is still `undefined` does nothing.
+	*
+	* @param id Id of the trigger.
+	* @param store The Store instance where the trigger should be registered.
+	*/
+	function useTriggerRegistration(id, store) {
+		const registrationRef = import_react.useRef(null);
+		return useStableCallback((element) => {
+			const registration = registrationRef.current;
+			if (registration !== null) {
+				if (registration.element === element && registration.store === store && registration.id === id) return;
+				registrationRef.current = null;
+				const registeredStore = registration.store;
+				if (registeredStore.context.triggerElements.getById(registration.id) === registration.element) {
+					registeredStore.context.triggerElements.delete(registration.id);
+					syncTriggerCount(registeredStore);
+				}
+			}
+			if (element !== null && id !== void 0) {
+				registrationRef.current = {
+					store,
+					id,
+					element
+				};
+				store.context.triggerElements.add(id, element);
+				syncTriggerCount(store);
+			}
+		});
+	}
+	function createPopupOpenState(state, open, trigger, preventUnmountOnClose = false) {
+		let preventUnmountingOnClose = state.preventUnmountingOnClose;
+		if (open) preventUnmountingOnClose = false;
+		else if (preventUnmountOnClose) preventUnmountingOnClose = true;
+		const triggerId = (trigger === null || trigger === void 0 ? void 0 : trigger.id) ?? null;
+		let activeTriggerId = state.activeTriggerId;
+		let activeTriggerElement = state.activeTriggerElement;
+		if (triggerId || open) {
+			activeTriggerId = triggerId;
+			activeTriggerElement = trigger ?? null;
+		}
+		return {
+			open,
+			preventUnmountingOnClose,
+			activeTriggerId,
+			activeTriggerElement,
+			openedWithoutTrigger: open ? trigger == null : state.openedWithoutTrigger
+		};
+	}
+	function attachPreventUnmountOnClose(eventDetails) {
+		let preventUnmountOnClose = false;
+		eventDetails.preventUnmountOnClose = () => {
+			preventUnmountOnClose = true;
+		};
+		return () => preventUnmountOnClose;
+	}
+	/**
+	* Runs the shared open-change sequence for a popup store: notifies `onOpenChange`,
+	* honors cancellation, dispatches the floating root change, maps the reason to an
+	* `instantType`, and commits the state update (synchronously for hover so
+	* `getAnimations()` observes it). Stores supply their own differences via
+	* `extraState` (e.g. the last change reason) and `onBeforeDispatch` (e.g. updating
+	* inline-rect coordinates).
+	*/
+	function applyPopupOpenChange(store, nextOpen, eventDetails, options = {}) {
+		var _store$context$onOpen, _store$context, _options$onBeforeDisp;
+		const reason = eventDetails.reason;
+		const isHover = reason === triggerHover;
+		const isFocusOpen = nextOpen && reason === "trigger-focus";
+		const isDismissClose = !nextOpen && (reason === "trigger-press" || reason === "escape-key");
+		const shouldPreventUnmountOnClose = attachPreventUnmountOnClose(eventDetails);
+		(_store$context$onOpen = (_store$context = store.context).onOpenChange) === null || _store$context$onOpen === void 0 || _store$context$onOpen.call(_store$context, nextOpen, eventDetails);
+		if (eventDetails.isCanceled) return;
+		(_options$onBeforeDisp = options.onBeforeDispatch) === null || _options$onBeforeDisp === void 0 || _options$onBeforeDisp.call(options);
+		store.state.floatingRootContext.dispatchOpenChange(nextOpen, eventDetails);
+		const changeState = () => {
+			const popupOpenState = createPopupOpenState(store.state, nextOpen, eventDetails.trigger, shouldPreventUnmountOnClose());
+			const updatedState = {
+				...options.extraState,
+				...popupOpenState
+			};
+			if (isFocusOpen) updatedState.instantType = "focus";
+			else if (isDismissClose) updatedState.instantType = "dismiss";
+			else if (isHover) updatedState.instantType = void 0;
+			store.update(updatedState);
+		};
+		if (isHover) import_react_dom.flushSync(changeState);
+		else changeState();
+	}
+	/**
+	* Sets up trigger data forwarding to the store.
+	*
+	* @param triggerId Id of the trigger.
+	* @param triggerElementRef Ref for the trigger DOM element.
+	* @param store The Store instance managing the popup state.
+	* @param stateUpdates An object with state updates to apply when the trigger is active.
+	*/
+	function useTriggerDataForwarding(triggerId, triggerElementRef, store, stateUpdates) {
+		const isMountedByThisTrigger = store.useState("isMountedByTrigger", triggerId);
+		const baseRegisterTrigger = useTriggerRegistration(triggerId, store);
+		const applyTriggerData = useStableCallback((element) => {
+			const open = store.select("open");
+			const activeTriggerId = store.select("activeTriggerId");
+			if (activeTriggerId === triggerId) {
+				const changes = {
+					activeTriggerElement: element,
+					...open ? stateUpdates : null
+				};
+				store.update(changes);
+				return;
+			}
+			if (activeTriggerId == null && open && !store.state.openedWithoutTrigger) {
+				const changes = {
+					activeTriggerId: triggerId ?? null,
+					activeTriggerElement: element,
+					...stateUpdates
+				};
+				store.update(changes);
+			}
+		});
+		const registerTrigger = useStableCallback((element) => {
+			baseRegisterTrigger(element);
+			if (element) applyTriggerData(element);
+		});
+		useIsoLayoutEffect(() => {
+			registerTrigger(triggerElementRef.current);
+			return () => registerTrigger(null);
+		}, [
+			registerTrigger,
+			triggerElementRef,
+			store,
+			triggerId
+		]);
+		useIsoLayoutEffect(() => {
+			if (isMountedByThisTrigger) {
+				const changes = {
+					activeTriggerElement: triggerElementRef.current,
+					...stateUpdates
+				};
+				store.update(changes);
+			}
+		}, [
+			isMountedByThisTrigger,
+			store,
+			triggerElementRef,
+			...Object.values(stateUpdates)
+		]);
+		return {
+			registerTrigger,
+			isMountedByThisTrigger
+		};
+	}
+	/**
+	* Keeps trigger registration state synchronized while the popup is open.
+	*
+	* When a popup opens without an explicit trigger id and exactly one trigger is registered, that
+	* trigger is claimed as the active trigger, unless the open request deliberately carried no trigger
+	* (`openedWithoutTrigger`). When the active trigger id is still registered but its
+	* element changed, the active element is refreshed. When the active trigger id is missing from the
+	* registry but the same element is still registered under a different id (e.g. the rendered trigger
+	* carries its own DOM `id` that differs from Base UI's internal trigger id), the active id is
+	* reassociated to the registered id instead of being treated as lost. When the active trigger
+	* unregisters, the default path preserves existing ownership so non-closing popup families do not
+	* silently claim a different trigger while staying open.
+	*
+	* If `closeOnActiveTriggerUnmount` is enabled, unregistering a previously resolved active trigger
+	* requests a close after a microtask so a same-tick replacement trigger with the same id can
+	* register first. An active trigger id that has not matched a registered trigger yet is treated as
+	* pending and does not request a close.
+	*
+	* This should be called on the Root part.
+	*
+	* @param store The Store instance managing the popup state.
+	* @param options Options for active trigger unmount behavior.
+	*/
+	function useImplicitActiveTrigger(store, options = {}) {
+		const { closeOnActiveTriggerUnmount = false } = options;
+		const resolvedActiveTriggerIdRef = import_react.useRef(null);
+		const open = store.useState("open");
+		useIsoLayoutEffect(() => {
+			if (!open) {
+				resolvedActiveTriggerIdRef.current = null;
+				if (store.state.triggerCount !== 0) store.set("triggerCount", 0);
+				if (store.state.openedWithoutTrigger) store.set("openedWithoutTrigger", false);
+				return;
+			}
+			const triggerCount = store.context.triggerElements.size;
+			const stateUpdates = {};
+			if (store.state.triggerCount !== triggerCount) stateUpdates.triggerCount = triggerCount;
+			const currentActiveTriggerId = store.select("activeTriggerId");
+			let lostActiveTriggerId = null;
+			if (currentActiveTriggerId) {
+				const activeTriggerElement = store.context.triggerElements.getById(currentActiveTriggerId);
+				if (!activeTriggerElement) {
+					for (const [triggerId, triggerElement] of store.context.triggerElements.entries()) if (triggerElement === store.state.activeTriggerElement) {
+						stateUpdates.activeTriggerId = triggerId;
+						stateUpdates.activeTriggerElement = triggerElement;
+						resolvedActiveTriggerIdRef.current = triggerId;
+						break;
+					}
+					if (stateUpdates.activeTriggerId === void 0) {
+						if (resolvedActiveTriggerIdRef.current === currentActiveTriggerId) lostActiveTriggerId = currentActiveTriggerId;
+						else resolvedActiveTriggerIdRef.current = null;
+					}
+				} else {
+					resolvedActiveTriggerIdRef.current = currentActiveTriggerId;
+					if (activeTriggerElement !== store.state.activeTriggerElement) stateUpdates.activeTriggerElement = activeTriggerElement;
+				}
+			} else resolvedActiveTriggerIdRef.current = null;
+			if (!lostActiveTriggerId && !currentActiveTriggerId && !store.state.openedWithoutTrigger && triggerCount === 1) {
+				const iteratorResult = store.context.triggerElements.entries().next();
+				if (!iteratorResult.done) {
+					const [implicitTriggerId, implicitTriggerElement] = iteratorResult.value;
+					stateUpdates.activeTriggerId = implicitTriggerId;
+					stateUpdates.activeTriggerElement = implicitTriggerElement;
+					resolvedActiveTriggerIdRef.current = implicitTriggerId;
+				}
+			}
+			if (stateUpdates.triggerCount !== void 0 || stateUpdates.activeTriggerId !== void 0 || stateUpdates.activeTriggerElement !== void 0) store.update(stateUpdates);
+			if (lostActiveTriggerId) {
+				if (closeOnActiveTriggerUnmount) queueMicrotask(() => {
+					if (store.select("open") && store.select("activeTriggerId") === lostActiveTriggerId && !store.context.triggerElements.getById(lostActiveTriggerId)) {
+						const eventDetails = createChangeEventDetails(none);
+						store.setOpen(false, eventDetails);
+						if (!eventDetails.isCanceled) store.update({
+							activeTriggerId: null,
+							activeTriggerElement: null
+						});
+					}
+				});
+			}
+		}, [
+			open,
+			store,
+			store.useState("triggerCount"),
+			store.useState("activeTriggerId"),
+			store.useState("activeTriggerElement"),
+			closeOnActiveTriggerUnmount
+		]);
+	}
+	/**
+	* Manages the mounted state of the popup.
+	* Sets up the transition status listeners and handles unmounting when needed.
+	* Updates the `mounted`, `transitionStatus`, and `preventUnmountingOnClose` states in the store.
+	*
+	* @param open Whether the popup is open.
+	* @param store The Store instance managing the popup state.
+	* @param onUnmount Optional callback to be called when the popup is unmounted.
+	* @param animateInitialOpen Whether a popup that mounts already open should still play its enter
+	*   transition. Defaults to `false`, so content that was open on the first render (a `defaultOpen`
+	*   popup on page load, SSR'd markup) appears without animating. Opt in for popups whose subtree
+	*   only mounts in response to something the user did, such as a submenu inside a menu popup.
+	*
+	* @returns A function to forcibly unmount the popup. It is a no-op once the popup is already
+	*   unmounted, so calling it after the automatic unmount doesn't repeat the completion callback.
+	*/
+	function useOpenStateTransitions(open, store, onUnmount, animateInitialOpen) {
+		const { mounted, transitionStatus, forceUnmount } = useUnmountAfterClose({
+			open,
+			ref: store.context.popupRef,
+			preventUnmountOnClose: store.useState("preventUnmountingOnClose"),
+			setPreventUnmountOnClose: (preventUnmountOnClose) => store.set("preventUnmountingOnClose", preventUnmountOnClose),
+			animateInitialOpen,
+			onUnmount() {
+				var _store$context$onOpen2, _store$context2;
+				store.update({
+					activeTriggerId: null,
+					activeTriggerElement: null,
+					mounted: false,
+					preventUnmountingOnClose: false
+				});
+				onUnmount === null || onUnmount === void 0 || onUnmount();
+				(_store$context$onOpen2 = (_store$context2 = store.context).onOpenChangeComplete) === null || _store$context$onOpen2 === void 0 || _store$context$onOpen2.call(_store$context2, false);
+			}
+		});
+		useRefWithInit(() => {
+			store.set("mounted", mounted);
+			return null;
+		});
+		store.useSyncedValues({
+			mounted,
+			transitionStatus
+		});
+		return {
+			forceUnmount,
+			transitionStatus
+		};
+	}
+	function usePopupInteractionProps(store, statePart) {
+		store.useSyncedValues(statePart);
+		useIsoLayoutEffect(() => () => {
+			store.update({
+				activeTriggerProps: EMPTY_OBJECT,
+				inactiveTriggerProps: EMPTY_OBJECT,
+				popupProps: EMPTY_OBJECT
+			});
+		}, [store]);
+	}
+	// node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
+	/**
+	* Data structure to keep track of popup trigger elements by their IDs.
+	*
+	* Element lookups iterate the id map rather than maintaining a parallel Set. Registration is O(1),
+	* while `hasElement` and `hasMatchingElement` are linear in the number of triggers.
+	*/
+	var PopupTriggerMap = class {
+		constructor() {
+			_defineProperty(this, "idMap", /* @__PURE__ */ new Map());
+		}
+		/**
+		* Adds a trigger element with the given ID.
+		*
+		* Note: The provided element is assumed to not be registered under multiple IDs.
+		*/
+		add(id, element) {
+			this.idMap.set(id, element);
+		}
+		/**
+		* Removes the trigger element with the given ID.
+		*/
+		delete(id) {
+			this.idMap.delete(id);
+		}
+		/**
+		* Whether the given element is registered as a trigger.
+		*/
+		hasElement(element) {
+			for (const registered of this.idMap.values()) if (registered === element) return true;
+			return false;
+		}
+		/**
+		* Whether there is a registered trigger element matching the given predicate.
+		*/
+		hasMatchingElement(predicate) {
+			for (const element of this.idMap.values()) if (predicate(element)) return true;
+			return false;
+		}
+		/**
+		* Returns the trigger element associated with the given ID, or undefined if no such element exists.
+		*/
+		getById(id) {
+			return this.idMap.get(id);
+		}
+		/**
+		* Returns an iterable of all registered trigger entries, where each entry is a tuple of [id, element].
+		*/
+		entries() {
+			return this.idMap.entries();
+		}
+		/**
+		* Returns an iterable of all registered trigger elements.
+		*/
+		elements() {
+			return this.idMap.values();
+		}
+		/**
+		* Returns the number of registered trigger elements.
+		*/
+		get size() {
+			return this.idMap.size;
+		}
+	};
+	// node_modules/@base-ui/utils/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
+	/**
+	* @license React
+	* use-sync-external-store-shim/with-selector.production.js
+	*
+	* Copyright (c) Meta Platforms, Inc. and affiliates.
+	*
+	* This source code is licensed under the MIT license found in the
+	* LICENSE file in the root directory of this source tree.
+	*/
+	var require_with_selector_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var React = require_react();
+		var shim = require_shim$1();
+		function is(x, y) {
+			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+		}
+		var objectIs = "function" === typeof Object.is ? Object.is : is;
+		var useSyncExternalStore = shim.useSyncExternalStore;
+		var useRef = React.useRef;
+		var useEffect = React.useEffect;
+		var useMemo = React.useMemo;
+		var useDebugValue = React.useDebugValue;
+		exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
+			var instRef = useRef(null);
+			if (null === instRef.current) {
+				var inst = {
+					hasValue: !1,
+					value: null
+				};
+				instRef.current = inst;
+			} else inst = instRef.current;
+			instRef = useMemo(function() {
+				function memoizedSelector(nextSnapshot) {
+					if (!hasMemo) {
+						hasMemo = !0;
+						memoizedSnapshot = nextSnapshot;
+						nextSnapshot = selector(nextSnapshot);
+						if (void 0 !== isEqual && inst.hasValue) {
+							var currentSelection = inst.value;
+							if (isEqual(currentSelection, nextSnapshot)) return memoizedSelection = currentSelection;
+						}
+						return memoizedSelection = nextSnapshot;
+					}
+					currentSelection = memoizedSelection;
+					if (objectIs(memoizedSnapshot, nextSnapshot)) return currentSelection;
+					var nextSelection = selector(nextSnapshot);
+					if (void 0 !== isEqual && isEqual(currentSelection, nextSelection)) return memoizedSnapshot = nextSnapshot, currentSelection;
+					memoizedSnapshot = nextSnapshot;
+					return memoizedSelection = nextSelection;
+				}
+				var hasMemo = !1, memoizedSnapshot, memoizedSelection, maybeGetServerSnapshot = void 0 === getServerSnapshot ? null : getServerSnapshot;
+				return [function() {
+					return memoizedSelector(getSnapshot());
+				}, null === maybeGetServerSnapshot ? void 0 : function() {
+					return memoizedSelector(maybeGetServerSnapshot());
+				}];
+			}, [
+				getSnapshot,
+				getServerSnapshot,
+				selector,
+				isEqual
+			]);
+			var value = useSyncExternalStore(subscribe, instRef[0], instRef[1]);
+			useEffect(function() {
+				inst.hasValue = !0;
+				inst.value = value;
+			}, [value]);
+			useDebugValue(value);
+			return value;
+		};
+	}));
+	// node_modules/@base-ui/utils/store/useStore.mjs
+	var import_with_selector = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = require_with_selector_production();
+	})))();
+	var useStoreImplementation = isReactVersionAtLeast(19) ? useStoreFast : useStoreLegacy;
+	function useStore(store, selector, a1, a2, a3) {
+		return useStoreImplementation(store, selector, a1, a2, a3);
+	}
+	function useStoreR19(store, selector, a1, a2, a3) {
+		const getSelection = import_react.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
+			store,
+			selector,
+			a1,
+			a2,
+			a3
+		]);
+		return (0, import_shim$1.useSyncExternalStore)(store.subscribe, getSelection, getSelection);
+	}
+	register({
+		before(instance) {
+			instance.syncIndex = 0;
+			if (!instance.didInitialize) {
+				instance.syncTick = 1;
+				instance.syncHooks = [];
+				instance.didChangeStore = true;
+				instance.getSnapshot = () => {
+					let didChange = false;
+					for (let i = 0; i < instance.syncHooks.length; i += 1) {
+						const hook = instance.syncHooks[i];
+						const value = hook.selector(hook.store.state, hook.a1, hook.a2, hook.a3);
+						if (!Object.is(hook.value, value)) {
+							didChange = true;
+							hook.value = value;
+						}
+					}
+					if (didChange) instance.syncTick += 1;
+					return instance.syncTick;
+				};
+			}
+		},
+		after(instance) {
+			if (instance.syncHooks.length > 0) {
+				if (instance.didChangeStore) {
+					instance.didChangeStore = false;
+					instance.subscribe = (onStoreChange) => {
+						const stores = /* @__PURE__ */ new Set();
+						for (const hook of instance.syncHooks) stores.add(hook.store);
+						const unsubscribes = [];
+						for (const store of stores) unsubscribes.push(store.subscribe(onStoreChange));
+						return () => {
+							for (const unsubscribe of unsubscribes) unsubscribe();
+						};
+					};
+				}
+				(0, import_shim$1.useSyncExternalStore)(instance.subscribe, instance.getSnapshot, instance.getSnapshot);
+			}
+		}
+	});
+	function useStoreFast(store, selector, a1, a2, a3) {
+		const instance = getInstance();
+		if (!instance) return useStoreR19(store, selector, a1, a2, a3);
+		const index = instance.syncIndex;
+		instance.syncIndex += 1;
+		let hook;
+		if (!instance.didInitialize) {
+			hook = {
+				store,
+				selector,
+				a1,
+				a2,
+				a3,
+				value: selector(store.getSnapshot(), a1, a2, a3)
+			};
+			instance.syncHooks.push(hook);
+		} else {
+			hook = instance.syncHooks[index];
+			if (hook.store !== store || hook.selector !== selector || !Object.is(hook.a1, a1) || !Object.is(hook.a2, a2) || !Object.is(hook.a3, a3)) {
+				if (hook.store !== store) instance.didChangeStore = true;
+				hook.store = store;
+				hook.selector = selector;
+				hook.a1 = a1;
+				hook.a2 = a2;
+				hook.a3 = a3;
+				hook.value = selector(store.getSnapshot(), a1, a2, a3);
+			}
+		}
+		return hook.value;
+	}
+	function useStoreLegacy(store, selector, a1, a2, a3) {
+		return (0, import_with_selector.useSyncExternalStoreWithSelector)(store.subscribe, store.getSnapshot, store.getSnapshot, (state) => selector(state, a1, a2, a3));
+	}
+	// node_modules/@base-ui/utils/store/Store.mjs
+	/**
+	* A data store implementation that allows subscribing to state changes and updating the state.
+	* It uses an observer pattern to notify subscribers when the state changes.
+	*/
+	var Store = class {
+		/**
+		* Creates a store with the given initial state, constructing the class it is called on.
+		* Calling it on a generic base class (e.g. `ReactStore.create(...)`) constructs that
+		* class but degrades the inferred instance type to `Store`; use `new` there instead.
+		*/
+		static create(state) {
+			return new this(state);
+		}
+		/**
+		* The current state of the store.
+		* This property is updated immediately when the state changes as a result of calling {@link setState}, {@link update}, or {@link set}.
+		* To subscribe to state changes, use the {@link useState} method. The value returned by {@link useState} is updated after the component renders (similarly to React's useState).
+		* The values can be used directly (to avoid subscribing to the store) in effects or event handlers.
+		*
+		* Do not modify properties in state directly. Instead, use the provided methods to ensure proper state management and listener notification.
+		*/
+		constructor(state) {
+			_defineProperty(
+				this,
+				/**
+				* Registers a listener that will be called whenever the store's state changes.
+				*
+				* @param fn The listener function to be called on state changes.
+				* @returns A function to unsubscribe the listener.
+				*/
+				"subscribe",
+				(fn) => {
+					this.listeners.add(fn);
+					return () => {
+						this.listeners.delete(fn);
+					};
+				}
+			);
+			_defineProperty(
+				this,
+				/**
+				* Returns the current state of the store.
+				*/
+				"getSnapshot",
+				() => {
+					return this.state;
+				}
+			);
+			this.state = state;
+			this.listeners = /* @__PURE__ */ new Set();
+			this.updateTick = 0;
+		}
+		/**
+		* Updates the entire store's state and notifies all registered listeners.
+		*
+		* @param newState The new state to set for the store.
+		*/
+		setState(newState) {
+			if (this.state === newState) return;
+			this.state = newState;
+			this.updateTick += 1;
+			const currentTick = this.updateTick;
+			for (const listener of this.listeners) {
+				if (currentTick !== this.updateTick) return;
+				listener(newState);
+			}
+		}
+		/**
+		* Merges the provided changes into the current state and notifies listeners if there are changes.
+		* Each value must match its state key. Pass an exact known subset rather than a broad
+		* `Partial<State>`, which may contain `undefined` for required state fields.
+		*
+		* @param changes An object containing the changes to apply to the current state.
+		*/
+		update(changes) {
+			for (const key in changes) if (!Object.is(this.state[key], changes[key])) {
+				this.setState({
+					...this.state,
+					...changes
+				});
+				return;
+			}
+		}
+		/**
+		* Sets a specific key in the store's state to a new value and notifies listeners if the value has changed.
+		*
+		* @param key The key in the store's state to update.
+		* @param value The new value to set for the specified key.
+		*/
+		set(key, value) {
+			if (!Object.is(this.state[key], value)) this.setState({
+				...this.state,
+				[key]: value
+			});
+		}
+		/**
+		* Gives the state a new reference and updates all registered listeners.
+		*/
+		notifyAll() {
+			const newState = { ...this.state };
+			this.setState(newState);
+		}
+		use(selector, a1, a2, a3) {
+			return useStore(this, selector, a1, a2, a3);
+		}
+	};
+	// node_modules/@base-ui/utils/store/ReactStore.mjs
+	/**
+	* A Store that supports controlled state keys, non-reactive values and provides utility methods for React.
+	*/
+	var ReactStore = class extends Store {
+		/**
+		* Creates a new ReactStore instance.
+		*
+		* @param state Initial state of the store.
+		* @param context Non-reactive context values.
+		* @param selectors Optional selectors for use with `useState`.
+		*/
+		constructor(state, context = {}, selectors) {
+			super(state);
+			this.context = context;
+			this.selectors = selectors;
+		}
+		/**
+		* Non-reactive values such as refs, callbacks, etc.
+		*/
+		/**
+		* Synchronizes a single external value into the store.
+		*
+		* Note that the while the value in `state` is updated immediately, the value returned
+		* by `useState` is updated before the next render (similarly to React's `useState`).
+		*/
+		useSyncedValue(key, value) {
+			import_react.useDebugValue(key);
+			const store = this;
+			useIsoLayoutEffect(() => {
+				if (store.state[key] !== value) store.set(key, value);
+			}, [
+				store,
+				key,
+				value
+			]);
+		}
+		/**
+		* Synchronizes a single external value into the store and
+		* cleans it up (sets to `undefined`) on unmount.
+		*
+		* Note that the while the value in `state` is updated immediately, the value returned
+		* by `useState` is updated before the next render (similarly to React's `useState`).
+		*/
+		useSyncedValueWithCleanup(key, value) {
+			const store = this;
+			useIsoLayoutEffect(() => {
+				if (store.state[key] !== value) store.set(key, value);
+				return () => {
+					store.set(key, void 0);
+				};
+			}, [
+				store,
+				key,
+				value
+			]);
+		}
+		/**
+		* Synchronizes multiple external values into the store.
+		* Each value must match its state key. Pass an exact known subset rather than a broad
+		* `Partial<State>`, which may contain `undefined` for required state fields.
+		*
+		* Note that the while the values in `state` are updated immediately, the values returned
+		* by `useState` are updated before the next render (similarly to React's `useState`).
+		*
+		* @param statePart An exact subset of state fields to synchronize. Unknown keys are not accepted.
+		*/
+		useSyncedValues(statePart) {
+			const store = this;
+			useIsoLayoutEffect(() => {
+				store.update(statePart);
+			}, [store, ...Object.values(statePart)]);
+		}
+		/**
+		* Registers a controllable prop pair (`controlled`, `defaultValue`) for a specific key. If `controlled`
+		* is non-undefined, the store's state at `key` is updated to match `controlled`.
+		*/
+		useControlledProp(key, controlled) {
+			import_react.useDebugValue(key);
+			const store = this;
+			const isControlled = controlled !== void 0;
+			useIsoLayoutEffect(() => {
+				if (isControlled && !Object.is(store.state[key], controlled)) store.setState({
+					...store.state,
+					[key]: controlled
+				});
+			}, [
+				store,
+				key,
+				controlled,
+				isControlled
+			]);
+		}
+		/** Gets the current value from the store using a selector with the provided key.
+		*
+		* @param key Key of the selector to use.
+		*/
+		select(key, a1, a2, a3) {
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
+		}
+		/**
+		* Returns a value from the store's state using a selector function.
+		* Used to subscribe to specific parts of the state.
+		* This methods causes a rerender whenever the selected state changes.
+		*
+		* @param key Key of the selector to use.
+		*/
+		useState(key, a1, a2, a3) {
+			import_react.useDebugValue(key);
+			return useStore(this, this.selectors[key], a1, a2, a3);
+		}
+		/**
+		* Wraps a function with `useStableCallback` to ensure it has a stable reference
+		* and assigns it to the context.
+		*
+		* @param key Key of the event callback. Must be a function in the context.
+		* @param fn Function to assign.
+		*/
+		useContextCallback(key, fn) {
+			import_react.useDebugValue(key);
+			const stableFunction = useStableCallback(fn ?? NOOP);
+			this.context[key] = stableFunction;
+		}
+		/**
+		* Returns a stable setter function for a specific key in the store's state.
+		* It's commonly used to pass as a ref callback to React elements.
+		*
+		* @param key Key of the state to set.
+		*/
+		useStateSetter(key) {
+			const ref = import_react.useRef(void 0);
+			if (ref.current === void 0) ref.current = (value) => {
+				this.set(key, value);
+			};
+			return ref.current;
+		}
+		/**
+		* Observes changes derived from the store's selectors and calls the listener when the selected value changes.
+		*
+		* @param key Key of the selector to observe.
+		* @param listener Listener function called when the selector result changes.
+		*/
+		observe(selector, listener) {
+			let selectFn;
+			if (typeof selector === "function") selectFn = selector;
+			else selectFn = this.selectors[selector];
+			let prevValue = selectFn(this.state);
+			listener(prevValue, prevValue, this);
+			return this.subscribe((nextState) => {
+				const nextValue = selectFn(nextState);
+				if (!Object.is(prevValue, nextValue)) {
+					const oldValue = prevValue;
+					prevValue = nextValue;
+					listener(nextValue, oldValue, this);
+				}
+			});
+		}
+	};
+	// node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
+	var selectors$1 = {
+		open: (state) => state.open,
+		transitionStatus: (state) => state.transitionStatus,
+		domReferenceElement: (state) => state.domReferenceElement,
+		referenceElement: (state) => state.positionReference ?? state.referenceElement,
+		floatingElement: (state) => state.floatingElement,
+		floatingId: (state) => state.floatingId
+	};
+	var FloatingRootStore = class extends ReactStore {
+		constructor(options) {
+			const { syncOnly, nested, onOpenChange, triggerElements, ...initialState } = options;
+			super({
+				...initialState,
+				positionReference: initialState.referenceElement,
+				domReferenceElement: initialState.referenceElement
+			}, {
+				onOpenChange,
+				dataRef: { current: {} },
+				events: createEventEmitter(),
+				nested,
+				triggerElements
+			}, selectors$1);
+			_defineProperty(
+				this,
+				/**
+				* Syncs the event used by hover logic to distinguish hover-open from click-like interaction.
+				*/
+				"syncOpenEvent",
+				(newOpen, event) => {
+					if (!newOpen || !this.state.open || event != null && isClickLikeEvent(event)) this.context.dataRef.current.openEvent = newOpen ? event : void 0;
+				}
+			);
+			_defineProperty(
+				this,
+				/**
+				* Runs the root-owned side effects for an open state change.
+				*/
+				"dispatchOpenChange",
+				(newOpen, eventDetails) => {
+					this.syncOpenEvent(newOpen, eventDetails.event);
+					const details = {
+						open: newOpen,
+						reason: eventDetails.reason,
+						nativeEvent: eventDetails.event,
+						nested: this.context.nested,
+						triggerElement: eventDetails.trigger
+					};
+					this.context.events.emit("openchange", details);
+				}
+			);
+			_defineProperty(
+				this,
+				/**
+				* Emits the `openchange` event through the internal event emitter and calls the `onOpenChange` handler with the provided arguments.
+				*
+				* @param newOpen The new open state.
+				* @param eventDetails Details about the event that triggered the open state change.
+				*/
+				"setOpen",
+				(newOpen, eventDetails) => {
+					var _this$context$onOpenC2, _this$context2;
+					if (this.syncOnly) {
+						var _this$context$onOpenC, _this$context;
+						(_this$context$onOpenC = (_this$context = this.context).onOpenChange) === null || _this$context$onOpenC === void 0 || _this$context$onOpenC.call(_this$context, newOpen, eventDetails);
+						return;
+					}
+					this.dispatchOpenChange(newOpen, eventDetails);
+					(_this$context$onOpenC2 = (_this$context2 = this.context).onOpenChange) === null || _this$context$onOpenC2 === void 0 || _this$context$onOpenC2.call(_this$context2, newOpen, eventDetails);
+				}
+			);
+			this.syncOnly = syncOnly;
+		}
+	};
+	// node_modules/@base-ui/react/utils/popups/store.mjs
+	/**
+	* State common to all popup stores.
+	*/
+	function createInitialPopupStoreState(triggerElements, floatingId, nested = false) {
+		return {
+			open: false,
+			openProp: void 0,
+			mounted: false,
+			transitionStatus: void 0,
+			floatingRootContext: new FloatingRootStore({
+				open: false,
+				transitionStatus: void 0,
+				floatingElement: null,
+				referenceElement: null,
+				triggerElements,
+				floatingId,
+				syncOnly: true,
+				nested,
+				onOpenChange: void 0
+			}),
+			floatingId,
+			triggerCount: 0,
+			preventUnmountingOnClose: false,
+			payload: void 0,
+			activeTriggerId: null,
+			activeTriggerElement: null,
+			openedWithoutTrigger: false,
+			triggerIdProp: void 0,
+			popupElement: null,
+			positionerElement: null,
+			activeTriggerProps: EMPTY_OBJECT,
+			inactiveTriggerProps: EMPTY_OBJECT,
+			popupProps: EMPTY_OBJECT
+		};
+	}
+	var activeTriggerIdSelector = (state) => state.triggerIdProp ?? state.activeTriggerId;
+	var openSelector = (state) => state.openProp ?? state.open;
+	var popupIdSelector = (state) => {
+		var _state$popupElement;
+		return (((_state$popupElement = state.popupElement) === null || _state$popupElement === void 0 ? void 0 : _state$popupElement.id) ?? state.floatingId) || void 0;
+	};
+	function triggerOwnsOpenPopup(state, triggerId) {
+		return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) === triggerId;
+	}
+	function triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) {
+		if (triggerOwnsOpenPopup(state, triggerId)) return true;
+		return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) == null && !state.openedWithoutTrigger && state.triggerCount === 1;
+	}
+	var popupStoreSelectors = {
+		open: openSelector,
+		mounted: (state) => state.mounted,
+		transitionStatus: (state) => openSelector(state) && !state.mounted ? "starting" : state.transitionStatus,
+		floatingRootContext: (state) => state.floatingRootContext,
+		triggerCount: (state) => state.triggerCount,
+		preventUnmountingOnClose: (state) => state.preventUnmountingOnClose,
+		payload: (state) => state.payload,
+		activeTriggerId: activeTriggerIdSelector,
+		activeTriggerElement: (state) => state.mounted ? state.activeTriggerElement : null,
+		popupId: popupIdSelector,
+		/**
+		* Whether the trigger with the given ID was used to open the popup.
+		*/
+		isTriggerActive: (state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId,
+		/**
+		* Whether the popup is open and was activated by a trigger with the given ID.
+		*/
+		isOpenedByTrigger: (state, triggerId) => triggerOwnsOpenPopup(state, triggerId),
+		/**
+		* Whether the popup is mounted and was activated by a trigger with the given ID.
+		*/
+		isMountedByTrigger: (state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId && state.mounted,
+		triggerProps: (state, isActive) => isActive ? state.activeTriggerProps : state.inactiveTriggerProps,
+		/**
+		* Popup id for the trigger that currently owns the open popup.
+		*/
+		triggerPopupId: (state, triggerId) => triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) ? popupIdSelector(state) : void 0,
+		popupProps: (state) => state.popupProps,
+		popupElement: (state) => state.popupElement,
+		positionerElement: (state) => state.positionerElement
+	};
+	/**
+	* Store members a detached handle-backed trigger reads or invokes for trigger registration and data
+	* forwarding. `set`/`update` are included only for trigger-count and trigger-data bookkeeping; on a
+	* detached (inert) store they are intentionally no-ops, so a write through them is not guaranteed to
+	* be durable. Component handle-store views Pick these from their concrete store (preserving its
+	* context and selectors) and add any component-specific trigger-invoked members such as `setOpen`.
+	*/
+	/**
+	* The subset of a popup store that trigger registration and data forwarding rely on. Narrow enough
+	* that an inert store can be passed while detached.
+	*/
+	// node_modules/@base-ui/react/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
+	/**
+	* @license React
+	* use-sync-external-store-shim.production.js
+	*
+	* Copyright (c) Meta Platforms, Inc. and affiliates.
+	*
+	* This source code is licensed under the MIT license found in the
+	* LICENSE file in the root directory of this source tree.
+	*/
+	var require_use_sync_external_store_shim_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var React = require_react();
+		function is(x, y) {
+			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+		}
+		var objectIs = "function" === typeof Object.is ? Object.is : is;
+		var useState = React.useState;
+		var useEffect = React.useEffect;
+		var useLayoutEffect = React.useLayoutEffect;
+		var useDebugValue = React.useDebugValue;
+		function useSyncExternalStore$2(subscribe, getSnapshot) {
+			var value = getSnapshot(), _useState = useState({ inst: {
+				value,
+				getSnapshot
+			} }), inst = _useState[0].inst, forceUpdate = _useState[1];
+			useLayoutEffect(function() {
+				inst.value = value;
+				inst.getSnapshot = getSnapshot;
+				checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+			}, [
+				subscribe,
+				value,
+				getSnapshot
+			]);
+			useEffect(function() {
+				checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+				return subscribe(function() {
+					checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+				});
+			}, [subscribe]);
+			useDebugValue(value);
+			return value;
+		}
+		function checkIfSnapshotChanged(inst) {
+			var latestGetSnapshot = inst.getSnapshot;
+			inst = inst.value;
+			try {
+				var nextValue = latestGetSnapshot();
+				return !objectIs(inst, nextValue);
+			} catch (error) {
+				return !0;
+			}
+		}
+		function useSyncExternalStore$1(subscribe, getSnapshot) {
+			return getSnapshot();
+		}
+		var shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+		exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
+	}));
+	// node_modules/@base-ui/react/utils/popups/usePopupHandleStore.mjs
+	var import_shim = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = require_use_sync_external_store_shim_production();
+	})))();
+	/**
+	* Reads the store currently exposed by a popup handle and subscribes to store-pointer changes.
+	* Detached triggers use this to follow a handle as a root attaches or detaches: while no root is
+	* attached, the handle exposes its fallback store; once a root attaches, subscribers re-render and
+	* read from the live root store.
+	*
+	* Returns `undefined` when no handle is provided so callers can fall back to their root context.
+	*
+	* @param handle The popup handle to read from, or `undefined` when the trigger is not handle-bound.
+	*/
+	function usePopupHandleStore(handle) {
+		const subscribe = import_react.useCallback((listener) => {
+			if (handle === void 0) return NOOP;
+			return handle.subscribeStore(listener);
+		}, [handle]);
+		const getSnapshot = import_react.useCallback(() => {
+			return handle === void 0 ? void 0 : handle.store;
+		}, [handle]);
+		return (0, import_shim.useSyncExternalStore)(subscribe, getSnapshot, () => handle === null || handle === void 0 ? void 0 : handle.serverStore);
+	}
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
+	var isMacSafari = mac && webkit;
+	/**
+	* Opens the floating element while the reference element has focus, like CSS
+	* `:focus`.
+	* @see https://floating-ui.com/docs/useFocus
+	*/
+	function useFocus(store, props = {}) {
+		const { enabled = true, delay } = props;
+		const { events, dataRef } = store.context;
+		const blockFocusRef = import_react.useRef(false);
+		const blockedReferenceRef = import_react.useRef(null);
+		const keyboardModalityRef = import_react.useRef(true);
+		const timeout = useTimeout();
+		import_react.useEffect(() => {
+			const domReference = store.select("domReferenceElement");
+			if (!enabled) return;
+			const win = getWindow(domReference);
+			function onBlur() {
+				const currentDomReference = store.select("domReferenceElement");
+				if (!store.select("open") && isHTMLElement(currentDomReference) && currentDomReference === activeElement(ownerDocument(currentDomReference))) {
+					blockFocusRef.current = true;
+					blockedReferenceRef.current = currentDomReference;
+				}
+			}
+			function onKeyDown() {
+				keyboardModalityRef.current = true;
+			}
+			function onPointerDown() {
+				keyboardModalityRef.current = false;
+			}
+			return mergeCleanups(addEventListener(win, "blur", onBlur), isMacSafari && addEventListener(win, "keydown", onKeyDown, true), isMacSafari && addEventListener(win, "pointerdown", onPointerDown, true));
+		}, [store, enabled]);
+		import_react.useEffect(() => {
+			if (!enabled) return;
+			function onOpenChangeLocal(details) {
+				if (details.reason === "trigger-press" || details.reason === "escape-key") {
+					const referenceElement = store.select("domReferenceElement");
+					if (isElement(referenceElement)) {
+						blockedReferenceRef.current = referenceElement;
+						blockFocusRef.current = true;
+					}
+				}
+			}
+			events.on("openchange", onOpenChangeLocal);
+			return () => {
+				events.off("openchange", onOpenChangeLocal);
+			};
+		}, [
+			events,
+			enabled,
+			store
+		]);
+		const reference = import_react.useMemo(() => {
+			function resetBlockedFocus() {
+				blockFocusRef.current = false;
+				blockedReferenceRef.current = null;
+			}
+			return {
+				onMouseLeave() {
+					resetBlockedFocus();
+				},
+				onFocus(event) {
+					const focusTarget = event.currentTarget;
+					if (blockFocusRef.current) {
+						if (blockedReferenceRef.current === focusTarget) return;
+						resetBlockedFocus();
+					}
+					const target = getTarget(event.nativeEvent);
+					if (isElement(target)) {
+						if (isMacSafari && !event.relatedTarget) {
+							if (!keyboardModalityRef.current && !isTypeableElement(target)) return;
+						} else if (!matchesFocusVisible(target)) return;
+					}
+					const movedFromOtherEnabledTrigger = isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements);
+					const { nativeEvent, currentTarget } = event;
+					if (store.select("open") && movedFromOtherEnabledTrigger || !delay) {
+						store.setOpen(true, createChangeEventDetails(triggerFocus, nativeEvent, currentTarget));
+						return;
+					}
+					timeout.start(delay, () => {
+						if (blockFocusRef.current) return;
+						store.setOpen(true, createChangeEventDetails(triggerFocus, nativeEvent, currentTarget));
+					});
+				},
+				onBlur(event) {
+					resetBlockedFocus();
+					const relatedTarget = event.relatedTarget;
+					const nativeEvent = event.nativeEvent;
+					const movedToFocusGuard = isElement(relatedTarget) && relatedTarget.hasAttribute(createAttribute("focus-guard")) && relatedTarget.getAttribute("data-type") === "outside";
+					timeout.start(0, () => {
+						var _dataRef$current$floa;
+						const domReference = store.select("domReferenceElement");
+						const activeEl = activeElement(ownerDocument(domReference));
+						if (!relatedTarget && activeEl === domReference) return;
+						if (contains((_dataRef$current$floa = dataRef.current.floatingContext) === null || _dataRef$current$floa === void 0 ? void 0 : _dataRef$current$floa.refs.floating.current, activeEl) || contains(domReference, activeEl) || movedToFocusGuard) return;
+						if (isTargetInsideEnabledTrigger(relatedTarget ?? activeEl, store.context.triggerElements)) return;
+						store.setOpen(false, createChangeEventDetails(triggerFocus, nativeEvent));
+					});
+				}
+			};
+		}, [
+			dataRef,
+			delay,
+			store,
+			timeout
+		]);
+		return import_react.useMemo(() => enabled ? {
+			reference,
+			trigger: reference
+		} : {}, [enabled, reference]);
+	}
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
+	var HoverInteraction = class HoverInteraction {
+		constructor() {
+			_defineProperty(this, "pointerType", void 0);
+			_defineProperty(this, "interactedInside", false);
+			_defineProperty(this, "handler", void 0);
+			_defineProperty(this, "blockMouseMove", true);
+			_defineProperty(this, "performedPointerEventsMutation", false);
+			_defineProperty(this, "pointerEventsScopeElement", null);
+			_defineProperty(this, "pointerEventsReferenceElement", null);
+			_defineProperty(this, "pointerEventsFloatingElement", null);
+			_defineProperty(this, "restTimeoutPending", false);
+			_defineProperty(this, "openChangeTimeout", new Timeout());
+			_defineProperty(this, "restTimeout", new Timeout());
+			_defineProperty(this, "handleCloseOptions", void 0);
+			_defineProperty(this, "dispose", () => {
+				this.openChangeTimeout.clear();
+				this.restTimeout.clear();
+			});
+			_defineProperty(this, "disposeEffect", () => {
+				return this.dispose;
+			});
+		}
+		static create() {
+			return new HoverInteraction();
+		}
+	};
+	var pointerEventsMutationOwnerByScopeElement = /* @__PURE__ */ new WeakMap();
+	function clearSafePolygonPointerEventsMutation(instance) {
+		if (!instance.performedPointerEventsMutation) return;
+		const scopeElement = instance.pointerEventsScopeElement;
+		if (scopeElement && pointerEventsMutationOwnerByScopeElement.get(scopeElement) === instance) {
+			var _instance$pointerEven, _instance$pointerEven2, _instance$pointerEven3;
+			(_instance$pointerEven = instance.pointerEventsScopeElement) === null || _instance$pointerEven === void 0 || _instance$pointerEven.style.removeProperty("pointer-events");
+			(_instance$pointerEven2 = instance.pointerEventsReferenceElement) === null || _instance$pointerEven2 === void 0 || _instance$pointerEven2.style.removeProperty("pointer-events");
+			(_instance$pointerEven3 = instance.pointerEventsFloatingElement) === null || _instance$pointerEven3 === void 0 || _instance$pointerEven3.style.removeProperty("pointer-events");
+			pointerEventsMutationOwnerByScopeElement.delete(scopeElement);
+		}
+		instance.performedPointerEventsMutation = false;
+		instance.pointerEventsScopeElement = null;
+		instance.pointerEventsReferenceElement = null;
+		instance.pointerEventsFloatingElement = null;
+	}
+	function applySafePolygonPointerEventsMutation(instance, options) {
+		const { scopeElement, referenceElement, floatingElement } = options;
+		const existingOwner = pointerEventsMutationOwnerByScopeElement.get(scopeElement);
+		if (existingOwner && existingOwner !== instance) clearSafePolygonPointerEventsMutation(existingOwner);
+		clearSafePolygonPointerEventsMutation(instance);
+		instance.performedPointerEventsMutation = true;
+		instance.pointerEventsScopeElement = scopeElement;
+		instance.pointerEventsReferenceElement = referenceElement;
+		instance.pointerEventsFloatingElement = floatingElement;
+		pointerEventsMutationOwnerByScopeElement.set(scopeElement, instance);
+		scopeElement.style.pointerEvents = "none";
+		referenceElement.style.pointerEvents = "auto";
+		floatingElement.style.pointerEvents = "auto";
+	}
+	function useHoverInteractionSharedState(store) {
+		const data = store.context.dataRef.current;
+		const instance = useRefWithInit(() => data.hoverInteractionState ?? HoverInteraction.create()).current;
+		if (!data.hoverInteractionState) data.hoverInteractionState = instance;
+		useOnMount(data.hoverInteractionState.disposeEffect);
+		return data.hoverInteractionState;
+	}
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
+	/**
+	* Provides hover interactions that should be attached to the floating element.
+	*/
+	function useHoverFloatingInteraction(store, parameters = {}) {
+		const { enabled = true, closeDelay: closeDelayProp = 0, nodeId: nodeIdProp } = parameters;
+		const open = store.useState("open");
+		const floatingElement = store.useState("floatingElement");
+		const domReferenceElement = store.useState("domReferenceElement");
+		const { dataRef } = store.context;
+		const tree = useFloatingTree();
+		const parentId = useFloatingParentNodeId();
+		const instance = useHoverInteractionSharedState(store);
+		const childClosedTimeout = useTimeout();
+		const isClickLikeOpenEvent$2 = useStableCallback(() => {
+			var _dataRef$current$open;
+			return isClickLikeOpenEvent((_dataRef$current$open = dataRef.current.openEvent) === null || _dataRef$current$open === void 0 ? void 0 : _dataRef$current$open.type, instance.interactedInside);
+		});
+		const isHoverOpen = useStableCallback(() => {
+			var _dataRef$current$open2;
+			return isHoverOpenEvent((_dataRef$current$open2 = dataRef.current.openEvent) === null || _dataRef$current$open2 === void 0 ? void 0 : _dataRef$current$open2.type);
+		});
+		const clearPointerEvents = useStableCallback(() => {
+			clearSafePolygonPointerEventsMutation(instance);
+		});
+		useIsoLayoutEffect(() => {
+			if (!open) {
+				instance.pointerType = void 0;
+				instance.restTimeoutPending = false;
+				instance.interactedInside = false;
+				clearPointerEvents();
+			}
+		}, [
+			open,
+			instance,
+			clearPointerEvents
+		]);
+		import_react.useEffect(() => {
+			return clearPointerEvents;
+		}, [clearPointerEvents]);
+		useIsoLayoutEffect(() => {
+			var _instance$handleClose;
+			if (!enabled) return;
+			if (open && ((_instance$handleClose = instance.handleCloseOptions) === null || _instance$handleClose === void 0 ? void 0 : _instance$handleClose.blockPointerEvents) && isHoverOpen() && isElement(domReferenceElement) && floatingElement) {
+				var _tree$nodesRef$curren, _instance$handleClose2, _instance$handleClose3;
+				const ref = domReferenceElement;
+				const floatingEl = floatingElement;
+				const doc = ownerDocument(floatingElement);
+				const parentFloating = tree === null || tree === void 0 || (_tree$nodesRef$curren = tree.nodesRef.current.find((node) => node.id === parentId)) === null || _tree$nodesRef$curren === void 0 || (_tree$nodesRef$curren = _tree$nodesRef$curren.context) === null || _tree$nodesRef$curren === void 0 ? void 0 : _tree$nodesRef$curren.elements.floating;
+				if (parentFloating) parentFloating.style.pointerEvents = "";
+				const cachedScopeElement = instance.pointerEventsScopeElement !== floatingEl ? instance.pointerEventsScopeElement : null;
+				const parentScopeElement = parentFloating !== floatingEl ? parentFloating : null;
+				const scopeElement = ((_instance$handleClose2 = instance.handleCloseOptions) === null || _instance$handleClose2 === void 0 || (_instance$handleClose3 = _instance$handleClose2.getScope) === null || _instance$handleClose3 === void 0 ? void 0 : _instance$handleClose3.call(_instance$handleClose2)) ?? cachedScopeElement ?? parentScopeElement ?? closest(ref, "[data-rootownerid]") ?? doc.body;
+				applySafePolygonPointerEventsMutation(instance, {
+					scopeElement,
+					referenceElement: ref,
+					floatingElement: floatingEl
+				});
+				return () => {
+					clearPointerEvents();
+				};
+			}
+		}, [
+			enabled,
+			open,
+			domReferenceElement,
+			floatingElement,
+			instance,
+			isHoverOpen,
+			tree,
+			parentId,
+			clearPointerEvents
+		]);
+		import_react.useEffect(() => {
+			if (!enabled) return;
+			function hasParentChildren() {
+				return !!(tree && parentId && getNodeChildren(tree.nodesRef.current, parentId).length > 0);
+			}
+			function closeWithDelay(event) {
+				const closeDelay = getDelay(closeDelayProp, "close", instance.pointerType);
+				const close = () => {
+					store.setOpen(false, createChangeEventDetails(triggerHover, event));
+					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
+				};
+				if (closeDelay) instance.openChangeTimeout.start(closeDelay, close);
+				else {
+					instance.openChangeTimeout.clear();
+					close();
+				}
+			}
+			function handleInteractInside(event) {
+				const target = getTarget(event);
+				if (!isInteractiveElement(target)) {
+					instance.interactedInside = false;
+					return;
+				}
+				instance.interactedInside = closest(target, "[aria-haspopup]") != null;
+			}
+			function onFloatingMouseEnter() {
+				instance.openChangeTimeout.clear();
+				childClosedTimeout.clear();
+				tree === null || tree === void 0 || tree.events.off("floating.closed", onNodeClosed);
+				clearPointerEvents();
+			}
+			function onFloatingMouseLeave(event) {
+				var _dataRef$current$floa;
+				if (hasParentChildren() && tree) {
+					tree.events.on("floating.closed", onNodeClosed);
+					return;
+				}
+				if (isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements)) return;
+				const currentNodeId = ((_dataRef$current$floa = dataRef.current.floatingContext) === null || _dataRef$current$floa === void 0 ? void 0 : _dataRef$current$floa.nodeId) ?? nodeIdProp;
+				const relatedTarget = event.relatedTarget;
+				if (tree && currentNodeId && isElement(relatedTarget) && getNodeChildren(tree.nodesRef.current, currentNodeId, false).some((node) => {
+					var _node$context;
+					return contains((_node$context = node.context) === null || _node$context === void 0 ? void 0 : _node$context.elements.floating, relatedTarget);
+				})) return;
+				if (instance.handler) {
+					instance.handler(event);
+					return;
+				}
+				clearPointerEvents();
+				if (isHoverOpen() && !isClickLikeOpenEvent$2()) closeWithDelay(event);
+			}
+			function onNodeClosed(event) {
+				if (!tree || !parentId || hasParentChildren()) return;
+				childClosedTimeout.start(0, () => {
+					tree.events.off("floating.closed", onNodeClosed);
+					store.setOpen(false, createChangeEventDetails(triggerHover, event));
+					tree.events.emit("floating.closed", event);
+				});
+			}
+			const floating = floatingElement;
+			return mergeCleanups(floating && addEventListener(floating, "mouseenter", onFloatingMouseEnter), floating && addEventListener(floating, "mouseleave", onFloatingMouseLeave), floating && addEventListener(floating, "pointerdown", handleInteractInside, true), () => {
+				tree === null || tree === void 0 || tree.events.off("floating.closed", onNodeClosed);
+			});
+		}, [
+			enabled,
+			floatingElement,
+			store,
+			dataRef,
+			closeDelayProp,
+			nodeIdProp,
+			isHoverOpen,
+			isClickLikeOpenEvent$2,
+			clearPointerEvents,
+			instance,
+			tree,
+			parentId,
+			childClosedTimeout
+		]);
+	}
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
+	var EMPTY_REF = { current: null };
+	/**
+	* Provides hover interactions that should be attached to reference or trigger
+	* elements.
+	*/
+	function useHoverReferenceInteraction(store, props = {}) {
+		const { enabled = true, delay = 0, handleClose = null, mouseOnly = false, restMs = 0, move = true, triggerElementRef = EMPTY_REF, externalTree, isActiveTrigger = true, getHandleCloseContext, isClosing, shouldOpen: shouldOpenProp, guardStaleOpen = false } = props;
+		const { dataRef, events } = store.context;
+		const tree = useFloatingTree(externalTree);
+		const instance = useHoverInteractionSharedState(store);
+		const isHoverCloseActiveRef = import_react.useRef(false);
+		const handleCloseRef = useValueAsRef(handleClose);
+		const delayRef = useValueAsRef(delay);
+		const restMsRef = useValueAsRef(restMs);
+		const enabledRef = useValueAsRef(enabled);
+		const shouldOpenRef = useValueAsRef(shouldOpenProp);
+		const isClosingRef = useValueAsRef(isClosing);
+		const isClickLikeOpenEvent$1 = useStableCallback(() => {
+			var _dataRef$current$open;
+			return isClickLikeOpenEvent((_dataRef$current$open = dataRef.current.openEvent) === null || _dataRef$current$open === void 0 ? void 0 : _dataRef$current$open.type, instance.interactedInside);
+		});
+		const checkShouldOpen = useStableCallback(() => {
+			var _shouldOpenRef$curren;
+			return ((_shouldOpenRef$curren = shouldOpenRef.current) === null || _shouldOpenRef$curren === void 0 ? void 0 : _shouldOpenRef$curren.call(shouldOpenRef)) !== false;
+		});
+		const isOverInactiveTrigger = useStableCallback((currentDomReference, currentTarget, target) => {
+			const allTriggers = store.context.triggerElements;
+			if (allTriggers.hasElement(currentTarget)) return !currentDomReference || !contains(currentDomReference, currentTarget);
+			if (!isElement(target)) return false;
+			const targetElement = target;
+			return allTriggers.hasMatchingElement((trigger) => contains(trigger, targetElement)) && (!currentDomReference || !contains(currentDomReference, targetElement));
+		});
+		const cleanupMouseMoveHandler = useStableCallback(() => {
+			if (!instance.handler) return;
+			ownerDocument(store.select("domReferenceElement")).removeEventListener("mousemove", instance.handler);
+			instance.handler = void 0;
+		});
+		const clearPointerEvents = useStableCallback(() => {
+			clearSafePolygonPointerEventsMutation(instance);
+		});
+		if (isActiveTrigger) instance.handleCloseOptions = handleClose === null || handleClose === void 0 ? void 0 : handleClose.__options;
+		import_react.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
+		import_react.useEffect(() => {
+			if (!enabled) return;
+			function onOpenChangeLocal(details) {
+				if (!details.open) {
+					isHoverCloseActiveRef.current = details.reason === triggerHover;
+					cleanupMouseMoveHandler();
+					instance.openChangeTimeout.clear();
+					instance.restTimeout.clear();
+					instance.blockMouseMove = true;
+					instance.restTimeoutPending = false;
+				} else isHoverCloseActiveRef.current = false;
+			}
+			events.on("openchange", onOpenChangeLocal);
+			return () => {
+				events.off("openchange", onOpenChangeLocal);
+			};
+		}, [
+			enabled,
+			events,
+			instance,
+			cleanupMouseMoveHandler
+		]);
+		import_react.useEffect(() => {
+			if (!enabled) return;
+			function closeWithDelay(event, runElseBranch = true) {
+				const closeDelay = getDelay(delayRef.current, "close", instance.pointerType);
+				if (closeDelay) instance.openChangeTimeout.start(closeDelay, () => {
+					store.setOpen(false, createChangeEventDetails(triggerHover, event));
+					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
+				});
+				else if (runElseBranch) {
+					instance.openChangeTimeout.clear();
+					store.setOpen(false, createChangeEventDetails(triggerHover, event));
+					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
+				}
+			}
+			const trigger = triggerElementRef.current ?? (isActiveTrigger ? store.select("domReferenceElement") : null);
+			if (!isElement(trigger)) return;
+			function onMouseEnter(event) {
+				var _isClosingRef$current;
+				instance.openChangeTimeout.clear();
+				instance.blockMouseMove = false;
+				if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) return;
+				const restMsValue = getRestMs(restMsRef.current);
+				const openDelay = getDelay(delayRef.current, "open", instance.pointerType);
+				const eventTarget = getTarget(event);
+				const currentTarget = event.currentTarget ?? null;
+				const currentDomReference = store.select("domReferenceElement");
+				let triggerNode = currentTarget;
+				if (isElement(eventTarget) && !store.context.triggerElements.hasElement(eventTarget)) {
+					for (const triggerElement of store.context.triggerElements.elements()) if (contains(triggerElement, eventTarget)) {
+						triggerNode = triggerElement;
+						break;
+					}
+				}
+				if (isElement(currentTarget) && isElement(currentDomReference) && !store.context.triggerElements.hasElement(currentTarget) && contains(currentTarget, currentDomReference)) triggerNode = currentDomReference;
+				const isOverInactive = triggerNode == null ? false : isOverInactiveTrigger(currentDomReference, triggerNode, eventTarget);
+				const isOpen = store.select("open");
+				const isInClosingTransition = ((_isClosingRef$current = isClosingRef.current) === null || _isClosingRef$current === void 0 ? void 0 : _isClosingRef$current.call(isClosingRef)) ?? store.select("transitionStatus") === "ending";
+				const isHoverCloseTransition = !isOpen && isInClosingTransition && isHoverCloseActiveRef.current;
+				const isReenteringSameTriggerDuringCloseTransition = !isOverInactive && isElement(triggerNode) && isElement(currentDomReference) && contains(currentDomReference, triggerNode) && isHoverCloseTransition;
+				const isRestOnlyDelay = restMsValue > 0 && !openDelay;
+				const shouldOpenImmediately = isOverInactive && (isOpen || isHoverCloseTransition) || isReenteringSameTriggerDuringCloseTransition;
+				const shouldOpen = !isOpen || isOverInactive;
+				if (shouldOpenImmediately) {
+					if (checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
+					return;
+				}
+				if (isRestOnlyDelay) return;
+				if (openDelay) instance.openChangeTimeout.start(openDelay, () => {
+					if (shouldOpen && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
+				});
+				else if (shouldOpen) {
+					if (checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
+				}
+			}
+			function onMouseLeave(event) {
+				if (isClickLikeOpenEvent$1()) {
+					clearPointerEvents();
+					return;
+				}
+				cleanupMouseMoveHandler();
+				const doc = ownerDocument(store.select("domReferenceElement"));
+				instance.restTimeout.clear();
+				instance.restTimeoutPending = false;
+				const handleCloseContextBase = dataRef.current.floatingContext ?? (getHandleCloseContext === null || getHandleCloseContext === void 0 ? void 0 : getHandleCloseContext());
+				if (isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements)) return;
+				if (handleCloseRef.current && handleCloseContextBase) {
+					if (!store.select("open")) instance.openChangeTimeout.clear();
+					const currentTrigger = triggerElementRef.current;
+					instance.handler = handleCloseRef.current({
+						...handleCloseContextBase,
+						tree,
+						x: event.clientX,
+						y: event.clientY,
+						onClose() {
+							clearPointerEvents();
+							cleanupMouseMoveHandler();
+							if (enabledRef.current && !isClickLikeOpenEvent$1() && currentTrigger === store.select("domReferenceElement")) closeWithDelay(event, true);
+						}
+					});
+					doc.addEventListener("mousemove", instance.handler);
+					instance.handler(event);
+					return;
+				}
+				if (instance.pointerType === "touch" ? !contains(store.select("floatingElement"), event.relatedTarget) : true) closeWithDelay(event);
+			}
+			function onMouseOut(event) {
+				if (contains(trigger, event.relatedTarget)) return;
+				instance.openChangeTimeout.clear();
+				instance.restTimeout.clear();
+				instance.restTimeoutPending = false;
+			}
+			const staleOpenGuard = guardStaleOpen ? addEventListener(trigger, "mouseout", onMouseOut) : void 0;
+			if (move) return mergeCleanups(addEventListener(trigger, "mousemove", onMouseEnter, { once: true }), addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave), staleOpenGuard);
+			return mergeCleanups(addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave), staleOpenGuard);
+		}, [
+			cleanupMouseMoveHandler,
+			clearPointerEvents,
+			dataRef,
+			delayRef,
+			store,
+			enabled,
+			handleCloseRef,
+			instance,
+			isActiveTrigger,
+			isOverInactiveTrigger,
+			isClickLikeOpenEvent$1,
+			mouseOnly,
+			move,
+			restMsRef,
+			triggerElementRef,
+			tree,
+			enabledRef,
+			getHandleCloseContext,
+			isClosingRef,
+			checkShouldOpen,
+			guardStaleOpen
+		]);
+		return import_react.useMemo(() => {
+			if (!enabled) return;
+			function setPointerRef(event) {
+				instance.pointerType = event.pointerType;
+			}
+			return {
+				onPointerDown: setPointerRef,
+				onPointerEnter: setPointerRef,
+				onMouseMove(event) {
+					var _instance$handleClose;
+					const { nativeEvent } = event;
+					const trigger = event.currentTarget;
+					const currentDomReference = store.select("domReferenceElement");
+					const currentOpen = store.select("open");
+					const isOverInactive = isOverInactiveTrigger(currentDomReference, trigger, event.target);
+					if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) return;
+					if (currentOpen && isOverInactive && ((_instance$handleClose = instance.handleCloseOptions) === null || _instance$handleClose === void 0 ? void 0 : _instance$handleClose.blockPointerEvents)) {
+						const floatingElement = store.select("floatingElement");
+						if (floatingElement) {
+							var _instance$handleClose2, _instance$handleClose3;
+							const scopeElement = ((_instance$handleClose2 = instance.handleCloseOptions) === null || _instance$handleClose2 === void 0 || (_instance$handleClose3 = _instance$handleClose2.getScope) === null || _instance$handleClose3 === void 0 ? void 0 : _instance$handleClose3.call(_instance$handleClose2)) ?? trigger.ownerDocument.body;
+							applySafePolygonPointerEventsMutation(instance, {
+								scopeElement,
+								referenceElement: trigger,
+								floatingElement
+							});
+						}
+					}
+					const restMsValue = getRestMs(restMsRef.current);
+					if (currentOpen && !isOverInactive || restMsValue === 0) return;
+					if (!isOverInactive && instance.restTimeoutPending && event.movementX ** 2 + event.movementY ** 2 < 2) return;
+					instance.restTimeout.clear();
+					function handleMouseMove() {
+						instance.restTimeoutPending = false;
+						if (isClickLikeOpenEvent$1()) return;
+						const latestOpen = store.select("open");
+						if (!instance.blockMouseMove && (!latestOpen || isOverInactive) && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, nativeEvent, trigger));
+					}
+					if (instance.pointerType === "touch") import_react_dom.flushSync(() => {
+						handleMouseMove();
+					});
+					else if (isOverInactive && currentOpen) handleMouseMove();
+					else {
+						instance.restTimeoutPending = true;
+						instance.restTimeout.start(restMsValue, handleMouseMove);
+					}
+				}
+			};
+		}, [
+			enabled,
+			instance,
+			isClickLikeOpenEvent$1,
+			isOverInactiveTrigger,
+			mouseOnly,
+			store,
+			restMsRef,
+			checkShouldOpen
+		]);
+	}
+	// node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
+	var CURSOR_SPEED_THRESHOLD = .1;
+	var CURSOR_SPEED_THRESHOLD_SQUARED = CURSOR_SPEED_THRESHOLD * CURSOR_SPEED_THRESHOLD;
+	var POLYGON_BUFFER = .5;
+	function hasIntersectingEdge(pointX, pointY, xi, yi, xj, yj) {
+		return yi >= pointY !== yj >= pointY && pointX <= (xj - xi) * (pointY - yi) / (yj - yi) + xi;
+	}
+	function isPointInQuadrilateral(pointX, pointY, x1, y1, x2, y2, x3, y3, x4, y4) {
+		let isInsideValue = false;
+		if (hasIntersectingEdge(pointX, pointY, x1, y1, x2, y2)) isInsideValue = !isInsideValue;
+		if (hasIntersectingEdge(pointX, pointY, x2, y2, x3, y3)) isInsideValue = !isInsideValue;
+		if (hasIntersectingEdge(pointX, pointY, x3, y3, x4, y4)) isInsideValue = !isInsideValue;
+		if (hasIntersectingEdge(pointX, pointY, x4, y4, x1, y1)) isInsideValue = !isInsideValue;
+		return isInsideValue;
+	}
+	function isInsideRect(pointX, pointY, rect) {
+		return pointX >= rect.x && pointX <= rect.x + rect.width && pointY >= rect.y && pointY <= rect.y + rect.height;
+	}
+	function isInsideAxisAlignedRect(pointX, pointY, x1, y1, x2, y2) {
+		return pointX >= Math.min(x1, x2) && pointX <= Math.max(x1, x2) && pointY >= Math.min(y1, y2) && pointY <= Math.max(y1, y2);
+	}
+	/**
+	* Generates a safe polygon area that the user can traverse without closing the
+	* floating element once leaving the reference element.
+	* @see https://floating-ui.com/docs/useHover#safepolygon
+	*/
+	function safePolygon(options = {}) {
+		const { blockPointerEvents = false } = options;
+		const timeout = new Timeout();
+		const fn = ({ x, y, placement, elements, onClose, nodeId, tree }) => {
+			const side = placement === null || placement === void 0 ? void 0 : placement.split("-")[0];
+			let hasLanded = false;
+			let lastX = null;
+			let lastY = null;
+			let lastCursorTime = typeof performance !== "undefined" ? performance.now() : 0;
+			function isCursorMovingSlowly(nextX, nextY) {
+				const currentTime = performance.now();
+				const elapsedTime = currentTime - lastCursorTime;
+				if (lastX === null || lastY === null || elapsedTime === 0) {
+					lastX = nextX;
+					lastY = nextY;
+					lastCursorTime = currentTime;
+					return false;
+				}
+				const deltaX = nextX - lastX;
+				const deltaY = nextY - lastY;
+				const distanceSquared = deltaX * deltaX + deltaY * deltaY;
+				const thresholdSquared = elapsedTime * elapsedTime * CURSOR_SPEED_THRESHOLD_SQUARED;
+				lastX = nextX;
+				lastY = nextY;
+				lastCursorTime = currentTime;
+				return distanceSquared < thresholdSquared;
+			}
+			function close() {
+				timeout.clear();
+				onClose();
+			}
+			return function onMouseMove(event) {
+				timeout.clear();
+				const domReference = elements.domReference;
+				const floating = elements.floating;
+				if (!domReference || !floating || side == null || x == null || y == null) return;
+				const { clientX, clientY } = event;
+				const target = getTarget(event);
+				const isLeave = event.type === "mouseleave";
+				const isOverFloatingEl = contains(floating, target);
+				const isOverReferenceEl = contains(domReference, target);
+				if (isOverFloatingEl) {
+					hasLanded = true;
+					if (!isLeave) return;
+				}
+				if (isOverReferenceEl) {
+					hasLanded = false;
+					if (!isLeave) {
+						hasLanded = true;
+						return;
+					}
+				}
+				if (isLeave && isElement(event.relatedTarget) && contains(floating, event.relatedTarget)) return;
+				function hasOpenChildNode() {
+					return Boolean(tree && getNodeChildren(tree.nodesRef.current, nodeId).length > 0);
+				}
+				function closeIfNoOpenChild() {
+					if (!hasOpenChildNode()) close();
+				}
+				if (hasOpenChildNode()) return;
+				const refRect = domReference.getBoundingClientRect();
+				const rect = floating.getBoundingClientRect();
+				const cursorLeaveFromRight = x > rect.right - rect.width / 2;
+				const cursorLeaveFromBottom = y > rect.bottom - rect.height / 2;
+				const isFloatingWider = rect.width > refRect.width;
+				const isFloatingTaller = rect.height > refRect.height;
+				const left = (isFloatingWider ? refRect : rect).left;
+				const right = (isFloatingWider ? refRect : rect).right;
+				const top = (isFloatingTaller ? refRect : rect).top;
+				const bottom = (isFloatingTaller ? refRect : rect).bottom;
+				if (side === "top" && y >= refRect.bottom - 1 || side === "bottom" && y <= refRect.top + 1 || side === "left" && x >= refRect.right - 1 || side === "right" && x <= refRect.left + 1) {
+					closeIfNoOpenChild();
+					return;
+				}
+				let isInsideTroughRect = false;
+				switch (side) {
+					case "top":
+						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, refRect.top + 1, right, rect.bottom - 1);
+						break;
+					case "bottom":
+						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, rect.top + 1, right, refRect.bottom - 1);
+						break;
+					case "left":
+						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, rect.right - 1, bottom, refRect.left + 1, top);
+						break;
+					case "right": isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, refRect.right - 1, bottom, rect.left + 1, top);
+				}
+				if (isInsideTroughRect) return;
+				if (hasLanded && !isInsideRect(clientX, clientY, refRect)) {
+					closeIfNoOpenChild();
+					return;
+				}
+				if (!isLeave && isCursorMovingSlowly(clientX, clientY)) {
+					closeIfNoOpenChild();
+					return;
+				}
+				let isInsidePolygon = false;
+				switch (side) {
+					case "top": {
+						const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+						const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+						const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+						const cursorPointY = y + POLYGON_BUFFER + 1;
+						const commonYLeft = cursorLeaveFromRight ? rect.bottom - POLYGON_BUFFER : isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top;
+						const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top : rect.bottom - POLYGON_BUFFER;
+						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
+						break;
+					}
+					case "bottom": {
+						const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+						const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+						const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+						const cursorPointY = y - POLYGON_BUFFER;
+						const commonYLeft = cursorLeaveFromRight ? rect.top + POLYGON_BUFFER : isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom;
+						const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom : rect.top + POLYGON_BUFFER;
+						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
+						break;
+					}
+					case "left": {
+						const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+						const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+						const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+						const cursorPointX = x + POLYGON_BUFFER + 1;
+						const commonXTop = cursorLeaveFromBottom ? rect.right - POLYGON_BUFFER : isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left;
+						const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left : rect.right - POLYGON_BUFFER;
+						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, commonXTop, rect.top, commonXBottom, rect.bottom, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY);
+						break;
+					}
+					case "right": {
+						const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+						const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+						const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+						const cursorPointX = x - POLYGON_BUFFER;
+						const commonXTop = cursorLeaveFromBottom ? rect.left + POLYGON_BUFFER : isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right;
+						const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right : rect.left + POLYGON_BUFFER;
+						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY, commonXTop, rect.top, commonXBottom, rect.bottom);
+						break;
+					}
+				}
+				if (!isInsidePolygon) closeIfNoOpenChild();
+				else if (!hasLanded) timeout.start(40, closeIfNoOpenChild);
+			};
+		};
+		fn.__options = {
+			...options,
+			blockPointerEvents
+		};
+		return fn;
+	}
+	// node_modules/@floating-ui/core/dist/floating-ui.core.mjs
 	function computeCoordsFromPlacement(_ref, placement, rtl) {
 		let { reference, floating } = _ref;
 		const sideAxis = getSideAxis(placement);
@@ -19518,7 +21412,7 @@ var SniffyProfiler = (function(exports) {
 	* clipping boundary. Alternative to `autoPlacement`.
 	* @see https://floating-ui.com/docs/flip
 	*/
-	var flip$2 = function(options) {
+	var flip$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "flip",
@@ -19575,63 +21469,11 @@ var SniffyProfiler = (function(exports) {
 							if (placement) resetPlacement = placement;
 							break;
 						}
-						case "initialPlacement":
-							resetPlacement = initialPlacement;
-							break;
+						case "initialPlacement": resetPlacement = initialPlacement;
 					}
 					if (placement !== resetPlacement) return { reset: { placement: resetPlacement } };
 				}
 				return {};
-			}
-		};
-	};
-	function getSideOffsets(overflow, rect) {
-		return {
-			top: overflow.top - rect.height,
-			right: overflow.right - rect.width,
-			bottom: overflow.bottom - rect.height,
-			left: overflow.left - rect.width
-		};
-	}
-	function isAnySideFullyClipped(overflow) {
-		return sides.some((side) => overflow[side] >= 0);
-	}
-	/**
-	* Provides data to hide the floating element in applicable situations, such as
-	* when it is not in the same clipping context as the reference element.
-	* @see https://floating-ui.com/docs/hide
-	*/
-	var hide$3 = function(options) {
-		if (options === void 0) options = {};
-		return {
-			name: "hide",
-			options,
-			async fn(state) {
-				const { rects, platform } = state;
-				const { strategy = "referenceHidden", ...detectOverflowOptions } = evaluate(options, state);
-				switch (strategy) {
-					case "referenceHidden": {
-						const offsets = getSideOffsets(await platform.detectOverflow(state, {
-							...detectOverflowOptions,
-							elementContext: "reference"
-						}), rects.reference);
-						return { data: {
-							referenceHiddenOffsets: offsets,
-							referenceHidden: isAnySideFullyClipped(offsets)
-						} };
-					}
-					case "escaped": {
-						const offsets = getSideOffsets(await platform.detectOverflow(state, {
-							...detectOverflowOptions,
-							altBoundary: true
-						}), rects.floating);
-						return { data: {
-							escapedOffsets: offsets,
-							escaped: isAnySideFullyClipped(offsets)
-						} };
-					}
-					default: return {};
-				}
 			}
 		};
 	};
@@ -19670,7 +21512,7 @@ var SniffyProfiler = (function(exports) {
 	* object may be passed.
 	* @see https://floating-ui.com/docs/offset
 	*/
-	var offset$2 = function(options) {
+	var offset$1 = function(options) {
 		if (options === void 0) options = 0;
 		return {
 			name: "offset",
@@ -19696,7 +21538,7 @@ var SniffyProfiler = (function(exports) {
 	* keep it in view when it will overflow the clipping boundary.
 	* @see https://floating-ui.com/docs/shift
 	*/
-	var shift$2 = function(options) {
+	var shift$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "shift",
@@ -19744,7 +21586,7 @@ var SniffyProfiler = (function(exports) {
 	/**
 	* Built-in `limiter` that will stop `shift()` at a certain point.
 	*/
-	var limitShift$2 = function(options) {
+	var limitShift$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			options,
@@ -19797,7 +21639,7 @@ var SniffyProfiler = (function(exports) {
 	* width of the reference element.
 	* @see https://floating-ui.com/docs/size
 	*/
-	var size$2 = function(options) {
+	var size$1 = function(options) {
 		if (options === void 0) options = {};
 		return {
 			name: "size",
@@ -19829,8 +21671,10 @@ var SniffyProfiler = (function(exports) {
 				let availableWidth = overflowAvailableWidth;
 				if (shiftData != null && shiftData.enabled.x) availableWidth = maximumClippingWidth;
 				if (shiftData != null && shiftData.enabled.y) availableHeight = maximumClippingHeight;
-				if (noShift && !alignment) if (isYAxis) availableWidth = width - 2 * max(overflow.left, overflow.right);
-				else availableHeight = height - 2 * max(overflow.top, overflow.bottom);
+				if (noShift && !alignment) {
+					if (isYAxis) availableWidth = width - 2 * max(overflow.left, overflow.right);
+					else availableHeight = height - 2 * max(overflow.top, overflow.bottom);
+				}
 				await apply({
 					...state,
 					availableWidth,
@@ -19842,8 +21686,7 @@ var SniffyProfiler = (function(exports) {
 			}
 		};
 	};
-	//#endregion
-	//#region node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+	// node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
 	function getCssDimensions(element) {
 		const css = getComputedStyle$1(element);
 		let width = parseFloat(css.width) || 0;
@@ -19898,9 +21741,11 @@ var SniffyProfiler = (function(exports) {
 		const clientRect = element.getBoundingClientRect();
 		const domElement = unwrapElement(element);
 		let scale = createCoords(1);
-		if (includeScale) if (offsetParent) {
-			if (isElement(offsetParent)) scale = getScale(offsetParent);
-		} else scale = getScale(element);
+		if (includeScale) {
+			if (offsetParent) {
+				if (isElement(offsetParent)) scale = getScale(offsetParent);
+			} else scale = getScale(element);
+		}
 		const visualOffsets = shouldAddVisualOffsets(domElement, isFixedStrategy, offsetParent) ? getVisualOffsets(domElement) : createCoords(0);
 		let x = (clientRect.left + visualOffsets.x) / scale.x;
 		let y = (clientRect.top + visualOffsets.y) / scale.y;
@@ -20167,8 +22012,7 @@ var SniffyProfiler = (function(exports) {
 	}
 	var getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -20320,37 +22164,31 @@ var SniffyProfiler = (function(exports) {
 	* object may be passed.
 	* @see https://floating-ui.com/docs/offset
 	*/
-	var offset$1 = offset$2;
+	var offset$2 = offset$1;
 	/**
 	* Optimizes the visibility of the floating element by shifting it in order to
 	* keep it in view when it will overflow the clipping boundary.
 	* @see https://floating-ui.com/docs/shift
 	*/
-	var shift$1 = shift$2;
+	var shift$2 = shift$1;
 	/**
 	* Optimizes the visibility of the floating element by flipping the `placement`
 	* in order to keep it in view when the preferred placement(s) will overflow the
 	* clipping boundary. Alternative to `autoPlacement`.
 	* @see https://floating-ui.com/docs/flip
 	*/
-	var flip$1 = flip$2;
+	var flip$2 = flip$1;
 	/**
 	* Provides data that allows you to change the size of the floating element —
 	* for instance, prevent it from overflowing the clipping boundary or match the
 	* width of the reference element.
 	* @see https://floating-ui.com/docs/size
 	*/
-	var size$1 = size$2;
-	/**
-	* Provides data to hide the floating element in applicable situations, such as
-	* when it is not in the same clipping context as the reference element.
-	* @see https://floating-ui.com/docs/hide
-	*/
-	var hide$2 = hide$3;
+	var size$2 = size$1;
 	/**
 	* Built-in `limiter` that will stop `shift()` at a certain point.
 	*/
-	var limitShift$1 = limitShift$2;
+	var limitShift$2 = limitShift$1;
 	/**
 	* Computes the `x` and `y` coordinates that will place the floating element
 	* next to a given reference element.
@@ -20368,8 +22206,7 @@ var SniffyProfiler = (function(exports) {
 			platform: platformWithCache
 		});
 	};
-	//#endregion
-	//#region node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
+	// node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
 	var index = typeof document !== "undefined" ? import_react.useLayoutEffect : function noop() {};
 	function deepEqual(a, b) {
 		if (a === b) return true;
@@ -20417,7 +22254,7 @@ var SniffyProfiler = (function(exports) {
 	* Provides data to position a floating element.
 	* @see https://floating-ui.com/docs/useFloating
 	*/
-	function useFloating$1(options) {
+	function useFloating(options) {
 		if (options === void 0) options = {};
 		const { placement = "bottom", strategy = "absolute", middleware = [], platform, elements: { reference: externalReference, floating: externalFloating } = {}, transform = true, whileElementsMounted, open } = options;
 		const [data, setData] = import_react.useState({
@@ -20568,7 +22405,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/offset
 	*/
 	var offset = (options, deps) => {
-		const result = offset$1(options);
+		const result = offset$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20581,7 +22418,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/shift
 	*/
 	var shift = (options, deps) => {
-		const result = shift$1(options);
+		const result = shift$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20593,7 +22430,7 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var limitShift = (options, deps) => {
 		return {
-			fn: limitShift$1(options).fn,
+			fn: limitShift$2(options).fn,
 			options: [options, deps]
 		};
 	};
@@ -20604,7 +22441,7 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/flip
 	*/
 	var flip = (options, deps) => {
-		const result = flip$1(options);
+		const result = flip$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
@@ -20618,1138 +22455,391 @@ var SniffyProfiler = (function(exports) {
 	* @see https://floating-ui.com/docs/size
 	*/
 	var size = (options, deps) => {
-		const result = size$1(options);
+		const result = size$2(options);
 		return {
 			name: result.name,
 			fn: result.fn,
 			options: [options, deps]
 		};
 	};
+	// node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
+	var selectors = {
+		...popupStoreSelectors,
+		disabled: (state) => state.disabled,
+		instantType: (state) => state.instantType,
+		isInstantPhase: (state) => state.isInstantPhase,
+		trackCursorAxis: (state) => state.trackCursorAxis,
+		disableHoverablePopup: (state) => state.disableHoverablePopup,
+		lastOpenChangeReason: (state) => state.openChangeReason,
+		closeOnClick: (state) => state.closeOnClick,
+		appliedTriggerProps: (state, apply) => apply ? state.activeTriggerProps : void 0,
+		closeDelay: (state) => state.closeDelay,
+		adaptiveOrigin: (state) => state.adaptiveOrigin
+	};
 	/**
-	* Provides data to hide the floating element in applicable situations, such as
-	* when it is not in the same clipping context as the reference element.
-	* @see https://floating-ui.com/docs/hide
+	* The store view that detached handle-backed triggers read from. Both the real `TooltipStore` and
+	* the inert fallback store satisfy it, so a trigger can read from whichever store the handle
+	* currently exposes. Narrowed to the members a trigger actually uses — the trigger-data members plus
+	* `setOpen`/`cancelPendingOpen` (called directly by the trigger) and `useSyncedValue` — so the
+	* exposed surface can't bypass the open-change pipeline; on the detached fallback store every one of
+	* these mutations is a no-op.
 	*/
-	var hide$1 = (options, deps) => {
-		const result = hide$2(options);
+	var TooltipStore = class extends ReactStore {
+		constructor(initialState, floatingId, nested) {
+			const triggerElements = new PopupTriggerMap();
+			super(createInitialState(initialState, triggerElements, floatingId, nested), createInitialContext(triggerElements), selectors);
+			_defineProperty(this, "setOpen", (nextOpen, eventDetails) => {
+				applyPopupOpenChange(this, nextOpen, eventDetails, { extraState: { openChangeReason: eventDetails.reason } });
+			});
+		}
+		cancelPendingOpen(event) {
+			this.state.floatingRootContext.dispatchOpenChange(false, createChangeEventDetails(triggerPress, event));
+		}
+	};
+	function createInitialState(initialState, triggerElements, floatingId, nested = false) {
 		return {
-			name: result.name,
-			fn: result.fn,
-			options: [options, deps]
+			...createInitialPopupStoreState(triggerElements, floatingId, nested),
+			disabled: false,
+			instantType: void 0,
+			isInstantPhase: false,
+			trackCursorAxis: "none",
+			disableHoverablePopup: false,
+			openChangeReason: null,
+			closeOnClick: true,
+			closeDelay: 0,
+			adaptiveOrigin: void 0,
+			...initialState
 		};
-	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/useOnFirstRender.mjs
-	function useOnFirstRender(fn) {
-		const ref = import_react.useRef(true);
-		if (ref.current) {
-			ref.current = false;
-			fn();
-		}
 	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/createSelector.mjs
-	/**
-	* The NoOptionalParams type is a utility type that checks if a function has optional or default parameters.
-	* If the function has optional or default parameters, it returns a string literal type with an error message.
-	* Otherwise, it returns the original function type.
-	*
-	* This is used to enforce that the combiner function passed to createSelector does not have optional or default parameters,
-	* as memoization relies on the Function.length property, which does not account for optional or default parameters.
-	*/
-	/**
-	* Creates a selector function that can be used to derive values from the store's state.
-	*
-	* The combiner function can have up to three additional parameters, but it **cannot have optional or default parameters**.
-	*
-	* This function accepts up to six functions and combines them into a single selector function.
-	* The resulting selector will take the state from the combined selectors and any additional parameters required by the combiner.
-	*
-	* The return type of the resulting selector is determined by the return type of the combiner function.
-	*
-	* @example
-	* const selector = createSelector(
-	*  (state) => state.disabled
-	* );
-	*
-	* @example
-	* const selector = createSelector(
-	*   (state) => state.disabled,
-	*   (state) => state.open,
-	*   (disabled, open) => ({ disabled, open })
-	* );
-	*/
-	var createSelector = (a, b, c, d, e, f, ...other) => {
-		if (other.length > 0) throw new Error(formatErrorMessage(1));
-		let selector;
-		if (a && b && c && d && e && f) selector = (state, a1, a2, a3) => {
-			return f(a(state, a1, a2, a3), b(state, a1, a2, a3), c(state, a1, a2, a3), d(state, a1, a2, a3), e(state, a1, a2, a3), a1, a2, a3);
-		};
-		else if (a && b && c && d && e) selector = (state, a1, a2, a3) => {
-			return e(a(state, a1, a2, a3), b(state, a1, a2, a3), c(state, a1, a2, a3), d(state, a1, a2, a3), a1, a2, a3);
-		};
-		else if (a && b && c && d) selector = (state, a1, a2, a3) => {
-			return d(a(state, a1, a2, a3), b(state, a1, a2, a3), c(state, a1, a2, a3), a1, a2, a3);
-		};
-		else if (a && b && c) selector = (state, a1, a2, a3) => {
-			return c(a(state, a1, a2, a3), b(state, a1, a2, a3), a1, a2, a3);
-		};
-		else if (a && b) selector = (state, a1, a2, a3) => {
-			return b(a(state, a1, a2, a3), a1, a2, a3);
-		};
-		else if (a) selector = a;
-		else throw new Error("Missing arguments");
-		return selector;
-	};
-	//#endregion
-	//#region node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
-	/**
-	* @license React
-	* use-sync-external-store-shim/with-selector.production.js
-	*
-	* Copyright (c) Meta Platforms, Inc. and affiliates.
-	*
-	* This source code is licensed under the MIT license found in the
-	* LICENSE file in the root directory of this source tree.
-	*/
-	var require_with_selector_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-		var React = require_react();
-		var shim = require_shim();
-		function is(x, y) {
-			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
-		}
-		var objectIs = "function" === typeof Object.is ? Object.is : is;
-		var useSyncExternalStore = shim.useSyncExternalStore;
-		var useRef = React.useRef;
-		var useEffect = React.useEffect;
-		var useMemo = React.useMemo;
-		var useDebugValue = React.useDebugValue;
-		exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
-			var instRef = useRef(null);
-			if (null === instRef.current) {
-				var inst = {
-					hasValue: !1,
-					value: null
-				};
-				instRef.current = inst;
-			} else inst = instRef.current;
-			instRef = useMemo(function() {
-				function memoizedSelector(nextSnapshot) {
-					if (!hasMemo) {
-						hasMemo = !0;
-						memoizedSnapshot = nextSnapshot;
-						nextSnapshot = selector(nextSnapshot);
-						if (void 0 !== isEqual && inst.hasValue) {
-							var currentSelection = inst.value;
-							if (isEqual(currentSelection, nextSnapshot)) return memoizedSelection = currentSelection;
-						}
-						return memoizedSelection = nextSnapshot;
-					}
-					currentSelection = memoizedSelection;
-					if (objectIs(memoizedSnapshot, nextSnapshot)) return currentSelection;
-					var nextSelection = selector(nextSnapshot);
-					if (void 0 !== isEqual && isEqual(currentSelection, nextSelection)) return memoizedSnapshot = nextSnapshot, currentSelection;
-					memoizedSnapshot = nextSnapshot;
-					return memoizedSelection = nextSelection;
-				}
-				var hasMemo = !1, memoizedSnapshot, memoizedSelection, maybeGetServerSnapshot = void 0 === getServerSnapshot ? null : getServerSnapshot;
-				return [function() {
-					return memoizedSelector(getSnapshot());
-				}, null === maybeGetServerSnapshot ? void 0 : function() {
-					return memoizedSelector(maybeGetServerSnapshot());
-				}];
-			}, [
-				getSnapshot,
-				getServerSnapshot,
-				selector,
-				isEqual
-			]);
-			var value = useSyncExternalStore(subscribe, instRef[0], instRef[1]);
-			useEffect(function() {
-				inst.hasValue = !0;
-				inst.value = value;
-			}, [value]);
-			useDebugValue(value);
-			return value;
-		};
-	}));
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/useStore.mjs
-	var import_with_selector = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = require_with_selector_production();
-	})))();
-	var useStoreImplementation = isReactVersionAtLeast(19) ? useStoreFast : useStoreLegacy;
-	function useStore(store, selector, a1, a2, a3) {
-		return useStoreImplementation(store, selector, a1, a2, a3);
-	}
-	function useStoreR19(store, selector, a1, a2, a3) {
-		const getSelection = import_react.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
-			store,
-			selector,
-			a1,
-			a2,
-			a3
-		]);
-		return (0, import_shim.useSyncExternalStore)(store.subscribe, getSelection, getSelection);
-	}
-	register({
-		before(instance) {
-			instance.syncIndex = 0;
-			if (!instance.didInitialize) {
-				instance.syncTick = 1;
-				instance.syncHooks = [];
-				instance.didChangeStore = true;
-				instance.getSnapshot = () => {
-					let didChange = false;
-					for (let i = 0; i < instance.syncHooks.length; i += 1) {
-						const hook = instance.syncHooks[i];
-						const value = hook.selector(hook.store.state, hook.a1, hook.a2, hook.a3);
-						if (!Object.is(hook.value, value)) {
-							didChange = true;
-							hook.value = value;
-						}
-					}
-					if (didChange) instance.syncTick += 1;
-					return instance.syncTick;
-				};
-			}
-		},
-		after(instance) {
-			if (instance.syncHooks.length > 0) {
-				if (instance.didChangeStore) {
-					instance.didChangeStore = false;
-					instance.subscribe = (onStoreChange) => {
-						const stores = /* @__PURE__ */ new Set();
-						for (const hook of instance.syncHooks) stores.add(hook.store);
-						const unsubscribes = [];
-						for (const store of stores) unsubscribes.push(store.subscribe(onStoreChange));
-						return () => {
-							for (const unsubscribe of unsubscribes) unsubscribe();
-						};
-					};
-				}
-				(0, import_shim.useSyncExternalStore)(instance.subscribe, instance.getSnapshot, instance.getSnapshot);
-			}
-		}
-	});
-	function useStoreFast(store, selector, a1, a2, a3) {
-		const instance = getInstance();
-		if (!instance) return useStoreR19(store, selector, a1, a2, a3);
-		const index = instance.syncIndex;
-		instance.syncIndex += 1;
-		let hook;
-		if (!instance.didInitialize) {
-			hook = {
-				store,
-				selector,
-				a1,
-				a2,
-				a3,
-				value: selector(store.getSnapshot(), a1, a2, a3)
-			};
-			instance.syncHooks.push(hook);
-		} else {
-			hook = instance.syncHooks[index];
-			if (hook.store !== store || hook.selector !== selector || !Object.is(hook.a1, a1) || !Object.is(hook.a2, a2) || !Object.is(hook.a3, a3)) {
-				if (hook.store !== store) instance.didChangeStore = true;
-				hook.store = store;
-				hook.selector = selector;
-				hook.a1 = a1;
-				hook.a2 = a2;
-				hook.a3 = a3;
-				hook.value = selector(store.getSnapshot(), a1, a2, a3);
-			}
-		}
-		return hook.value;
-	}
-	function useStoreLegacy(store, selector, a1, a2, a3) {
-		return (0, import_with_selector.useSyncExternalStoreWithSelector)(store.subscribe, store.getSnapshot, store.getSnapshot, (state) => selector(state, a1, a2, a3));
-	}
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/Store.mjs
-	/**
-	* A data store implementation that allows subscribing to state changes and updating the state.
-	* It uses an observer pattern to notify subscribers when the state changes.
-	*/
-	var Store = class {
-		/**
-		* The current state of the store.
-		* This property is updated immediately when the state changes as a result of calling {@link setState}, {@link update}, or {@link set}.
-		* To subscribe to state changes, use the {@link useState} method. The value returned by {@link useState} is updated after the component renders (similarly to React's useState).
-		* The values can be used directly (to avoid subscribing to the store) in effects or event handlers.
-		*
-		* Do not modify properties in state directly. Instead, use the provided methods to ensure proper state management and listener notification.
-		*/
-		constructor(state) {
-			_defineProperty(
-				this,
-				/**
-				* Registers a listener that will be called whenever the store's state changes.
-				*
-				* @param fn The listener function to be called on state changes.
-				* @returns A function to unsubscribe the listener.
-				*/
-				"subscribe",
-				(fn) => {
-					this.listeners.add(fn);
-					return () => {
-						this.listeners.delete(fn);
-					};
-				}
-			);
-			_defineProperty(
-				this,
-				/**
-				* Returns the current state of the store.
-				*/
-				"getSnapshot",
-				() => {
-					return this.state;
-				}
-			);
-			this.state = state;
-			this.listeners = /* @__PURE__ */ new Set();
-			this.updateTick = 0;
-		}
-		/**
-		* Updates the entire store's state and notifies all registered listeners.
-		*
-		* @param newState The new state to set for the store.
-		*/
-		setState(newState) {
-			if (this.state === newState) return;
-			this.state = newState;
-			this.updateTick += 1;
-			const currentTick = this.updateTick;
-			for (const listener of this.listeners) {
-				if (currentTick !== this.updateTick) return;
-				listener(newState);
-			}
-		}
-		/**
-		* Merges the provided changes into the current state and notifies listeners if there are changes.
-		*
-		* @param changes An object containing the changes to apply to the current state.
-		*/
-		update(changes) {
-			for (const key in changes) if (!Object.is(this.state[key], changes[key])) {
-				this.setState({
-					...this.state,
-					...changes
-				});
-				return;
-			}
-		}
-		/**
-		* Sets a specific key in the store's state to a new value and notifies listeners if the value has changed.
-		*
-		* @param key The key in the store's state to update.
-		* @param value The new value to set for the specified key.
-		*/
-		set(key, value) {
-			if (!Object.is(this.state[key], value)) this.setState({
-				...this.state,
-				[key]: value
-			});
-		}
-		/**
-		* Gives the state a new reference and updates all registered listeners.
-		*/
-		notifyAll() {
-			const newState = { ...this.state };
-			this.setState(newState);
-		}
-		use(selector, a1, a2, a3) {
-			return useStore(this, selector, a1, a2, a3);
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/utils/store/ReactStore.mjs
-	/**
-	* A Store that supports controlled state keys, non-reactive values and provides utility methods for React.
-	*/
-	var ReactStore = class extends Store {
-		/**
-		* Creates a new ReactStore instance.
-		*
-		* @param state Initial state of the store.
-		* @param context Non-reactive context values.
-		* @param selectors Optional selectors for use with `useState`.
-		*/
-		constructor(state, context = {}, selectors) {
-			super(state);
-			this.context = context;
-			this.selectors = selectors;
-		}
-		/**
-		* Non-reactive values such as refs, callbacks, etc.
-		*/
-		/**
-		* Synchronizes a single external value into the store.
-		*
-		* Note that the while the value in `state` is updated immediately, the value returned
-		* by `useState` is updated before the next render (similarly to React's `useState`).
-		*/
-		useSyncedValue(key, value) {
-			import_react.useDebugValue(key);
-			const store = this;
-			useIsoLayoutEffect(() => {
-				if (store.state[key] !== value) store.set(key, value);
-			}, [
-				store,
-				key,
-				value
-			]);
-		}
-		/**
-		* Synchronizes a single external value into the store and
-		* cleans it up (sets to `undefined`) on unmount.
-		*
-		* Note that the while the value in `state` is updated immediately, the value returned
-		* by `useState` is updated before the next render (similarly to React's `useState`).
-		*/
-		useSyncedValueWithCleanup(key, value) {
-			const store = this;
-			useIsoLayoutEffect(() => {
-				if (store.state[key] !== value) store.set(key, value);
-				return () => {
-					store.set(key, void 0);
-				};
-			}, [
-				store,
-				key,
-				value
-			]);
-		}
-		/**
-		* Synchronizes multiple external values into the store.
-		*
-		* Note that the while the values in `state` are updated immediately, the values returned
-		* by `useState` are updated before the next render (similarly to React's `useState`).
-		*/
-		useSyncedValues(statePart) {
-			const store = this;
-			useIsoLayoutEffect(() => {
-				store.update(statePart);
-			}, [store, ...Object.values(statePart)]);
-		}
-		/**
-		* Registers a controllable prop pair (`controlled`, `defaultValue`) for a specific key. If `controlled`
-		* is non-undefined, the store's state at `key` is updated to match `controlled`.
-		*/
-		useControlledProp(key, controlled) {
-			import_react.useDebugValue(key);
-			const store = this;
-			const isControlled = controlled !== void 0;
-			useIsoLayoutEffect(() => {
-				if (isControlled && !Object.is(store.state[key], controlled)) store.setState({
-					...store.state,
-					[key]: controlled
-				});
-			}, [
-				store,
-				key,
-				controlled,
-				isControlled
-			]);
-		}
-		/** Gets the current value from the store using a selector with the provided key.
-		*
-		* @param key Key of the selector to use.
-		*/
-		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
-		}
-		/**
-		* Returns a value from the store's state using a selector function.
-		* Used to subscribe to specific parts of the state.
-		* This methods causes a rerender whenever the selected state changes.
-		*
-		* @param key Key of the selector to use.
-		*/
-		useState(key, a1, a2, a3) {
-			import_react.useDebugValue(key);
-			return useStore(this, this.selectors[key], a1, a2, a3);
-		}
-		/**
-		* Wraps a function with `useStableCallback` to ensure it has a stable reference
-		* and assigns it to the context.
-		*
-		* @param key Key of the event callback. Must be a function in the context.
-		* @param fn Function to assign.
-		*/
-		useContextCallback(key, fn) {
-			import_react.useDebugValue(key);
-			const stableFunction = useStableCallback(fn ?? NOOP);
-			this.context[key] = stableFunction;
-		}
-		/**
-		* Returns a stable setter function for a specific key in the store's state.
-		* It's commonly used to pass as a ref callback to React elements.
-		*
-		* @param key Key of the state to set.
-		*/
-		useStateSetter(key) {
-			const ref = import_react.useRef(void 0);
-			if (ref.current === void 0) ref.current = (value) => {
-				this.set(key, value);
-			};
-			return ref.current;
-		}
-		/**
-		* Observes changes derived from the store's selectors and calls the listener when the selected value changes.
-		*
-		* @param key Key of the selector to observe.
-		* @param listener Listener function called when the selector result changes.
-		*/
-		observe(selector, listener) {
-			let selectFn;
-			if (typeof selector === "function") selectFn = selector;
-			else selectFn = this.selectors[selector];
-			let prevValue = selectFn(this.state);
-			listener(prevValue, prevValue, this);
-			return this.subscribe((nextState) => {
-				const nextValue = selectFn(nextState);
-				if (!Object.is(prevValue, nextValue)) {
-					const oldValue = prevValue;
-					prevValue = nextValue;
-					listener(nextValue, oldValue, this);
-				}
-			});
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
-	var selectors$1 = {
-		open: createSelector((state) => state.open),
-		transitionStatus: createSelector((state) => state.transitionStatus),
-		domReferenceElement: createSelector((state) => state.domReferenceElement),
-		referenceElement: createSelector((state) => state.positionReference ?? state.referenceElement),
-		floatingElement: createSelector((state) => state.floatingElement),
-		floatingId: createSelector((state) => state.floatingId)
-	};
-	var FloatingRootStore = class extends ReactStore {
-		constructor(options) {
-			const { syncOnly, nested, onOpenChange, triggerElements, ...initialState } = options;
-			super({
-				...initialState,
-				positionReference: initialState.referenceElement,
-				domReferenceElement: initialState.referenceElement
-			}, {
-				onOpenChange,
-				dataRef: { current: {} },
-				events: createEventEmitter(),
-				nested,
-				triggerElements
-			}, selectors$1);
-			_defineProperty(
-				this,
-				/**
-				* Syncs the event used by hover logic to distinguish hover-open from click-like interaction.
-				*/
-				"syncOpenEvent",
-				(newOpen, event) => {
-					if (!newOpen || !this.state.open || event != null && isClickLikeEvent(event)) this.context.dataRef.current.openEvent = newOpen ? event : void 0;
-				}
-			);
-			_defineProperty(
-				this,
-				/**
-				* Runs the root-owned side effects for an open state change.
-				*/
-				"dispatchOpenChange",
-				(newOpen, eventDetails) => {
-					this.syncOpenEvent(newOpen, eventDetails.event);
-					const details = {
-						open: newOpen,
-						reason: eventDetails.reason,
-						nativeEvent: eventDetails.event,
-						nested: this.context.nested,
-						triggerElement: eventDetails.trigger
-					};
-					this.context.events.emit("openchange", details);
-				}
-			);
-			_defineProperty(
-				this,
-				/**
-				* Emits the `openchange` event through the internal event emitter and calls the `onOpenChange` handler with the provided arguments.
-				*
-				* @param newOpen The new open state.
-				* @param eventDetails Details about the event that triggered the open state change.
-				*/
-				"setOpen",
-				(newOpen, eventDetails) => {
-					var _this$context$onOpenC2, _this$context2;
-					if (this.syncOnly) {
-						var _this$context$onOpenC, _this$context;
-						(_this$context$onOpenC = (_this$context = this.context).onOpenChange) === null || _this$context$onOpenC === void 0 || _this$context$onOpenC.call(_this$context, newOpen, eventDetails);
-						return;
-					}
-					this.dispatchOpenChange(newOpen, eventDetails);
-					(_this$context$onOpenC2 = (_this$context2 = this.context).onOpenChange) === null || _this$context$onOpenC2 === void 0 || _this$context$onOpenC2.call(_this$context2, newOpen, eventDetails);
-				}
-			);
-			this.syncOnly = syncOnly;
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
-	/**
-	* Keeps a FloatingRootStore in sync with the provided PopupStore.
-	* Uses the provided FloatingRootStore when one exists, otherwise creates one once and updates it on every render.
-	*/
-	function useSyncedFloatingRootContext(options) {
-		const { popupStore, treatPopupAsFloatingElement = false, floatingRootContext: floatingRootContextProp, floatingId, nested, onOpenChange } = options;
-		const open = popupStore.useState("open");
-		const referenceElement = popupStore.useState("activeTriggerElement");
-		const floatingElement = popupStore.useState(treatPopupAsFloatingElement ? "popupElement" : "positionerElement");
-		const triggerElements = popupStore.context.triggerElements;
-		const handleOpenChange = onOpenChange;
-		const internalStoreRef = import_react.useRef(null);
-		if (floatingRootContextProp === void 0 && internalStoreRef.current === null) internalStoreRef.current = new FloatingRootStore({
-			open,
-			transitionStatus: void 0,
-			referenceElement,
-			floatingElement,
-			triggerElements,
-			onOpenChange: handleOpenChange,
-			floatingId,
-			syncOnly: true,
-			nested
-		});
-		const store = floatingRootContextProp ?? internalStoreRef.current;
-		popupStore.useSyncedValue("floatingId", floatingId);
-		useIsoLayoutEffect(() => {
-			const valuesToSync = {
-				open,
-				floatingId,
-				referenceElement,
-				floatingElement
-			};
-			if (isElement(referenceElement)) valuesToSync.domReferenceElement = referenceElement;
-			if (store.state.positionReference === store.state.referenceElement) valuesToSync.positionReference = referenceElement;
-			store.update(valuesToSync);
-		}, [
-			open,
-			floatingId,
-			referenceElement,
-			floatingElement,
-			store
-		]);
-		store.context.onOpenChange = handleOpenChange;
-		store.context.nested = nested;
-		return store;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
-	var FOCUSABLE_POPUP_PROPS = {
-		tabIndex: -1,
-		[FOCUSABLE_ATTRIBUTE]: ""
-	};
-	function usePopupStore(externalStore, createStore, treatPopupAsFloatingElement = false) {
-		const floatingId = useId$1();
-		const nested = useFloatingParentNodeId() != null;
-		const internalStoreRef = import_react.useRef(null);
-		if (externalStore === void 0 && internalStoreRef.current === null) internalStoreRef.current = createStore(floatingId, nested);
-		const store = externalStore ?? internalStoreRef.current;
-		useSyncedFloatingRootContext({
-			popupStore: store,
-			treatPopupAsFloatingElement,
-			floatingRootContext: store.state.floatingRootContext,
-			floatingId,
-			nested,
-			onOpenChange: store.setOpen
-		});
+	function createInitialContext(triggerElements) {
 		return {
-			store,
-			internalStore: internalStoreRef.current
+			popupRef: /*#__PURE__*/ import_react.createRef(),
+			onOpenChange: void 0,
+			onOpenChangeComplete: void 0,
+			triggerElements
 		};
 	}
+	// node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
 	/**
-	* Returns a callback ref that registers/unregisters the trigger element in the store.
+	* Groups all parts of the tooltip.
+	* Doesn't render its own HTML element.
 	*
-	* @param store The Store instance where the trigger should be registered.
+	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 	*/
-	function useTriggerRegistration(id, store) {
-		const registeredElementIdRef = import_react.useRef(null);
-		const registeredElementRef = import_react.useRef(null);
-		return import_react.useCallback((element) => {
-			if (id === void 0) return;
-			let shouldSyncTriggerCount = false;
-			if (registeredElementIdRef.current !== null) {
-				const registeredId = registeredElementIdRef.current;
-				const registeredElement = registeredElementRef.current;
-				const currentElement = store.context.triggerElements.getById(registeredId);
-				if (registeredElement && currentElement === registeredElement) {
-					store.context.triggerElements.delete(registeredId);
-					shouldSyncTriggerCount = true;
-				}
-				registeredElementIdRef.current = null;
-				registeredElementRef.current = null;
-			}
-			if (element !== null) {
-				registeredElementIdRef.current = id;
-				registeredElementRef.current = element;
-				store.context.triggerElements.add(id, element);
-				shouldSyncTriggerCount = true;
-			}
-			if (shouldSyncTriggerCount) {
-				const triggerCount = store.context.triggerElements.size;
-				if (store.select("open") && store.state.triggerCount !== triggerCount) store.set("triggerCount", triggerCount);
-			}
-		}, [store, id]);
-	}
-	function setPopupOpenState(state, open, trigger, preventUnmountOnClose = false) {
-		if (open) state.preventUnmountingOnClose = false;
-		else if (preventUnmountOnClose) state.preventUnmountingOnClose = true;
-		const triggerId = (trigger === null || trigger === void 0 ? void 0 : trigger.id) ?? null;
-		if (triggerId || open) {
-			state.activeTriggerId = triggerId;
-			state.activeTriggerElement = trigger ?? null;
-		}
-	}
-	function attachPreventUnmountOnClose(eventDetails) {
-		let preventUnmountOnClose = false;
-		eventDetails.preventUnmountOnClose = () => {
-			preventUnmountOnClose = true;
-		};
-		return () => preventUnmountOnClose;
-	}
-	/**
-	* Runs the shared open-change sequence for a popup store: notifies `onOpenChange`,
-	* honors cancellation, dispatches the floating root change, maps the reason to an
-	* `instantType`, and commits the state update (synchronously for hover so
-	* `getAnimations()` observes it). Stores supply their own differences via
-	* `extraState` (e.g. the last change reason) and `onBeforeDispatch` (e.g. updating
-	* inline-rect coordinates).
-	*/
-	function applyPopupOpenChange(store, nextOpen, eventDetails, options = {}) {
-		var _store$context$onOpen, _store$context, _options$onBeforeDisp;
-		const reason = eventDetails.reason;
-		const isHover = reason === triggerHover;
-		const isFocusOpen = nextOpen && reason === "trigger-focus";
-		const isDismissClose = !nextOpen && (reason === "trigger-press" || reason === "escape-key");
-		const shouldPreventUnmountOnClose = attachPreventUnmountOnClose(eventDetails);
-		(_store$context$onOpen = (_store$context = store.context).onOpenChange) === null || _store$context$onOpen === void 0 || _store$context$onOpen.call(_store$context, nextOpen, eventDetails);
-		if (eventDetails.isCanceled) return;
-		(_options$onBeforeDisp = options.onBeforeDispatch) === null || _options$onBeforeDisp === void 0 || _options$onBeforeDisp.call(options);
-		store.state.floatingRootContext.dispatchOpenChange(nextOpen, eventDetails);
-		const changeState = () => {
-			const updatedState = {
-				...options.extraState,
-				open: nextOpen
-			};
-			if (isFocusOpen) updatedState.instantType = "focus";
-			else if (isDismissClose) updatedState.instantType = "dismiss";
-			else if (isHover) updatedState.instantType = void 0;
-			setPopupOpenState(updatedState, nextOpen, eventDetails.trigger, shouldPreventUnmountOnClose());
-			store.update(updatedState);
-		};
-		if (isHover) import_react_dom.flushSync(changeState);
-		else changeState();
-	}
-	function useInitialOpenSync(store, openProp, defaultOpen, defaultTriggerId) {
-		useOnFirstRender(() => {
-			if (openProp === void 0 && store.state.open === false && defaultOpen) store.state = {
-				...store.state,
-				open: true,
-				activeTriggerId: defaultTriggerId,
-				preventUnmountingOnClose: false
-			};
-		});
-	}
-	/**
-	* Sets up trigger data forwarding to the store.
-	*
-	* @param triggerId Id of the trigger.
-	* @param triggerElementRef Ref for the trigger DOM element.
-	* @param store The Store instance managing the popup state.
-	* @param stateUpdates An object with state updates to apply when the trigger is active.
-	*/
-	function useTriggerDataForwarding(triggerId, triggerElementRef, store, stateUpdates) {
-		const isMountedByThisTrigger = store.useState("isMountedByTrigger", triggerId);
-		const baseRegisterTrigger = useTriggerRegistration(triggerId, store);
-		const registerTrigger = useStableCallback((element) => {
-			baseRegisterTrigger(element);
-			if (!element) return;
-			const open = store.select("open");
-			const activeTriggerId = store.select("activeTriggerId");
-			if (activeTriggerId === triggerId) {
-				store.update({
-					activeTriggerElement: element,
-					...open ? stateUpdates : null
-				});
-				return;
-			}
-			if (activeTriggerId == null && open) store.update({
-				activeTriggerId: triggerId,
-				activeTriggerElement: element,
-				...stateUpdates
-			});
-		});
-		useIsoLayoutEffect(() => {
-			if (isMountedByThisTrigger) store.update({
-				activeTriggerElement: triggerElementRef.current,
-				...stateUpdates
-			});
-		}, [
-			isMountedByThisTrigger,
-			store,
-			triggerElementRef,
-			...Object.values(stateUpdates)
-		]);
-		return {
-			registerTrigger,
-			isMountedByThisTrigger
-		};
-	}
-	/**
-	* Keeps trigger registration state synchronized while the popup is open.
-	*
-	* When a popup opens without an explicit trigger id and exactly one trigger is registered, that
-	* trigger is claimed as the active trigger. When the active trigger id is still registered but its
-	* element changed, the active element is refreshed. When the active trigger unregisters, the
-	* default path preserves existing ownership so non-closing popup families do not silently claim a
-	* different trigger while staying open.
-	*
-	* If `closeOnActiveTriggerUnmount` is enabled, unregistering the active trigger requests a close
-	* after a microtask so a same-tick replacement trigger with the same id can register first.
-	*
-	* This should be called on the Root part.
-	*
-	* @param store The Store instance managing the popup state.
-	* @param options Options for active trigger unmount behavior.
-	*/
-	function useImplicitActiveTrigger(store, options = {}) {
-		const { closeOnActiveTriggerUnmount = false } = options;
-		const open = store.useState("open");
-		useIsoLayoutEffect(() => {
-			if (!open) {
-				if (store.state.triggerCount !== 0) store.set("triggerCount", 0);
-				return;
-			}
-			const triggerCount = store.context.triggerElements.size;
-			const stateUpdates = {};
-			if (store.state.triggerCount !== triggerCount) stateUpdates.triggerCount = triggerCount;
-			const activeTriggerId = store.select("activeTriggerId");
-			let lostActiveTriggerId = null;
-			if (activeTriggerId) {
-				const activeTriggerElement = store.context.triggerElements.getById(activeTriggerId);
-				if (!activeTriggerElement) lostActiveTriggerId = activeTriggerId;
-				else if (activeTriggerElement !== store.state.activeTriggerElement) stateUpdates.activeTriggerElement = activeTriggerElement;
-			}
-			if (!lostActiveTriggerId && !activeTriggerId && triggerCount === 1) {
-				const iteratorResult = store.context.triggerElements.entries().next();
-				if (!iteratorResult.done) {
-					const [implicitTriggerId, implicitTriggerElement] = iteratorResult.value;
-					stateUpdates.activeTriggerId = implicitTriggerId;
-					stateUpdates.activeTriggerElement = implicitTriggerElement;
-				}
-			}
-			if (stateUpdates.triggerCount !== void 0 || stateUpdates.activeTriggerId !== void 0 || stateUpdates.activeTriggerElement !== void 0) store.update(stateUpdates);
-			if (lostActiveTriggerId) {
-				if (closeOnActiveTriggerUnmount) queueMicrotask(() => {
-					if (store.select("open") && store.select("activeTriggerId") === lostActiveTriggerId && !store.context.triggerElements.getById(lostActiveTriggerId)) {
-						const eventDetails = createChangeEventDetails(none);
-						store.setOpen(false, eventDetails);
-						if (!eventDetails.isCanceled) store.update({
-							activeTriggerId: null,
-							activeTriggerElement: null
-						});
-					}
-				});
-			}
-		}, [
-			open,
-			store,
-			store.useState("triggerCount"),
-			closeOnActiveTriggerUnmount
-		]);
-	}
-	/**
-	* Manages the mounted state of the popup.
-	* Sets up the transition status listeners and handles unmounting when needed.
-	* Updates the `mounted`, `transitionStatus`, and `preventUnmountingOnClose` states in the store.
-	*
-	* @param open Whether the popup is open.
-	* @param store The Store instance managing the popup state.
-	* @param onUnmount Optional callback to be called when the popup is unmounted.
-	*
-	* @returns A function to forcibly unmount the popup.
-	*/
-	function useOpenStateTransitions(open, store, onUnmount) {
-		const { mounted, setMounted, transitionStatus } = useTransitionStatus(open);
-		const preventUnmountingOnClose = store.useState("preventUnmountingOnClose");
-		const syncedPreventUnmountingOnClose = open ? false : preventUnmountingOnClose;
+	var TooltipRoot = fastComponent(function TooltipRoot(props) {
+		const { disabled: disabled$1 = false, defaultOpen = false, open: openProp, disableHoverablePopup = false, trackCursorAxis = "none", actionsRef, onOpenChange, onOpenChangeComplete, handle, triggerId: triggerIdProp, defaultTriggerId: defaultTriggerIdProp = null, children } = props;
+		const store = usePopupRootStore((floatingId, nested) => new TooltipStore({
+			open: defaultOpen,
+			openProp,
+			activeTriggerId: defaultTriggerIdProp,
+			triggerIdProp
+		}, floatingId, nested));
+		store.useControlledProp("openProp", openProp);
+		store.useControlledProp("triggerIdProp", triggerIdProp);
+		store.useContextCallback("onOpenChange", onOpenChange);
+		store.useContextCallback("onOpenChangeComplete", onOpenChangeComplete);
+		const openState = store.useState("open");
+		const open = !disabled$1 && openState;
+		const activeTriggerId = store.useState("activeTriggerId");
+		const mounted = store.useState("mounted");
+		const payload = store.useState("payload");
 		store.useSyncedValues({
-			mounted,
-			transitionStatus,
-			preventUnmountingOnClose: syncedPreventUnmountingOnClose
+			trackCursorAxis,
+			disableHoverablePopup,
+			disabled: disabled$1
 		});
-		const forceUnmount = useStableCallback(() => {
-			var _store$context$onOpen2, _store$context2;
-			setMounted(false);
-			store.update({
-				activeTriggerId: null,
-				activeTriggerElement: null,
-				mounted: false,
-				preventUnmountingOnClose: false
-			});
-			onUnmount === null || onUnmount === void 0 || onUnmount();
-			(_store$context$onOpen2 = (_store$context2 = store.context).onOpenChangeComplete) === null || _store$context$onOpen2 === void 0 || _store$context$onOpen2.call(_store$context2, false);
-		});
-		useOpenChangeComplete({
-			enabled: mounted && !open && !syncedPreventUnmountingOnClose,
-			open,
-			ref: store.context.popupRef,
-			onComplete() {
-				if (!open) forceUnmount();
-			}
-		});
-		return {
-			forceUnmount,
-			transitionStatus
-		};
-	}
-	function usePopupInteractionProps(store, statePart) {
-		store.useSyncedValues(statePart);
-		useIsoLayoutEffect(() => () => {
-			store.update({
-				activeTriggerProps: EMPTY_OBJECT,
-				inactiveTriggerProps: EMPTY_OBJECT,
-				popupProps: EMPTY_OBJECT
-			});
-		}, [store]);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
-	/**
-	* Data structure to keep track of popup trigger elements by their IDs.
-	* Uses both a set of Elements and a map of IDs to Elements for efficient lookups.
-	*/
-	var PopupTriggerMap = class {
-		constructor() {
-			this.elementsSet = /* @__PURE__ */ new Set();
-			this.idMap = /* @__PURE__ */ new Map();
-		}
-		/**
-		* Adds a trigger element with the given ID.
-		*
-		* Note: The provided element is assumed to not be registered under multiple IDs.
-		*/
-		add(id, element) {
-			const existingElement = this.idMap.get(id);
-			if (existingElement === element) return;
-			if (existingElement !== void 0) this.elementsSet.delete(existingElement);
-			this.elementsSet.add(element);
-			this.idMap.set(id, element);
-		}
-		/**
-		* Removes the trigger element with the given ID.
-		*/
-		delete(id) {
-			const element = this.idMap.get(id);
-			if (element) {
-				this.elementsSet.delete(element);
-				this.idMap.delete(id);
-			}
-		}
-		/**
-		* Whether the given element is registered as a trigger.
-		*/
-		hasElement(element) {
-			return this.elementsSet.has(element);
-		}
-		/**
-		* Whether there is a registered trigger element matching the given predicate.
-		*/
-		hasMatchingElement(predicate) {
-			for (const element of this.elementsSet) if (predicate(element)) return true;
-			return false;
-		}
-		/**
-		* Returns the trigger element associated with the given ID, or undefined if no such element exists.
-		*/
-		getById(id) {
-			return this.idMap.get(id);
-		}
-		/**
-		* Returns an iterable of all registered trigger entries, where each entry is a tuple of [id, element].
-		*/
-		entries() {
-			return this.idMap.entries();
-		}
-		/**
-		* Returns an iterable of all registered trigger elements.
-		*/
-		elements() {
-			return this.elementsSet.values();
-		}
-		/**
-		* Returns the number of registered trigger elements.
-		*/
-		get size() {
-			return this.idMap.size;
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/utils/getEmptyRootContext.mjs
-	function getEmptyRootContext() {
-		return new FloatingRootStore({
-			open: false,
-			transitionStatus: void 0,
-			floatingElement: null,
-			referenceElement: null,
-			triggerElements: new PopupTriggerMap(),
-			floatingId: void 0,
-			syncOnly: false,
-			nested: false,
-			onOpenChange: void 0
-		});
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popups/store.mjs
-	/**
-	* State common to all popup stores.
-	*/
-	function createInitialPopupStoreState() {
-		return {
-			open: false,
-			openProp: void 0,
-			mounted: false,
-			transitionStatus: void 0,
-			floatingRootContext: getEmptyRootContext(),
-			floatingId: void 0,
-			triggerCount: 0,
-			preventUnmountingOnClose: false,
-			payload: void 0,
-			activeTriggerId: null,
-			activeTriggerElement: null,
-			triggerIdProp: void 0,
-			popupElement: null,
-			positionerElement: null,
-			activeTriggerProps: EMPTY_OBJECT,
-			inactiveTriggerProps: EMPTY_OBJECT,
-			popupProps: EMPTY_OBJECT
-		};
-	}
-	function createPopupFloatingRootContext(triggerElements, floatingId, nested = false) {
-		return new FloatingRootStore({
-			open: false,
-			transitionStatus: void 0,
-			floatingElement: null,
-			referenceElement: null,
-			triggerElements,
-			floatingId,
-			syncOnly: true,
-			nested,
-			onOpenChange: void 0
-		});
-	}
-	var activeTriggerIdSelector = createSelector((state) => state.triggerIdProp ?? state.activeTriggerId);
-	var openSelector = createSelector((state) => state.openProp ?? state.open);
-	var popupIdSelector = createSelector((state) => {
-		var _state$popupElement;
-		return (((_state$popupElement = state.popupElement) === null || _state$popupElement === void 0 ? void 0 : _state$popupElement.id) ?? state.floatingId) || void 0;
-	});
-	function triggerOwnsOpenPopup(state, triggerId) {
-		return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) === triggerId;
-	}
-	function triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) {
-		if (triggerOwnsOpenPopup(state, triggerId)) return true;
-		return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) == null && state.triggerCount === 1;
-	}
-	var popupStoreSelectors = {
-		open: openSelector,
-		mounted: createSelector((state) => state.mounted),
-		transitionStatus: createSelector((state) => state.transitionStatus),
-		floatingRootContext: createSelector((state) => state.floatingRootContext),
-		triggerCount: createSelector((state) => state.triggerCount),
-		preventUnmountingOnClose: createSelector((state) => state.preventUnmountingOnClose),
-		payload: createSelector((state) => state.payload),
-		activeTriggerId: activeTriggerIdSelector,
-		activeTriggerElement: createSelector((state) => state.mounted ? state.activeTriggerElement : null),
-		popupId: popupIdSelector,
-		/**
-		* Whether the trigger with the given ID was used to open the popup.
-		*/
-		isTriggerActive: createSelector((state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId),
-		/**
-		* Whether the popup is open and was activated by a trigger with the given ID.
-		*/
-		isOpenedByTrigger: createSelector((state, triggerId) => triggerOwnsOpenPopup(state, triggerId)),
-		/**
-		* Whether the popup is mounted and was activated by a trigger with the given ID.
-		*/
-		isMountedByTrigger: createSelector((state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId && state.mounted),
-		triggerProps: createSelector((state, isActive) => isActive ? state.activeTriggerProps : state.inactiveTriggerProps),
-		/**
-		* Popup id for the trigger that currently owns the open popup.
-		*/
-		triggerPopupId: createSelector((state, triggerId) => triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) ? popupIdSelector(state) : void 0),
-		popupProps: createSelector((state) => state.popupProps),
-		popupElement: createSelector((state) => state.popupElement),
-		positionerElement: createSelector((state) => state.positionerElement)
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
-	function useFloatingRootContext(options) {
-		const { open = false, onOpenChange, elements = {} } = options;
-		const floatingId = useId$1();
-		const nested = useFloatingParentNodeId() != null;
-		const store = useRefWithInit(() => new FloatingRootStore({
-			open,
-			transitionStatus: void 0,
-			onOpenChange,
-			referenceElement: elements.reference ?? null,
-			floatingElement: elements.floating ?? null,
-			triggerElements: new PopupTriggerMap(),
-			floatingId,
-			syncOnly: false,
-			nested
-		})).current;
+		useImplicitActiveTrigger(store, { closeOnActiveTriggerUnmount: true });
+		const { forceUnmount, transitionStatus } = useOpenStateTransitions(open, store);
+		const isInstantPhase = store.useState("isInstantPhase");
+		const instantType = store.useState("instantType");
+		const lastOpenChangeReason = store.useState("lastOpenChangeReason");
+		const previousInstantTypeRef = import_react.useRef(null);
 		useIsoLayoutEffect(() => {
-			const valuesToSync = {
-				open,
-				floatingId
-			};
-			if (elements.reference !== void 0) {
-				valuesToSync.referenceElement = elements.reference;
-				valuesToSync.domReferenceElement = isElement(elements.reference) ? elements.reference : null;
-			}
-			if (elements.floating !== void 0) valuesToSync.floatingElement = elements.floating;
-			store.update(valuesToSync);
+			if (openState && disabled$1) store.setOpen(false, createChangeEventDetails(disabled));
 		}, [
-			open,
-			floatingId,
-			elements.reference,
-			elements.floating,
+			openState,
+			disabled$1,
 			store
 		]);
-		store.context.onOpenChange = onOpenChange;
-		store.context.nested = nested;
-		return store;
+		useIsoLayoutEffect(() => {
+			if (transitionStatus === "ending" && lastOpenChangeReason === "none" || transitionStatus !== "ending" && isInstantPhase) {
+				if (instantType !== "delay") previousInstantTypeRef.current = instantType;
+				store.set("instantType", "delay");
+			} else if (previousInstantTypeRef.current !== null) {
+				store.set("instantType", previousInstantTypeRef.current);
+				previousInstantTypeRef.current = null;
+			}
+		}, [
+			transitionStatus,
+			isInstantPhase,
+			lastOpenChangeReason,
+			instantType,
+			store
+		]);
+		useIsoLayoutEffect(() => {
+			if (open) {
+				if (activeTriggerId == null) store.set("payload", void 0);
+			}
+		}, [
+			store,
+			activeTriggerId,
+			open
+		]);
+		import_react.useImperativeHandle(actionsRef, () => ({
+			unmount: forceUnmount,
+			close: () => store.setOpen(false, createChangeEventDetails(imperativeAction))
+		}), [forceUnmount, store]);
+		const shouldRenderInteractions = open || mounted || !disabled$1 && trackCursorAxis !== "none";
+		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(TooltipRootContext.Provider, {
+			value: store,
+			children: [
+				handle && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(PopupHandleAttachment, {
+					handle,
+					store
+				}),
+				shouldRenderInteractions && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipInteractions, {
+					store,
+					disabled: disabled$1,
+					trackCursorAxis
+				}),
+				typeof children === "function" ? children({ payload }) : children
+			]
+		});
+	});
+	function TooltipInteractions({ store, disabled, trackCursorAxis }) {
+		const floatingRootContext = store.useState("floatingRootContext");
+		const dismiss = useDismiss(floatingRootContext, {
+			enabled: !disabled,
+			referencePress: () => store.select("closeOnClick")
+		});
+		const clientPoint = useClientPoint(floatingRootContext, {
+			enabled: !disabled && trackCursorAxis !== "none",
+			axis: trackCursorAxis === "none" ? void 0 : trackCursorAxis
+		});
+		const triggerProps = import_react.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
+		usePopupInteractionProps(store, {
+			activeTriggerProps: triggerProps,
+			inactiveTriggerProps: triggerProps,
+			popupProps: dismiss.floating ?? EMPTY_OBJECT
+		});
+		return null;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
+	// node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
+	/**
+	* Holds the provider's `delay` value. `closeDelay` is handled by the delay group.
+	*/
+	var TooltipProviderContext = /*#__PURE__*/ import_react.createContext(void 0);
+	function useTooltipProviderContext() {
+		return import_react.useContext(TooltipProviderContext);
+	}
+	// node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
+	var TOOLTIP_TRIGGER_IDENTIFIER = "data-base-ui-tooltip-trigger";
+	function getTargetElement(event) {
+		const target = getTarget(event);
+		return isElement(target) ? target : null;
+	}
+	/**
+	* An element to attach the tooltip to.
+	* Renders a `<button>` element.
+	*
+	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
+	*/
+	var TooltipTrigger = fastComponentRef(function TooltipTrigger(componentProps, forwardedRef) {
+		const { render, className, style, handle, payload, disabled: disabledProp, delay, closeOnClick = true, closeDelay, id: idProp, ...elementProps } = componentProps;
+		const rootContext = useTooltipRootContext(true);
+		const store = usePopupHandleStore(handle) ?? rootContext;
+		if (!store) throw new Error(formatErrorMessage(82));
+		const thisTriggerId = useBaseUiId(idProp);
+		const isTriggerActive = store.useState("isTriggerActive", thisTriggerId);
+		const isOpenedByThisTrigger = store.useState("isOpenedByTrigger", thisTriggerId);
+		const floatingRootContext = store.useState("floatingRootContext");
+		const triggerElementRef = import_react.useRef(null);
+		const closeDelayWithDefault = closeDelay ?? 0;
+		const { registerTrigger, isMountedByThisTrigger } = useTriggerDataForwarding(thisTriggerId, triggerElementRef, store, {
+			payload,
+			closeOnClick,
+			closeDelay: closeDelayWithDefault
+		});
+		const providerDelay = useTooltipProviderContext();
+		const { activeIdRef, delayRef, isInstantPhase, hasProvider } = useDelayGroup(floatingRootContext, { open: isOpenedByThisTrigger });
+		const hoverInteraction = useHoverInteractionSharedState(floatingRootContext);
+		store.useSyncedValue("isInstantPhase", isInstantPhase);
+		const rootDisabled = store.useState("disabled");
+		const disabled = disabledProp ?? rootDisabled;
+		const disabledRef = useValueAsRef(disabled);
+		const trackCursorAxis = store.useState("trackCursorAxis");
+		const disableHoverablePopup = store.useState("disableHoverablePopup");
+		const isNestedTriggerHoveredRef = import_react.useRef(false);
+		const nestedTriggerOpenTimeout = useTimeout();
+		const pointerTypeRef = import_react.useRef(void 0);
+		function getOpenDelay() {
+			if (hasProvider && activeIdRef.current != null) return 0;
+			return delay ?? providerDelay ?? 600;
+		}
+		function isEnabledNestedTriggerTarget(target) {
+			const triggerEl = triggerElementRef.current;
+			if (!triggerEl || !target) return false;
+			const nearestTrigger = closest(target, `[${TOOLTIP_TRIGGER_IDENTIFIER}]`);
+			return nearestTrigger !== null && nearestTrigger !== triggerEl && contains(triggerEl, nearestTrigger);
+		}
+		function detectNestedTriggerHover(target) {
+			const nestedTriggerHovered = isEnabledNestedTriggerTarget(target);
+			isNestedTriggerHoveredRef.current = nestedTriggerHovered;
+			if (nestedTriggerHovered) {
+				hoverInteraction.openChangeTimeout.clear();
+				hoverInteraction.restTimeout.clear();
+				hoverInteraction.restTimeoutPending = false;
+				nestedTriggerOpenTimeout.clear();
+			}
+			return nestedTriggerHovered;
+		}
+		const hoverProps = useHoverReferenceInteraction(floatingRootContext, {
+			enabled: !disabled,
+			mouseOnly: true,
+			move: false,
+			handleClose: !disableHoverablePopup && trackCursorAxis !== "both" ? safePolygon() : null,
+			restMs: getOpenDelay,
+			delay() {
+				if (closeDelay == null && hasProvider) return { close: getDelay(delayRef.current, "close") };
+				return { close: closeDelayWithDefault };
+			},
+			triggerElementRef,
+			isActiveTrigger: isTriggerActive,
+			isClosing: () => store.select("transitionStatus") === "ending",
+			shouldOpen() {
+				return !isNestedTriggerHoveredRef.current;
+			}
+		});
+		const focusProps = useFocus(floatingRootContext, { enabled: !disabled }).reference;
+		const handleNestedTriggerHover = (event) => {
+			const wasNestedTriggerHovered = isNestedTriggerHoveredRef.current;
+			const target = getTargetElement(event);
+			const nestedTriggerHovered = detectNestedTriggerHover(target);
+			const triggerEl = triggerElementRef.current;
+			const targetInsideTrigger = triggerEl && target && contains(triggerEl, target);
+			if (nestedTriggerHovered && store.select("open") && store.select("lastOpenChangeReason") === "trigger-hover") {
+				store.setOpen(false, createChangeEventDetails(triggerHover, event));
+				return;
+			}
+			if (wasNestedTriggerHovered && !nestedTriggerHovered && targetInsideTrigger && !disabledRef.current && !store.select("open") && triggerEl && isMouseLikePointerType(pointerTypeRef.current)) {
+				const open = () => {
+					if (!isNestedTriggerHoveredRef.current && !disabledRef.current && !store.select("open")) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerEl));
+				};
+				const openDelay = getOpenDelay();
+				if (openDelay === 0) {
+					nestedTriggerOpenTimeout.clear();
+					open();
+				} else nestedTriggerOpenTimeout.start(openDelay, open);
+			}
+		};
+		const rootTriggerProps = store.useState("appliedTriggerProps", isMountedByThisTrigger || trackCursorAxis !== "none");
+		return useRenderElement("button", componentProps, {
+			state: { open: isOpenedByThisTrigger },
+			ref: [
+				forwardedRef,
+				registerTrigger,
+				triggerElementRef
+			],
+			props: [
+				hoverProps,
+				focusProps,
+				rootTriggerProps,
+				{
+					onMouseOver(event) {
+						handleNestedTriggerHover(event.nativeEvent);
+					},
+					onFocus(event) {
+						if (isEnabledNestedTriggerTarget(getTargetElement(event.nativeEvent))) event.preventBaseUIHandler();
+					},
+					onMouseLeave() {
+						isNestedTriggerHoveredRef.current = false;
+						nestedTriggerOpenTimeout.clear();
+						pointerTypeRef.current = void 0;
+					},
+					onPointerEnter(event) {
+						pointerTypeRef.current = event.pointerType;
+					},
+					onPointerDown(event) {
+						pointerTypeRef.current = event.pointerType;
+						store.set("closeOnClick", closeOnClick);
+						if (closeOnClick && !store.select("open")) store.cancelPendingOpen(event.nativeEvent);
+					},
+					onClick(event) {
+						if (closeOnClick && !store.select("open")) store.cancelPendingOpen(event.nativeEvent);
+					},
+					id: thisTriggerId,
+					[triggerDisabled]: disabled ? "" : void 0,
+					[TOOLTIP_TRIGGER_IDENTIFIER]: disabled ? void 0 : ""
+				},
+				elementProps
+			],
+			stateAttributesMapping: triggerOpenStateMapping
+		});
+	});
+	// node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
+	var TooltipPortalContext = /*#__PURE__*/ import_react.createContext(void 0);
+	function useTooltipPortalContext() {
+		const value = import_react.useContext(TooltipPortalContext);
+		if (value === void 0) throw new Error(formatErrorMessage(70));
+		return value;
+	}
+	// node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
+	/**
+	* `FloatingPortal` includes tabbable logic handling for focus management.
+	* For components that don't need tabbable logic, use `FloatingPortalLite`.
+	* @internal
+	*/
+	var FloatingPortalLite = /*#__PURE__*/ import_react.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
+		const { children, container, className, render, style, ...elementProps } = componentProps;
+		const { node: portalNode, subtree: portalSubtree } = useFloatingPortalNode({
+			container,
+			ref: forwardedRef,
+			componentProps,
+			elementProps
+		});
+		if (!portalSubtree && !portalNode) return null;
+		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import_react_dom.createPortal(children, portalNode)] });
+	});
+	// node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
+	/**
+	* A portal element that moves the popup to a different part of the DOM.
+	* By default, the portal element is appended to `<body>`.
+	* Renders a `<div>` element.
+	*
+	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
+	*/
+	var TooltipPortal = /*#__PURE__*/ import_react.forwardRef(function TooltipPortal(props, forwardedRef) {
+		const { keepMounted = false, ...portalProps } = props;
+		if (!(useTooltipRootContext().useState("mounted") || keepMounted)) return null;
+		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipPortalContext.Provider, {
+			value: keepMounted,
+			children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingPortalLite, {
+				ref: forwardedRef,
+				...portalProps
+			})
+		});
+	});
+	// node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
+	var TooltipPositionerContext = /*#__PURE__*/ import_react.createContext(void 0);
+	function useTooltipPositionerContext() {
+		const context = import_react.useContext(TooltipPositionerContext);
+		if (context === void 0) throw new Error(formatErrorMessage(71));
+		return context;
+	}
+	// node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
 	/**
 	* Provides data to position a floating element and context to add interactions.
+	* The caller supplies the root store, which owns the reference and floating elements.
 	* @see https://floating-ui.com/docs/useFloating
 	*/
-	function useFloating(options = {}) {
-		const { nodeId, externalTree } = options;
-		const internalStore = useFloatingRootContext(options);
-		const store = options.rootContext || internalStore;
+	function useBaseUIFloating(options) {
+		const { nodeId, externalTree, rootContext: store } = options;
 		const referenceElement = store.useState("referenceElement");
 		const floatingElement = store.useState("floatingElement");
 		const domReferenceElement = store.useState("domReferenceElement");
 		const open = store.useState("open");
 		const floatingId = store.useState("floatingId");
 		const [positionReference, setPositionReferenceRaw] = import_react.useState(null);
-		const [localDomReference, setLocalDomReference] = import_react.useState(void 0);
-		const [localFloatingElement, setLocalFloatingElement] = import_react.useState(void 0);
 		const domReferenceRef = import_react.useRef(null);
 		const tree = useFloatingTree(externalTree);
 		const storeElements = import_react.useMemo(() => ({
@@ -21761,18 +22851,13 @@ var SniffyProfiler = (function(exports) {
 			floatingElement,
 			domReferenceElement
 		]);
-		const position = useFloating$1({
+		const position = useFloating({
 			...options,
 			elements: {
 				...storeElements,
 				...positionReference && { reference: positionReference }
 			}
 		});
-		const localDomReferenceElement = isElement(localDomReference) ? localDomReference : null;
-		const syncedFloatingElement = localFloatingElement === void 0 ? store.state.floatingElement : localFloatingElement;
-		store.useSyncedValue("referenceElement", localDomReference ?? null);
-		store.useSyncedValue("domReferenceElement", localDomReference === void 0 ? domReferenceElement : localDomReferenceElement);
-		store.useSyncedValue("floatingElement", syncedFloatingElement);
 		const setPositionReference = import_react.useCallback((node) => {
 			const computedPositionReference = isElement(node) ? {
 				getBoundingClientRect: () => node.getBoundingClientRect(),
@@ -21782,29 +22867,11 @@ var SniffyProfiler = (function(exports) {
 			setPositionReferenceRaw(computedPositionReference);
 			position.refs.setReference(computedPositionReference);
 		}, [position.refs]);
-		const setReference = import_react.useCallback((node) => {
-			if (isElement(node) || node === null) {
-				domReferenceRef.current = node;
-				setLocalDomReference(node);
-			}
-			if (isElement(position.refs.reference.current) || position.refs.reference.current === null || node !== null && !isElement(node)) position.refs.setReference(node);
-		}, [position.refs, setLocalDomReference]);
-		const setFloating = import_react.useCallback((node) => {
-			setLocalFloatingElement(node);
-			position.refs.setFloating(node);
-		}, [position.refs]);
 		const refs = import_react.useMemo(() => ({
 			...position.refs,
-			setReference,
-			setFloating,
 			setPositionReference,
 			domReference: domReferenceRef
-		}), [
-			position.refs,
-			setReference,
-			setFloating,
-			setPositionReference
-		]);
+		}), [position.refs, setPositionReference]);
 		const elements = import_react.useMemo(() => ({
 			...position.elements,
 			domReference: domReferenceElement
@@ -21851,1235 +22918,17 @@ var SniffyProfiler = (function(exports) {
 			store
 		]);
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
-	var isMacSafari = mac && webkit;
+	// node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
 	/**
-	* Opens the floating element while the reference element has focus, like CSS
-	* `:focus`.
-	* @see https://floating-ui.com/docs/useFocus
-	*/
-	function useFocus(context, props = {}) {
-		const { enabled = true, delay } = props;
-		const store = "rootStore" in context ? context.rootStore : context;
-		const { events, dataRef } = store.context;
-		const blockFocusRef = import_react.useRef(false);
-		const blockedReferenceRef = import_react.useRef(null);
-		const keyboardModalityRef = import_react.useRef(true);
-		const timeout = useTimeout();
-		import_react.useEffect(() => {
-			const domReference = store.select("domReferenceElement");
-			if (!enabled) return;
-			const win = getWindow(domReference);
-			function onBlur() {
-				const currentDomReference = store.select("domReferenceElement");
-				if (!store.select("open") && isHTMLElement(currentDomReference) && currentDomReference === activeElement(ownerDocument(currentDomReference))) blockFocusRef.current = true;
-			}
-			function onKeyDown() {
-				keyboardModalityRef.current = true;
-			}
-			function onPointerDown() {
-				keyboardModalityRef.current = false;
-			}
-			return mergeCleanups(addEventListener(win, "blur", onBlur), isMacSafari && addEventListener(win, "keydown", onKeyDown, true), isMacSafari && addEventListener(win, "pointerdown", onPointerDown, true));
-		}, [store, enabled]);
-		import_react.useEffect(() => {
-			if (!enabled) return;
-			function onOpenChangeLocal(details) {
-				if (details.reason === "trigger-press" || details.reason === "escape-key") {
-					const referenceElement = store.select("domReferenceElement");
-					if (isElement(referenceElement)) {
-						blockedReferenceRef.current = referenceElement;
-						blockFocusRef.current = true;
-					}
-				}
-			}
-			events.on("openchange", onOpenChangeLocal);
-			return () => {
-				events.off("openchange", onOpenChangeLocal);
-			};
-		}, [
-			events,
-			enabled,
-			store
-		]);
-		const reference = import_react.useMemo(() => {
-			function resetBlockedFocus() {
-				blockFocusRef.current = false;
-				blockedReferenceRef.current = null;
-			}
-			return {
-				onMouseLeave() {
-					resetBlockedFocus();
-				},
-				onFocus(event) {
-					const focusTarget = event.currentTarget;
-					if (blockFocusRef.current) {
-						if (blockedReferenceRef.current === focusTarget) return;
-						resetBlockedFocus();
-					}
-					const target = getTarget(event.nativeEvent);
-					if (isElement(target)) {
-						if (isMacSafari && !event.relatedTarget) {
-							if (!keyboardModalityRef.current && !isTypeableElement(target)) return;
-						} else if (!matchesFocusVisible(target)) return;
-					}
-					const movedFromOtherEnabledTrigger = isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements);
-					const { nativeEvent, currentTarget } = event;
-					const delayValue = typeof delay === "function" ? delay() : delay;
-					if (store.select("open") && movedFromOtherEnabledTrigger || delayValue === 0 || delayValue === void 0) {
-						store.setOpen(true, createChangeEventDetails(triggerFocus, nativeEvent, currentTarget));
-						return;
-					}
-					timeout.start(delayValue, () => {
-						if (blockFocusRef.current) return;
-						store.setOpen(true, createChangeEventDetails(triggerFocus, nativeEvent, currentTarget));
-					});
-				},
-				onBlur(event) {
-					resetBlockedFocus();
-					const relatedTarget = event.relatedTarget;
-					const nativeEvent = event.nativeEvent;
-					const movedToFocusGuard = isElement(relatedTarget) && relatedTarget.hasAttribute(createAttribute("focus-guard")) && relatedTarget.getAttribute("data-type") === "outside";
-					timeout.start(0, () => {
-						var _dataRef$current$floa;
-						const domReference = store.select("domReferenceElement");
-						const activeEl = activeElement(ownerDocument(domReference));
-						if (!relatedTarget && activeEl === domReference) return;
-						if (contains((_dataRef$current$floa = dataRef.current.floatingContext) === null || _dataRef$current$floa === void 0 ? void 0 : _dataRef$current$floa.refs.floating.current, activeEl) || contains(domReference, activeEl) || movedToFocusGuard) return;
-						if (isTargetInsideEnabledTrigger(relatedTarget ?? activeEl, store.context.triggerElements)) return;
-						store.setOpen(false, createChangeEventDetails(triggerFocus, nativeEvent));
-					});
-				}
-			};
-		}, [
-			dataRef,
-			delay,
-			store,
-			timeout
-		]);
-		return import_react.useMemo(() => enabled ? {
-			reference,
-			trigger: reference
-		} : {}, [enabled, reference]);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
-	var HoverInteraction = class HoverInteraction {
-		constructor() {
-			_defineProperty(this, "dispose", () => {
-				this.openChangeTimeout.clear();
-				this.restTimeout.clear();
-			});
-			_defineProperty(this, "disposeEffect", () => {
-				return this.dispose;
-			});
-			this.pointerType = void 0;
-			this.interactedInside = false;
-			this.handler = void 0;
-			this.blockMouseMove = true;
-			this.performedPointerEventsMutation = false;
-			this.pointerEventsScopeElement = null;
-			this.pointerEventsReferenceElement = null;
-			this.pointerEventsFloatingElement = null;
-			this.restTimeoutPending = false;
-			this.openChangeTimeout = new Timeout();
-			this.restTimeout = new Timeout();
-			this.handleCloseOptions = void 0;
-		}
-		static create() {
-			return new HoverInteraction();
-		}
-	};
-	var pointerEventsMutationOwnerByScopeElement = /* @__PURE__ */ new WeakMap();
-	function clearSafePolygonPointerEventsMutation(instance) {
-		if (!instance.performedPointerEventsMutation) return;
-		const scopeElement = instance.pointerEventsScopeElement;
-		if (scopeElement && pointerEventsMutationOwnerByScopeElement.get(scopeElement) === instance) {
-			var _instance$pointerEven, _instance$pointerEven2, _instance$pointerEven3;
-			(_instance$pointerEven = instance.pointerEventsScopeElement) === null || _instance$pointerEven === void 0 || _instance$pointerEven.style.removeProperty("pointer-events");
-			(_instance$pointerEven2 = instance.pointerEventsReferenceElement) === null || _instance$pointerEven2 === void 0 || _instance$pointerEven2.style.removeProperty("pointer-events");
-			(_instance$pointerEven3 = instance.pointerEventsFloatingElement) === null || _instance$pointerEven3 === void 0 || _instance$pointerEven3.style.removeProperty("pointer-events");
-			pointerEventsMutationOwnerByScopeElement.delete(scopeElement);
-		}
-		instance.performedPointerEventsMutation = false;
-		instance.pointerEventsScopeElement = null;
-		instance.pointerEventsReferenceElement = null;
-		instance.pointerEventsFloatingElement = null;
-	}
-	function applySafePolygonPointerEventsMutation(instance, options) {
-		const { scopeElement, referenceElement, floatingElement } = options;
-		const existingOwner = pointerEventsMutationOwnerByScopeElement.get(scopeElement);
-		if (existingOwner && existingOwner !== instance) clearSafePolygonPointerEventsMutation(existingOwner);
-		clearSafePolygonPointerEventsMutation(instance);
-		instance.performedPointerEventsMutation = true;
-		instance.pointerEventsScopeElement = scopeElement;
-		instance.pointerEventsReferenceElement = referenceElement;
-		instance.pointerEventsFloatingElement = floatingElement;
-		pointerEventsMutationOwnerByScopeElement.set(scopeElement, instance);
-		scopeElement.style.pointerEvents = "none";
-		referenceElement.style.pointerEvents = "auto";
-		floatingElement.style.pointerEvents = "auto";
-	}
-	function useHoverInteractionSharedState(store) {
-		const data = store.context.dataRef.current;
-		const instance = useRefWithInit(() => data.hoverInteractionState ?? HoverInteraction.create()).current;
-		if (!data.hoverInteractionState) data.hoverInteractionState = instance;
-		useOnMount(data.hoverInteractionState.disposeEffect);
-		return data.hoverInteractionState;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
-	/**
-	* Provides hover interactions that should be attached to the floating element.
-	*/
-	function useHoverFloatingInteraction(context, parameters = {}) {
-		const { enabled = true, closeDelay: closeDelayProp = 0, nodeId: nodeIdProp } = parameters;
-		const store = "rootStore" in context ? context.rootStore : context;
-		const open = store.useState("open");
-		const floatingElement = store.useState("floatingElement");
-		const domReferenceElement = store.useState("domReferenceElement");
-		const { dataRef } = store.context;
-		const tree = useFloatingTree();
-		const parentId = useFloatingParentNodeId();
-		const instance = useHoverInteractionSharedState(store);
-		const childClosedTimeout = useTimeout();
-		const isClickLikeOpenEvent$2 = useStableCallback(() => {
-			var _dataRef$current$open;
-			return isClickLikeOpenEvent((_dataRef$current$open = dataRef.current.openEvent) === null || _dataRef$current$open === void 0 ? void 0 : _dataRef$current$open.type, instance.interactedInside);
-		});
-		const isHoverOpen = useStableCallback(() => {
-			var _dataRef$current$open2;
-			return isHoverOpenEvent((_dataRef$current$open2 = dataRef.current.openEvent) === null || _dataRef$current$open2 === void 0 ? void 0 : _dataRef$current$open2.type);
-		});
-		const clearPointerEvents = useStableCallback(() => {
-			clearSafePolygonPointerEventsMutation(instance);
-		});
-		useIsoLayoutEffect(() => {
-			if (!open) {
-				instance.pointerType = void 0;
-				instance.restTimeoutPending = false;
-				instance.interactedInside = false;
-				clearPointerEvents();
-			}
-		}, [
-			open,
-			instance,
-			clearPointerEvents
-		]);
-		import_react.useEffect(() => {
-			return clearPointerEvents;
-		}, [clearPointerEvents]);
-		useIsoLayoutEffect(() => {
-			var _instance$handleClose;
-			if (!enabled) return;
-			if (open && ((_instance$handleClose = instance.handleCloseOptions) === null || _instance$handleClose === void 0 ? void 0 : _instance$handleClose.blockPointerEvents) && isHoverOpen() && isElement(domReferenceElement) && floatingElement) {
-				var _tree$nodesRef$curren, _instance$handleClose2, _instance$handleClose3;
-				const ref = domReferenceElement;
-				const floatingEl = floatingElement;
-				const doc = ownerDocument(floatingElement);
-				const parentFloating = tree === null || tree === void 0 || (_tree$nodesRef$curren = tree.nodesRef.current.find((node) => node.id === parentId)) === null || _tree$nodesRef$curren === void 0 || (_tree$nodesRef$curren = _tree$nodesRef$curren.context) === null || _tree$nodesRef$curren === void 0 ? void 0 : _tree$nodesRef$curren.elements.floating;
-				if (parentFloating) parentFloating.style.pointerEvents = "";
-				const cachedScopeElement = instance.pointerEventsScopeElement !== floatingEl ? instance.pointerEventsScopeElement : null;
-				const parentScopeElement = parentFloating !== floatingEl ? parentFloating : null;
-				const scopeElement = ((_instance$handleClose2 = instance.handleCloseOptions) === null || _instance$handleClose2 === void 0 || (_instance$handleClose3 = _instance$handleClose2.getScope) === null || _instance$handleClose3 === void 0 ? void 0 : _instance$handleClose3.call(_instance$handleClose2)) ?? cachedScopeElement ?? parentScopeElement ?? ref.closest("[data-rootownerid]") ?? doc.body;
-				applySafePolygonPointerEventsMutation(instance, {
-					scopeElement,
-					referenceElement: ref,
-					floatingElement: floatingEl
-				});
-				return () => {
-					clearPointerEvents();
-				};
-			}
-		}, [
-			enabled,
-			open,
-			domReferenceElement,
-			floatingElement,
-			instance,
-			isHoverOpen,
-			tree,
-			parentId,
-			clearPointerEvents
-		]);
-		import_react.useEffect(() => {
-			if (!enabled) return;
-			function hasParentChildren() {
-				return !!(tree && parentId && getNodeChildren(tree.nodesRef.current, parentId).length > 0);
-			}
-			function closeWithDelay(event) {
-				const closeDelay = getDelay(closeDelayProp, "close", instance.pointerType);
-				const close = () => {
-					store.setOpen(false, createChangeEventDetails(triggerHover, event));
-					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
-				};
-				if (closeDelay) instance.openChangeTimeout.start(closeDelay, close);
-				else {
-					instance.openChangeTimeout.clear();
-					close();
-				}
-			}
-			function handleInteractInside(event) {
-				const target = getTarget(event);
-				if (!isInteractiveElement(target)) {
-					instance.interactedInside = false;
-					return;
-				}
-				instance.interactedInside = (target === null || target === void 0 ? void 0 : target.closest("[aria-haspopup]")) != null;
-			}
-			function onFloatingMouseEnter() {
-				instance.openChangeTimeout.clear();
-				childClosedTimeout.clear();
-				tree === null || tree === void 0 || tree.events.off("floating.closed", onNodeClosed);
-				clearPointerEvents();
-			}
-			function onFloatingMouseLeave(event) {
-				var _dataRef$current$floa;
-				if (hasParentChildren() && tree) {
-					tree.events.on("floating.closed", onNodeClosed);
-					return;
-				}
-				if (isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements)) return;
-				const currentNodeId = ((_dataRef$current$floa = dataRef.current.floatingContext) === null || _dataRef$current$floa === void 0 ? void 0 : _dataRef$current$floa.nodeId) ?? nodeIdProp;
-				const relatedTarget = event.relatedTarget;
-				if (tree && currentNodeId && isElement(relatedTarget) && getNodeChildren(tree.nodesRef.current, currentNodeId, false).some((node) => {
-					var _node$context;
-					return contains((_node$context = node.context) === null || _node$context === void 0 ? void 0 : _node$context.elements.floating, relatedTarget);
-				})) return;
-				if (instance.handler) {
-					instance.handler(event);
-					return;
-				}
-				clearPointerEvents();
-				if (isHoverOpen() && !isClickLikeOpenEvent$2()) closeWithDelay(event);
-			}
-			function onNodeClosed(event) {
-				if (!tree || !parentId || hasParentChildren()) return;
-				childClosedTimeout.start(0, () => {
-					tree.events.off("floating.closed", onNodeClosed);
-					store.setOpen(false, createChangeEventDetails(triggerHover, event));
-					tree.events.emit("floating.closed", event);
-				});
-			}
-			const floating = floatingElement;
-			return mergeCleanups(floating && addEventListener(floating, "mouseenter", onFloatingMouseEnter), floating && addEventListener(floating, "mouseleave", onFloatingMouseLeave), floating && addEventListener(floating, "pointerdown", handleInteractInside, true), () => {
-				tree === null || tree === void 0 || tree.events.off("floating.closed", onNodeClosed);
-			});
-		}, [
-			enabled,
-			floatingElement,
-			store,
-			dataRef,
-			closeDelayProp,
-			nodeIdProp,
-			isHoverOpen,
-			isClickLikeOpenEvent$2,
-			clearPointerEvents,
-			instance,
-			tree,
-			parentId,
-			childClosedTimeout
-		]);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
-	var EMPTY_REF = { current: null };
-	/**
-	* Provides hover interactions that should be attached to reference or trigger
-	* elements.
-	*/
-	function useHoverReferenceInteraction(context, props = {}) {
-		const { enabled = true, delay = 0, handleClose = null, mouseOnly = false, restMs = 0, move = true, triggerElementRef = EMPTY_REF, externalTree, isActiveTrigger = true, getHandleCloseContext, isClosing, shouldOpen: shouldOpenProp } = props;
-		const store = "rootStore" in context ? context.rootStore : context;
-		const { dataRef, events } = store.context;
-		const tree = useFloatingTree(externalTree);
-		const instance = useHoverInteractionSharedState(store);
-		const isHoverCloseActiveRef = import_react.useRef(false);
-		const handleCloseRef = useValueAsRef(handleClose);
-		const delayRef = useValueAsRef(delay);
-		const restMsRef = useValueAsRef(restMs);
-		const enabledRef = useValueAsRef(enabled);
-		const shouldOpenRef = useValueAsRef(shouldOpenProp);
-		const isClosingRef = useValueAsRef(isClosing);
-		const isClickLikeOpenEvent$1 = useStableCallback(() => {
-			var _dataRef$current$open;
-			return isClickLikeOpenEvent((_dataRef$current$open = dataRef.current.openEvent) === null || _dataRef$current$open === void 0 ? void 0 : _dataRef$current$open.type, instance.interactedInside);
-		});
-		const checkShouldOpen = useStableCallback(() => {
-			var _shouldOpenRef$curren;
-			return ((_shouldOpenRef$curren = shouldOpenRef.current) === null || _shouldOpenRef$curren === void 0 ? void 0 : _shouldOpenRef$curren.call(shouldOpenRef)) !== false;
-		});
-		const isOverInactiveTrigger = useStableCallback((currentDomReference, currentTarget, target) => {
-			const allTriggers = store.context.triggerElements;
-			if (allTriggers.hasElement(currentTarget)) return !currentDomReference || !contains(currentDomReference, currentTarget);
-			if (!isElement(target)) return false;
-			const targetElement = target;
-			return allTriggers.hasMatchingElement((trigger) => contains(trigger, targetElement)) && (!currentDomReference || !contains(currentDomReference, targetElement));
-		});
-		const cleanupMouseMoveHandler = useStableCallback(() => {
-			if (!instance.handler) return;
-			ownerDocument(store.select("domReferenceElement")).removeEventListener("mousemove", instance.handler);
-			instance.handler = void 0;
-		});
-		const clearPointerEvents = useStableCallback(() => {
-			clearSafePolygonPointerEventsMutation(instance);
-		});
-		if (isActiveTrigger) {
-			var _handleCloseRef$curre;
-			instance.handleCloseOptions = (_handleCloseRef$curre = handleCloseRef.current) === null || _handleCloseRef$curre === void 0 ? void 0 : _handleCloseRef$curre.__options;
-		}
-		import_react.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
-		import_react.useEffect(() => {
-			if (!enabled) return;
-			function onOpenChangeLocal(details) {
-				if (!details.open) {
-					isHoverCloseActiveRef.current = details.reason === triggerHover;
-					cleanupMouseMoveHandler();
-					instance.openChangeTimeout.clear();
-					instance.restTimeout.clear();
-					instance.blockMouseMove = true;
-					instance.restTimeoutPending = false;
-				} else isHoverCloseActiveRef.current = false;
-			}
-			events.on("openchange", onOpenChangeLocal);
-			return () => {
-				events.off("openchange", onOpenChangeLocal);
-			};
-		}, [
-			enabled,
-			events,
-			instance,
-			cleanupMouseMoveHandler
-		]);
-		import_react.useEffect(() => {
-			if (!enabled) return;
-			function closeWithDelay(event, runElseBranch = true) {
-				const closeDelay = getDelay(delayRef.current, "close", instance.pointerType);
-				if (closeDelay) instance.openChangeTimeout.start(closeDelay, () => {
-					store.setOpen(false, createChangeEventDetails(triggerHover, event));
-					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
-				});
-				else if (runElseBranch) {
-					instance.openChangeTimeout.clear();
-					store.setOpen(false, createChangeEventDetails(triggerHover, event));
-					tree === null || tree === void 0 || tree.events.emit("floating.closed", event);
-				}
-			}
-			const trigger = triggerElementRef.current ?? (isActiveTrigger ? store.select("domReferenceElement") : null);
-			if (!isElement(trigger)) return;
-			function onMouseEnter(event) {
-				var _isClosingRef$current;
-				instance.openChangeTimeout.clear();
-				instance.blockMouseMove = false;
-				if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) return;
-				const restMsValue = getRestMs(restMsRef.current);
-				const openDelay = getDelay(delayRef.current, "open", instance.pointerType);
-				const eventTarget = getTarget(event);
-				const currentTarget = event.currentTarget ?? null;
-				const currentDomReference = store.select("domReferenceElement");
-				let triggerNode = currentTarget;
-				if (isElement(eventTarget) && !store.context.triggerElements.hasElement(eventTarget)) {
-					for (const triggerElement of store.context.triggerElements.elements()) if (contains(triggerElement, eventTarget)) {
-						triggerNode = triggerElement;
-						break;
-					}
-				}
-				if (isElement(currentTarget) && isElement(currentDomReference) && !store.context.triggerElements.hasElement(currentTarget) && contains(currentTarget, currentDomReference)) triggerNode = currentDomReference;
-				const isOverInactive = triggerNode == null ? false : isOverInactiveTrigger(currentDomReference, triggerNode, eventTarget);
-				const isOpen = store.select("open");
-				const isInClosingTransition = ((_isClosingRef$current = isClosingRef.current) === null || _isClosingRef$current === void 0 ? void 0 : _isClosingRef$current.call(isClosingRef)) ?? store.select("transitionStatus") === "ending";
-				const isHoverCloseTransition = !isOpen && isInClosingTransition && isHoverCloseActiveRef.current;
-				const isReenteringSameTriggerDuringCloseTransition = !isOverInactive && isElement(triggerNode) && isElement(currentDomReference) && contains(currentDomReference, triggerNode) && isHoverCloseTransition;
-				const isRestOnlyDelay = restMsValue > 0 && !openDelay;
-				const shouldOpenImmediately = isOverInactive && (isOpen || isHoverCloseTransition) || isReenteringSameTriggerDuringCloseTransition;
-				const shouldOpen = !isOpen || isOverInactive;
-				if (shouldOpenImmediately) {
-					if (checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
-					return;
-				}
-				if (isRestOnlyDelay) return;
-				if (openDelay) instance.openChangeTimeout.start(openDelay, () => {
-					if (shouldOpen && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
-				});
-				else if (shouldOpen) {
-					if (checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerNode));
-				}
-			}
-			function onMouseLeave(event) {
-				if (isClickLikeOpenEvent$1()) {
-					clearPointerEvents();
-					return;
-				}
-				cleanupMouseMoveHandler();
-				const doc = ownerDocument(store.select("domReferenceElement"));
-				instance.restTimeout.clear();
-				instance.restTimeoutPending = false;
-				const handleCloseContextBase = dataRef.current.floatingContext ?? (getHandleCloseContext === null || getHandleCloseContext === void 0 ? void 0 : getHandleCloseContext());
-				if (isTargetInsideEnabledTrigger(event.relatedTarget, store.context.triggerElements)) return;
-				if (handleCloseRef.current && handleCloseContextBase) {
-					if (!store.select("open")) instance.openChangeTimeout.clear();
-					const currentTrigger = triggerElementRef.current;
-					instance.handler = handleCloseRef.current({
-						...handleCloseContextBase,
-						tree,
-						x: event.clientX,
-						y: event.clientY,
-						onClose() {
-							clearPointerEvents();
-							cleanupMouseMoveHandler();
-							if (enabledRef.current && !isClickLikeOpenEvent$1() && currentTrigger === store.select("domReferenceElement")) closeWithDelay(event, true);
-						}
-					});
-					doc.addEventListener("mousemove", instance.handler);
-					instance.handler(event);
-					return;
-				}
-				if (instance.pointerType === "touch" ? !contains(store.select("floatingElement"), event.relatedTarget) : true) closeWithDelay(event);
-			}
-			if (move) return mergeCleanups(addEventListener(trigger, "mousemove", onMouseEnter, { once: true }), addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave));
-			return mergeCleanups(addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave));
-		}, [
-			cleanupMouseMoveHandler,
-			clearPointerEvents,
-			dataRef,
-			delayRef,
-			store,
-			enabled,
-			handleCloseRef,
-			instance,
-			isActiveTrigger,
-			isOverInactiveTrigger,
-			isClickLikeOpenEvent$1,
-			mouseOnly,
-			move,
-			restMsRef,
-			triggerElementRef,
-			tree,
-			enabledRef,
-			getHandleCloseContext,
-			isClosingRef,
-			checkShouldOpen
-		]);
-		return import_react.useMemo(() => {
-			if (!enabled) return;
-			function setPointerRef(event) {
-				instance.pointerType = event.pointerType;
-			}
-			return {
-				onPointerDown: setPointerRef,
-				onPointerEnter: setPointerRef,
-				onMouseMove(event) {
-					var _instance$handleClose;
-					const { nativeEvent } = event;
-					const trigger = event.currentTarget;
-					const currentDomReference = store.select("domReferenceElement");
-					const currentOpen = store.select("open");
-					const isOverInactive = isOverInactiveTrigger(currentDomReference, trigger, event.target);
-					if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) return;
-					if (currentOpen && isOverInactive && ((_instance$handleClose = instance.handleCloseOptions) === null || _instance$handleClose === void 0 ? void 0 : _instance$handleClose.blockPointerEvents)) {
-						const floatingElement = store.select("floatingElement");
-						if (floatingElement) {
-							var _instance$handleClose2, _instance$handleClose3;
-							const scopeElement = ((_instance$handleClose2 = instance.handleCloseOptions) === null || _instance$handleClose2 === void 0 || (_instance$handleClose3 = _instance$handleClose2.getScope) === null || _instance$handleClose3 === void 0 ? void 0 : _instance$handleClose3.call(_instance$handleClose2)) ?? trigger.ownerDocument.body;
-							applySafePolygonPointerEventsMutation(instance, {
-								scopeElement,
-								referenceElement: trigger,
-								floatingElement
-							});
-						}
-					}
-					const restMsValue = getRestMs(restMsRef.current);
-					if (currentOpen && !isOverInactive || restMsValue === 0) return;
-					if (!isOverInactive && instance.restTimeoutPending && event.movementX ** 2 + event.movementY ** 2 < 2) return;
-					instance.restTimeout.clear();
-					function handleMouseMove() {
-						instance.restTimeoutPending = false;
-						if (isClickLikeOpenEvent$1()) return;
-						const latestOpen = store.select("open");
-						if (!instance.blockMouseMove && (!latestOpen || isOverInactive) && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, nativeEvent, trigger));
-					}
-					if (instance.pointerType === "touch") import_react_dom.flushSync(() => {
-						handleMouseMove();
-					});
-					else if (isOverInactive && currentOpen) handleMouseMove();
-					else {
-						instance.restTimeoutPending = true;
-						instance.restTimeout.start(restMsValue, handleMouseMove);
-					}
-				}
-			};
-		}, [
-			enabled,
-			instance,
-			isClickLikeOpenEvent$1,
-			isOverInactiveTrigger,
-			mouseOnly,
-			store,
-			restMsRef,
-			checkShouldOpen
-		]);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
-	var CURSOR_SPEED_THRESHOLD = .1;
-	var CURSOR_SPEED_THRESHOLD_SQUARED = CURSOR_SPEED_THRESHOLD * CURSOR_SPEED_THRESHOLD;
-	var POLYGON_BUFFER = .5;
-	function hasIntersectingEdge(pointX, pointY, xi, yi, xj, yj) {
-		return yi >= pointY !== yj >= pointY && pointX <= (xj - xi) * (pointY - yi) / (yj - yi) + xi;
-	}
-	function isPointInQuadrilateral(pointX, pointY, x1, y1, x2, y2, x3, y3, x4, y4) {
-		let isInsideValue = false;
-		if (hasIntersectingEdge(pointX, pointY, x1, y1, x2, y2)) isInsideValue = !isInsideValue;
-		if (hasIntersectingEdge(pointX, pointY, x2, y2, x3, y3)) isInsideValue = !isInsideValue;
-		if (hasIntersectingEdge(pointX, pointY, x3, y3, x4, y4)) isInsideValue = !isInsideValue;
-		if (hasIntersectingEdge(pointX, pointY, x4, y4, x1, y1)) isInsideValue = !isInsideValue;
-		return isInsideValue;
-	}
-	function isInsideRect(pointX, pointY, rect) {
-		return pointX >= rect.x && pointX <= rect.x + rect.width && pointY >= rect.y && pointY <= rect.y + rect.height;
-	}
-	function isInsideAxisAlignedRect(pointX, pointY, x1, y1, x2, y2) {
-		return pointX >= Math.min(x1, x2) && pointX <= Math.max(x1, x2) && pointY >= Math.min(y1, y2) && pointY <= Math.max(y1, y2);
-	}
-	/**
-	* Generates a safe polygon area that the user can traverse without closing the
-	* floating element once leaving the reference element.
-	* @see https://floating-ui.com/docs/useHover#safepolygon
-	*/
-	function safePolygon(options = {}) {
-		const { blockPointerEvents = false } = options;
-		const timeout = new Timeout();
-		const fn = ({ x, y, placement, elements, onClose, nodeId, tree }) => {
-			const side = placement === null || placement === void 0 ? void 0 : placement.split("-")[0];
-			let hasLanded = false;
-			let lastX = null;
-			let lastY = null;
-			let lastCursorTime = typeof performance !== "undefined" ? performance.now() : 0;
-			function isCursorMovingSlowly(nextX, nextY) {
-				const currentTime = performance.now();
-				const elapsedTime = currentTime - lastCursorTime;
-				if (lastX === null || lastY === null || elapsedTime === 0) {
-					lastX = nextX;
-					lastY = nextY;
-					lastCursorTime = currentTime;
-					return false;
-				}
-				const deltaX = nextX - lastX;
-				const deltaY = nextY - lastY;
-				const distanceSquared = deltaX * deltaX + deltaY * deltaY;
-				const thresholdSquared = elapsedTime * elapsedTime * CURSOR_SPEED_THRESHOLD_SQUARED;
-				lastX = nextX;
-				lastY = nextY;
-				lastCursorTime = currentTime;
-				return distanceSquared < thresholdSquared;
-			}
-			function close() {
-				timeout.clear();
-				onClose();
-			}
-			return function onMouseMove(event) {
-				timeout.clear();
-				const domReference = elements.domReference;
-				const floating = elements.floating;
-				if (!domReference || !floating || side == null || x == null || y == null) return;
-				const { clientX, clientY } = event;
-				const target = getTarget(event);
-				const isLeave = event.type === "mouseleave";
-				const isOverFloatingEl = contains(floating, target);
-				const isOverReferenceEl = contains(domReference, target);
-				if (isOverFloatingEl) {
-					hasLanded = true;
-					if (!isLeave) return;
-				}
-				if (isOverReferenceEl) {
-					hasLanded = false;
-					if (!isLeave) {
-						hasLanded = true;
-						return;
-					}
-				}
-				if (isLeave && isElement(event.relatedTarget) && contains(floating, event.relatedTarget)) return;
-				function hasOpenChildNode() {
-					return Boolean(tree && getNodeChildren(tree.nodesRef.current, nodeId).length > 0);
-				}
-				function closeIfNoOpenChild() {
-					if (!hasOpenChildNode()) close();
-				}
-				if (hasOpenChildNode()) return;
-				const refRect = domReference.getBoundingClientRect();
-				const rect = floating.getBoundingClientRect();
-				const cursorLeaveFromRight = x > rect.right - rect.width / 2;
-				const cursorLeaveFromBottom = y > rect.bottom - rect.height / 2;
-				const isFloatingWider = rect.width > refRect.width;
-				const isFloatingTaller = rect.height > refRect.height;
-				const left = (isFloatingWider ? refRect : rect).left;
-				const right = (isFloatingWider ? refRect : rect).right;
-				const top = (isFloatingTaller ? refRect : rect).top;
-				const bottom = (isFloatingTaller ? refRect : rect).bottom;
-				if (side === "top" && y >= refRect.bottom - 1 || side === "bottom" && y <= refRect.top + 1 || side === "left" && x >= refRect.right - 1 || side === "right" && x <= refRect.left + 1) {
-					closeIfNoOpenChild();
-					return;
-				}
-				let isInsideTroughRect = false;
-				switch (side) {
-					case "top":
-						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, refRect.top + 1, right, rect.bottom - 1);
-						break;
-					case "bottom":
-						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, rect.top + 1, right, refRect.bottom - 1);
-						break;
-					case "left":
-						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, rect.right - 1, bottom, refRect.left + 1, top);
-						break;
-					case "right":
-						isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, refRect.right - 1, bottom, rect.left + 1, top);
-						break;
-					default:
-				}
-				if (isInsideTroughRect) return;
-				if (hasLanded && !isInsideRect(clientX, clientY, refRect)) {
-					closeIfNoOpenChild();
-					return;
-				}
-				if (!isLeave && isCursorMovingSlowly(clientX, clientY)) {
-					closeIfNoOpenChild();
-					return;
-				}
-				let isInsidePolygon = false;
-				switch (side) {
-					case "top": {
-						const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
-						const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
-						const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
-						const cursorPointY = y + POLYGON_BUFFER + 1;
-						const commonYLeft = cursorLeaveFromRight ? rect.bottom - POLYGON_BUFFER : isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top;
-						const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top : rect.bottom - POLYGON_BUFFER;
-						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
-						break;
-					}
-					case "bottom": {
-						const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
-						const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
-						const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
-						const cursorPointY = y - POLYGON_BUFFER;
-						const commonYLeft = cursorLeaveFromRight ? rect.top + POLYGON_BUFFER : isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom;
-						const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom : rect.top + POLYGON_BUFFER;
-						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
-						break;
-					}
-					case "left": {
-						const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
-						const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
-						const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
-						const cursorPointX = x + POLYGON_BUFFER + 1;
-						const commonXTop = cursorLeaveFromBottom ? rect.right - POLYGON_BUFFER : isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left;
-						const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left : rect.right - POLYGON_BUFFER;
-						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, commonXTop, rect.top, commonXBottom, rect.bottom, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY);
-						break;
-					}
-					case "right": {
-						const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
-						const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
-						const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
-						const cursorPointX = x - POLYGON_BUFFER;
-						const commonXTop = cursorLeaveFromBottom ? rect.left + POLYGON_BUFFER : isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right;
-						const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right : rect.left + POLYGON_BUFFER;
-						isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY, commonXTop, rect.top, commonXBottom, rect.bottom);
-						break;
-					}
-					default:
-				}
-				if (!isInsidePolygon) closeIfNoOpenChild();
-				else if (!hasLanded) timeout.start(40, closeIfNoOpenChild);
-			};
-		};
-		fn.__options = {
-			...options,
-			blockPointerEvents
-		};
-		return fn;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
-	var selectors = {
-		...popupStoreSelectors,
-		disabled: createSelector((state) => state.disabled),
-		instantType: createSelector((state) => state.instantType),
-		isInstantPhase: createSelector((state) => state.isInstantPhase),
-		trackCursorAxis: createSelector((state) => state.trackCursorAxis),
-		disableHoverablePopup: createSelector((state) => state.disableHoverablePopup),
-		lastOpenChangeReason: createSelector((state) => state.openChangeReason),
-		closeOnClick: createSelector((state) => state.closeOnClick),
-		closeDelay: createSelector((state) => state.closeDelay),
-		hasViewport: createSelector((state) => state.hasViewport)
-	};
-	var TooltipStore = class TooltipStore extends ReactStore {
-		constructor(initialState, floatingId, nested = false) {
-			const triggerElements = new PopupTriggerMap();
-			const state = {
-				...createInitialState(),
-				...initialState
-			};
-			state.floatingRootContext = createPopupFloatingRootContext(triggerElements, floatingId, nested);
-			super(state, {
-				popupRef: /*#__PURE__*/ import_react.createRef(),
-				onOpenChange: void 0,
-				onOpenChangeComplete: void 0,
-				triggerElements
-			}, selectors);
-			_defineProperty(this, "setOpen", (nextOpen, eventDetails) => {
-				applyPopupOpenChange(this, nextOpen, eventDetails, { extraState: { openChangeReason: eventDetails.reason } });
-			});
-		}
-		cancelPendingOpen(event) {
-			this.state.floatingRootContext.dispatchOpenChange(false, createChangeEventDetails(triggerPress, event));
-		}
-		static useStore(externalStore, initialState) {
-			return usePopupStore(externalStore, (floatingId, nested) => new TooltipStore(initialState, floatingId, nested)).store;
-		}
-	};
-	function createInitialState() {
-		return {
-			...createInitialPopupStoreState(),
-			disabled: false,
-			instantType: void 0,
-			isInstantPhase: false,
-			trackCursorAxis: "none",
-			disableHoverablePopup: false,
-			openChangeReason: null,
-			closeOnClick: true,
-			closeDelay: 0,
-			hasViewport: false
-		};
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
-	/**
-	* Groups all parts of the tooltip.
-	* Doesn't render its own HTML element.
-	*
-	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
-	*/
-	var TooltipRoot = fastComponent(function TooltipRoot(props) {
-		const { disabled: disabled$1 = false, defaultOpen = false, open: openProp, disableHoverablePopup = false, trackCursorAxis = "none", actionsRef, onOpenChange, onOpenChangeComplete, handle, triggerId: triggerIdProp, defaultTriggerId: defaultTriggerIdProp = null, children } = props;
-		const store = TooltipStore.useStore(handle === null || handle === void 0 ? void 0 : handle.store, {
-			open: defaultOpen,
-			openProp,
-			activeTriggerId: defaultTriggerIdProp,
-			triggerIdProp
-		});
-		useInitialOpenSync(store, openProp, defaultOpen, defaultTriggerIdProp);
-		store.useControlledProp("openProp", openProp);
-		store.useControlledProp("triggerIdProp", triggerIdProp);
-		store.useContextCallback("onOpenChange", onOpenChange);
-		store.useContextCallback("onOpenChangeComplete", onOpenChangeComplete);
-		const openState = store.useState("open");
-		const open = !disabled$1 && openState;
-		const activeTriggerId = store.useState("activeTriggerId");
-		const mounted = store.useState("mounted");
-		const payload = store.useState("payload");
-		store.useSyncedValues({
-			trackCursorAxis,
-			disableHoverablePopup
-		});
-		store.useSyncedValue("disabled", disabled$1);
-		useImplicitActiveTrigger(store, { closeOnActiveTriggerUnmount: true });
-		const { forceUnmount, transitionStatus } = useOpenStateTransitions(open, store);
-		const isInstantPhase = store.useState("isInstantPhase");
-		const instantType = store.useState("instantType");
-		const lastOpenChangeReason = store.useState("lastOpenChangeReason");
-		const previousInstantTypeRef = import_react.useRef(null);
-		useIsoLayoutEffect(() => {
-			if (openState && disabled$1) store.setOpen(false, createChangeEventDetails(disabled));
-		}, [
-			openState,
-			disabled$1,
-			store
-		]);
-		useIsoLayoutEffect(() => {
-			if (transitionStatus === "ending" && lastOpenChangeReason === "none" || transitionStatus !== "ending" && isInstantPhase) {
-				if (instantType !== "delay") previousInstantTypeRef.current = instantType;
-				store.set("instantType", "delay");
-			} else if (previousInstantTypeRef.current !== null) {
-				store.set("instantType", previousInstantTypeRef.current);
-				previousInstantTypeRef.current = null;
-			}
-		}, [
-			transitionStatus,
-			isInstantPhase,
-			lastOpenChangeReason,
-			instantType,
-			store
-		]);
-		useIsoLayoutEffect(() => {
-			if (open) {
-				if (activeTriggerId == null) store.set("payload", void 0);
-			}
-		}, [
-			store,
-			activeTriggerId,
-			open
-		]);
-		const handleImperativeClose = import_react.useCallback(() => {
-			store.setOpen(false, createChangeEventDetails(imperativeAction));
-		}, [store]);
-		import_react.useImperativeHandle(actionsRef, () => ({
-			unmount: forceUnmount,
-			close: handleImperativeClose
-		}), [forceUnmount, handleImperativeClose]);
-		const shouldRenderInteractions = open || mounted || !disabled$1 && trackCursorAxis !== "none";
-		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(TooltipRootContext.Provider, {
-			value: store,
-			children: [shouldRenderInteractions && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipInteractions, {
-				store,
-				disabled: disabled$1,
-				trackCursorAxis
-			}), typeof children === "function" ? children({ payload }) : children]
-		});
-	});
-	function TooltipInteractions({ store, disabled, trackCursorAxis }) {
-		const floatingRootContext = store.useState("floatingRootContext");
-		const dismiss = useDismiss(floatingRootContext, {
-			enabled: !disabled,
-			referencePress: () => store.select("closeOnClick")
-		});
-		const clientPoint = useClientPoint(floatingRootContext, {
-			enabled: !disabled && trackCursorAxis !== "none",
-			axis: trackCursorAxis === "none" ? void 0 : trackCursorAxis
-		});
-		usePopupInteractionProps(store, {
-			activeTriggerProps: import_react.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]),
-			inactiveTriggerProps: import_react.useMemo(() => mergeProps(clientPoint.trigger, dismiss.trigger), [clientPoint.trigger, dismiss.trigger]),
-			popupProps: import_react.useMemo(() => mergeProps(FOCUSABLE_POPUP_PROPS, clientPoint.floating, dismiss.floating), [clientPoint.floating, dismiss.floating])
-		});
-		return null;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/popupStateMapping.mjs
-	var CommonPopupDataAttributes = function(CommonPopupDataAttributes) {
-		/**
-		* Present when the popup is open.
-		*/
-		CommonPopupDataAttributes["open"] = "data-open";
-		/**
-		* Present when the popup is closed.
-		*/
-		CommonPopupDataAttributes["closed"] = "data-closed";
-		/**
-		* Present when the popup is animating in.
-		*/
-		CommonPopupDataAttributes[CommonPopupDataAttributes["startingStyle"] = TransitionStatusDataAttributes.startingStyle] = "startingStyle";
-		/**
-		* Present when the popup is animating out.
-		*/
-		CommonPopupDataAttributes[CommonPopupDataAttributes["endingStyle"] = TransitionStatusDataAttributes.endingStyle] = "endingStyle";
-		/**
-		* Present when the anchor is hidden.
-		*/
-		CommonPopupDataAttributes["anchorHidden"] = "data-anchor-hidden";
-		/**
-		* Indicates which side the popup is positioned relative to the trigger.
-		* @type { 'top' | 'bottom' | 'left' | 'right' | 'inline-end' | 'inline-start'}
-		*/
-		CommonPopupDataAttributes["side"] = "data-side";
-		/**
-		* Indicates how the popup is aligned relative to specified side.
-		* @type {'start' | 'center' | 'end'}
-		*/
-		CommonPopupDataAttributes["align"] = "data-align";
-		return CommonPopupDataAttributes;
-	}({});
-	var CommonTriggerDataAttributes = /*#__PURE__*/ function(CommonTriggerDataAttributes) {
-		/**
-		* Present when the popup is open.
-		*/
-		CommonTriggerDataAttributes["popupOpen"] = "data-popup-open";
-		/**
-		* Present when a pressable trigger is pressed.
-		*/
-		CommonTriggerDataAttributes["pressed"] = "data-pressed";
-		return CommonTriggerDataAttributes;
-	}({});
-	var TRIGGER_HOOK = { [CommonTriggerDataAttributes.popupOpen]: "" };
-	CommonTriggerDataAttributes.popupOpen, CommonTriggerDataAttributes.pressed;
-	var POPUP_OPEN_HOOK = { [CommonPopupDataAttributes.open]: "" };
-	var POPUP_CLOSED_HOOK = { [CommonPopupDataAttributes.closed]: "" };
-	var ANCHOR_HIDDEN_HOOK = { [CommonPopupDataAttributes.anchorHidden]: "" };
-	var triggerOpenStateMapping = { open(value) {
-		if (value) return TRIGGER_HOOK;
-		return null;
-	} };
-	var popupStateMapping = {
-		open(value) {
-			if (value) return POPUP_OPEN_HOOK;
-			return POPUP_CLOSED_HOOK;
-		},
-		anchorHidden(value) {
-			if (value) return ANCHOR_HIDDEN_HOOK;
-			return null;
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
-	var TooltipProviderContext = /*#__PURE__*/ import_react.createContext(void 0);
-	function useTooltipProviderContext() {
-		return import_react.useContext(TooltipProviderContext);
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/trigger/TooltipTriggerDataAttributes.mjs
-	var TooltipTriggerDataAttributes = function(TooltipTriggerDataAttributes) {
-		/**
-		* Present when the corresponding tooltip is open.
-		*/
-		TooltipTriggerDataAttributes[TooltipTriggerDataAttributes["popupOpen"] = CommonTriggerDataAttributes.popupOpen] = "popupOpen";
-		/**
-		* Present when the trigger is disabled, either by the `disabled` prop or by a parent `<Tooltip.Root>` component.
-		*/
-		TooltipTriggerDataAttributes["triggerDisabled"] = "data-trigger-disabled";
-		return TooltipTriggerDataAttributes;
-	}({});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
-	var TOOLTIP_TRIGGER_IDENTIFIER = "data-base-ui-tooltip-trigger";
-	function getTargetElement(event) {
-		if ("composedPath" in event) {
-			const path = event.composedPath();
-			for (let i = 0; i < path.length; i += 1) {
-				const element = path[i];
-				if (isElement(element)) return element;
-			}
-		}
-		const target = event.target;
-		if (isElement(target)) return target;
-		return null;
-	}
-	function closestEnabledTooltipTrigger(element) {
-		let current = element;
-		while (current) {
-			if (current.hasAttribute(TOOLTIP_TRIGGER_IDENTIFIER)) return current;
-			const parentElement = current.parentElement;
-			if (parentElement) {
-				current = parentElement;
-				continue;
-			}
-			const root = current.getRootNode();
-			current = "host" in root && isElement(root.host) ? root.host : null;
-		}
-		return null;
-	}
-	/**
-	* An element to attach the tooltip to.
-	* Renders a `<button>` element.
-	*
-	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
-	*/
-	var TooltipTrigger = fastComponentRef(function TooltipTrigger(componentProps, forwardedRef) {
-		const { render, className, style, handle, payload, disabled: disabledProp, delay, closeOnClick = true, closeDelay, id: idProp, ...elementProps } = componentProps;
-		const rootContext = useTooltipRootContext(true);
-		const store = (handle === null || handle === void 0 ? void 0 : handle.store) ?? rootContext;
-		if (!store) throw new Error(formatErrorMessage(82));
-		const thisTriggerId = useBaseUiId(idProp);
-		const isTriggerActive = store.useState("isTriggerActive", thisTriggerId);
-		const isOpenedByThisTrigger = store.useState("isOpenedByTrigger", thisTriggerId);
-		const floatingRootContext = store.useState("floatingRootContext");
-		const triggerElementRef = import_react.useRef(null);
-		const delayWithDefault = delay ?? 600;
-		const closeDelayWithDefault = closeDelay ?? 0;
-		const { registerTrigger, isMountedByThisTrigger } = useTriggerDataForwarding(thisTriggerId, triggerElementRef, store, {
-			payload,
-			closeOnClick,
-			closeDelay: closeDelayWithDefault
-		});
-		const providerContext = useTooltipProviderContext();
-		const { delayRef, isInstantPhase, hasProvider } = useDelayGroup(floatingRootContext, { open: isOpenedByThisTrigger });
-		const hoverInteraction = useHoverInteractionSharedState(floatingRootContext);
-		store.useSyncedValue("isInstantPhase", isInstantPhase);
-		const rootDisabled = store.useState("disabled");
-		const disabled = disabledProp ?? rootDisabled;
-		const disabledRef = useValueAsRef(disabled);
-		const trackCursorAxis = store.useState("trackCursorAxis");
-		const disableHoverablePopup = store.useState("disableHoverablePopup");
-		const isNestedTriggerHoveredRef = import_react.useRef(false);
-		const nestedTriggerOpenTimeout = useTimeout();
-		const pointerTypeRef = import_react.useRef(void 0);
-		function getOpenDelay() {
-			const providerDelay = providerContext === null || providerContext === void 0 ? void 0 : providerContext.delay;
-			const groupOpenValue = typeof delayRef.current === "object" ? delayRef.current.open : void 0;
-			let computedOpenDelay = delayWithDefault;
-			if (hasProvider) if (groupOpenValue !== 0) computedOpenDelay = delay ?? providerDelay ?? delayWithDefault;
-			else computedOpenDelay = 0;
-			return computedOpenDelay;
-		}
-		function isEnabledNestedTriggerTarget(target) {
-			const triggerEl = triggerElementRef.current;
-			if (!triggerEl || !target) return false;
-			const nearestTrigger = closestEnabledTooltipTrigger(target);
-			return nearestTrigger !== null && nearestTrigger !== triggerEl && contains(triggerEl, nearestTrigger);
-		}
-		function detectNestedTriggerHover(target) {
-			const nestedTriggerHovered = isEnabledNestedTriggerTarget(target);
-			isNestedTriggerHoveredRef.current = nestedTriggerHovered;
-			if (nestedTriggerHovered) {
-				hoverInteraction.openChangeTimeout.clear();
-				hoverInteraction.restTimeout.clear();
-				hoverInteraction.restTimeoutPending = false;
-				nestedTriggerOpenTimeout.clear();
-			}
-			return nestedTriggerHovered;
-		}
-		const hoverProps = useHoverReferenceInteraction(floatingRootContext, {
-			enabled: !disabled,
-			mouseOnly: true,
-			move: false,
-			handleClose: !disableHoverablePopup && trackCursorAxis !== "both" ? safePolygon() : null,
-			restMs: getOpenDelay,
-			delay() {
-				const closeValue = typeof delayRef.current === "object" ? delayRef.current.close : void 0;
-				let computedCloseDelay = closeDelayWithDefault;
-				if (closeDelay == null && hasProvider) computedCloseDelay = closeValue;
-				return { close: computedCloseDelay };
-			},
-			triggerElementRef,
-			isActiveTrigger: isTriggerActive,
-			isClosing: () => store.select("transitionStatus") === "ending",
-			shouldOpen() {
-				return !isNestedTriggerHoveredRef.current;
-			}
-		});
-		const focusProps = useFocus(floatingRootContext, { enabled: !disabled }).reference;
-		const handleNestedTriggerHover = (event) => {
-			const wasNestedTriggerHovered = isNestedTriggerHoveredRef.current;
-			const target = getTargetElement(event);
-			const nestedTriggerHovered = detectNestedTriggerHover(target);
-			const triggerEl = triggerElementRef.current;
-			const targetInsideTrigger = triggerEl && target && contains(triggerEl, target);
-			if (nestedTriggerHovered && store.select("open") && store.select("lastOpenChangeReason") === "trigger-hover") {
-				store.setOpen(false, createChangeEventDetails(triggerHover, event));
-				return;
-			}
-			if (wasNestedTriggerHovered && !nestedTriggerHovered && targetInsideTrigger && !disabledRef.current && !store.select("open") && triggerEl && isMouseLikePointerType(pointerTypeRef.current)) {
-				const open = () => {
-					if (!isNestedTriggerHoveredRef.current && !disabledRef.current && !store.select("open")) store.setOpen(true, createChangeEventDetails(triggerHover, event, triggerEl));
-				};
-				const openDelay = getOpenDelay();
-				if (openDelay === 0) {
-					nestedTriggerOpenTimeout.clear();
-					open();
-				} else nestedTriggerOpenTimeout.start(openDelay, open);
-			}
-		};
-		const rootTriggerProps = store.useState("triggerProps", isMountedByThisTrigger);
-		return useRenderElement("button", componentProps, {
-			state: { open: isOpenedByThisTrigger },
-			ref: [
-				forwardedRef,
-				registerTrigger,
-				triggerElementRef
-			],
-			props: [
-				hoverProps,
-				focusProps,
-				isMountedByThisTrigger || trackCursorAxis !== "none" ? rootTriggerProps : void 0,
-				{
-					onMouseOver(event) {
-						handleNestedTriggerHover(event.nativeEvent);
-					},
-					onFocus(event) {
-						if (isEnabledNestedTriggerTarget(getTargetElement(event.nativeEvent))) event.preventBaseUIHandler();
-					},
-					onMouseLeave() {
-						isNestedTriggerHoveredRef.current = false;
-						nestedTriggerOpenTimeout.clear();
-						pointerTypeRef.current = void 0;
-					},
-					onPointerEnter(event) {
-						pointerTypeRef.current = event.pointerType;
-					},
-					onPointerDown(event) {
-						pointerTypeRef.current = event.pointerType;
-						store.set("closeOnClick", closeOnClick);
-						if (closeOnClick && !store.select("open")) store.cancelPendingOpen(event.nativeEvent);
-					},
-					onClick(event) {
-						if (closeOnClick && !store.select("open")) store.cancelPendingOpen(event.nativeEvent);
-					},
-					id: thisTriggerId,
-					[TooltipTriggerDataAttributes.triggerDisabled]: disabled ? "" : void 0,
-					[TOOLTIP_TRIGGER_IDENTIFIER]: disabled ? void 0 : ""
-				},
-				elementProps
-			],
-			stateAttributesMapping: triggerOpenStateMapping
-		});
-	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
-	var TooltipPortalContext = /*#__PURE__*/ import_react.createContext(void 0);
-	function useTooltipPortalContext() {
-		const value = import_react.useContext(TooltipPortalContext);
-		if (value === void 0) throw new Error(formatErrorMessage(70));
-		return value;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
-	/**
-	* `FloatingPortal` includes tabbable logic handling for focus management.
-	* For components that don't need tabbable logic, use `FloatingPortalLite`.
-	* @internal
-	*/
-	var FloatingPortalLite = /*#__PURE__*/ import_react.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
-		const { children, container, className, render, style, ...elementProps } = componentProps;
-		const { portalNode, portalSubtree } = useFloatingPortalNode({
-			container,
-			ref: forwardedRef,
-			componentProps,
-			elementProps
-		});
-		if (!portalSubtree && !portalNode) return null;
-		return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import_react_dom.createPortal(children, portalNode)] });
-	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
-	/**
-	* A portal element that moves the popup to a different part of the DOM.
-	* By default, the portal element is appended to `<body>`.
-	* Renders a `<div>` element.
-	*
-	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
-	*/
-	var TooltipPortal = /*#__PURE__*/ import_react.forwardRef(function TooltipPortal(props, forwardedRef) {
-		const { keepMounted = false, ...portalProps } = props;
-		if (!(useTooltipRootContext().useState("mounted") || keepMounted)) return null;
-		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipPortalContext.Provider, {
-			value: keepMounted,
-			children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingPortalLite, {
-				ref: forwardedRef,
-				...portalProps
-			})
-		});
-	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
-	var TooltipPositionerContext = /*#__PURE__*/ import_react.createContext(void 0);
-	function useTooltipPositionerContext() {
-		const context = import_react.useContext(TooltipPositionerContext);
-		if (context === void 0) throw new Error(formatErrorMessage(71));
-		return context;
-	}
-	//#endregion
-	//#region node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
-	/**
-	* Fork of the original `arrow` middleware from Floating UI that allows
-	* configuring the offset parent.
+	* Fork of the original `arrow` middleware from Floating UI that always uses the floating element
+	* as the arrow's offset parent.
 	*/
 	var baseArrow = (options) => ({
 		name: "arrow",
 		options,
 		async fn(state) {
-			var _platform$getOffsetPa, _platform$isElement;
 			const { x, y, placement, rects, platform, elements, middlewareData } = state;
-			const { element, padding = 0, offsetParent = "real" } = evaluate(options, state) || {};
+			const { element, padding = 0 } = evaluate(options, state) || {};
 			if (element == null) return {};
 			const paddingObject = getPaddingObject(padding);
 			const coords = {
@@ -23095,9 +22944,7 @@ var SniffyProfiler = (function(exports) {
 			const clientProp = isYAxis ? "clientHeight" : "clientWidth";
 			const endDiff = rects.reference[length] + rects.reference[axis] - coords[axis] - rects.floating[length];
 			const startDiff = coords[axis] - rects.reference[axis];
-			const arrowOffsetParent = offsetParent === "real" ? await ((_platform$getOffsetPa = platform.getOffsetParent) === null || _platform$getOffsetPa === void 0 ? void 0 : _platform$getOffsetPa.call(platform, element)) : elements.floating;
-			let clientSize = elements.floating[clientProp] || rects.floating[length];
-			if (!clientSize || !await ((_platform$isElement = platform.isElement) === null || _platform$isElement === void 0 ? void 0 : _platform$isElement.call(platform, arrowOffsetParent))) clientSize = elements.floating[clientProp] || rects.floating[length];
+			const clientSize = elements.floating[clientProp] || rects.floating[length];
 			const centerToReference = endDiff / 2 - startDiff / 2;
 			const largestPossiblePadding = clientSize / 2 - arrowDimensions[length] / 2 - 1;
 			const minPadding = Math.min(paddingObject[minProp], largestPossiblePadding);
@@ -23125,75 +22972,58 @@ var SniffyProfiler = (function(exports) {
 	* This wraps the core `arrow` middleware to allow React refs as the element.
 	* @see https://floating-ui.com/docs/arrow
 	*/
-	var arrow = (options, deps) => ({
-		...baseArrow(options),
-		options: [options, deps]
-	});
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/hideMiddleware.mjs
-	var nativeHideFn = hide$1().fn;
+	var arrow = (options, deps) => {
+		const { name, fn } = baseArrow(options);
+		return {
+			name,
+			fn,
+			options: [options, deps]
+		};
+	};
+	// node_modules/@base-ui/react/utils/hideMiddleware.mjs
 	var hide = {
 		name: "hide",
 		async fn(state) {
-			var _nativeHideResult$dat;
 			const { width, height, x, y } = state.rects.reference;
 			const anchorHidden = width === 0 && height === 0 && x === 0 && y === 0;
-			return { data: { referenceHidden: ((_nativeHideResult$dat = (await nativeHideFn(state)).data) === null || _nativeHideResult$dat === void 0 ? void 0 : _nativeHideResult$dat.referenceHidden) || anchorHidden } };
+			const overflow = await state.platform.detectOverflow(state, { elementContext: "reference" });
+			return { data: { referenceHidden: overflow.top - height >= 0 || overflow.right - width >= 0 || overflow.bottom - height >= 0 || overflow.left - width >= 0 || anchorHidden } };
 		}
 	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/adaptiveOriginMiddleware.mjs
+	// node_modules/@base-ui/react/utils/adaptiveOriginConstants.mjs
 	var DEFAULT_SIDES = {
 		sideX: "left",
 		sideY: "top"
 	};
-	var adaptiveOrigin = {
-		name: "adaptiveOrigin",
-		async fn(state) {
-			var _platform$getOffsetPa, _platform$isElement;
-			const { x: rawX, y: rawY, rects: { floating: floatRect }, elements: { floating }, platform, strategy, placement } = state;
-			const win = getWindow(floating);
-			const styles = win.getComputedStyle(floating);
-			if (!(styles.transitionDuration !== "0s" && styles.transitionDuration !== "")) return {
-				x: rawX,
-				y: rawY,
-				data: DEFAULT_SIDES
-			};
-			const offsetParent = await ((_platform$getOffsetPa = platform.getOffsetParent) === null || _platform$getOffsetPa === void 0 ? void 0 : _platform$getOffsetPa.call(platform, floating));
-			let offsetDimensions = {
-				width: 0,
-				height: 0
-			};
-			if (strategy === "fixed" && (win === null || win === void 0 ? void 0 : win.visualViewport)) offsetDimensions = {
-				width: win.visualViewport.width,
-				height: win.visualViewport.height
-			};
-			else if (offsetParent === win) {
-				const doc = ownerDocument(floating);
-				offsetDimensions = {
-					width: doc.documentElement.clientWidth,
-					height: doc.documentElement.clientHeight
-				};
-			} else if (await ((_platform$isElement = platform.isElement) === null || _platform$isElement === void 0 ? void 0 : _platform$isElement.call(platform, offsetParent))) offsetDimensions = await platform.getDimensions(offsetParent);
-			const currentSide = getSide(placement);
-			let x = rawX;
-			let y = rawY;
-			if (currentSide === "left") x = offsetDimensions.width - (rawX + floatRect.width);
-			if (currentSide === "top") y = offsetDimensions.height - (rawY + floatRect.height);
-			const sideX = currentSide === "left" ? "right" : DEFAULT_SIDES.sideX;
-			const sideY = currentSide === "top" ? "bottom" : DEFAULT_SIDES.sideY;
-			return {
-				x,
-				y,
-				data: {
-					sideX,
-					sideY
-				}
-			};
-		}
-	};
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/useAnchorPositioning.mjs
+	// node_modules/@base-ui/react/utils/CommonPositionerCssVars.mjs
+	/**
+	* The available width between the trigger and the edge of the viewport.
+	* @type {number}
+	*/
+	var availableWidth = "--available-width";
+	/**
+	* The available height between the trigger and the edge of the viewport.
+	* @type {number}
+	*/
+	var availableHeight = "--available-height";
+	/**
+	* The anchor's width.
+	* @type {number}
+	*/
+	var anchorWidth = "--anchor-width";
+	/**
+	* The anchor's height.
+	* @type {number}
+	*/
+	var anchorHeight = "--anchor-height";
+	/**
+	* The coordinates that this element is anchored to. Used for animations and transitions.
+	* @type {string}
+	*/
+	var transformOrigin = "--transform-origin";
+	// node_modules/@base-ui/react/internals/useAnchorPositioning.mjs
+	var AVAILABLE_WIDTH_VAR = availableWidth;
+	var AVAILABLE_HEIGHT_VAR = availableHeight;
 	function getLogicalSide(sideParam, renderedSide, isRtl) {
 		const isLogicalSideParam = sideParam === "inline-start" || sideParam === "inline-end";
 		return {
@@ -23223,19 +23053,27 @@ var SniffyProfiler = (function(exports) {
 	* `useFloating` hook.
 	*/
 	function useAnchorPositioning(params) {
+		return useAnchorPositioningWithHook(params, useBaseUIFloating);
+	}
+	function useAnchorPositioningWithHook(params, useFloatingHook) {
 		var _middlewareData$hide, _middlewareData$arrow5;
-		const { anchor, positionMethod = "absolute", side: sideParam = "bottom", sideOffset = 0, align = "center", alignOffset = 0, collisionBoundary, collisionPadding: collisionPaddingParam = 5, sticky = false, arrowPadding = 5, disableAnchorTracking = false, inline: inlineMiddleware, keepMounted = false, floatingRootContext, mounted, collisionAvoidance, shiftCrossAxis = false, nodeId, adaptiveOrigin, lazyFlip = false, externalTree } = params;
-		const [mountSide, setMountSide] = import_react.useState(null);
-		if (!mounted && mountSide !== null) setMountSide(null);
+		const { anchor, positionMethod = "absolute", side: sideParam = "bottom", sideOffset = 0, align = "center", alignOffset = 0, collisionBoundary, collisionPadding: collisionPaddingParam = 5, sticky = false, arrowPadding = 5, disableAnchorTracking = false, inline: inlineMiddleware, keepMounted = false, floatingRootContext, mounted, collisionAvoidance, shift: shift$3, nodeId, adaptiveOrigin, lazyFlip = false, externalTree } = params;
 		const collisionAvoidanceSide = collisionAvoidance.side || "flip";
 		const collisionAvoidanceAlign = collisionAvoidance.align || "flip";
 		const collisionAvoidanceFallbackAxisSide = collisionAvoidance.fallbackAxisSide || "end";
+		const shiftCrossAxis = (shift$3 === null || shift$3 === void 0 ? void 0 : shift$3.crossAxis) ?? false;
+		const shiftRootBoundary = shift$3 === null || shift$3 === void 0 ? void 0 : shift$3.rootBoundary;
 		const anchorFn = typeof anchor === "function" ? anchor : void 0;
 		const anchorFnCallback = useStableCallback(anchorFn);
 		const anchorDep = anchorFn ? anchorFnCallback : anchor;
 		const anchorValueRef = useValueAsRef(anchor);
 		const mountedRef = useValueAsRef(mounted);
 		const isRtl = useDirection() === "rtl";
+		const [mountPlacement, setMountPlacement] = import_react.useState(null);
+		if (!mounted && mountPlacement !== null) setMountPlacement(null);
+		const lockAlign = lazyFlip === "placement";
+		const mountSide = mountPlacement ? getSide(mountPlacement) : null;
+		const mountAlign = mountPlacement && lockAlign ? getAlignment(mountPlacement) || "center" : null;
 		const side = mountSide || {
 			top: "top",
 			right: "right",
@@ -23244,25 +23082,26 @@ var SniffyProfiler = (function(exports) {
 			"inline-end": isRtl ? "left" : "right",
 			"inline-start": isRtl ? "right" : "left"
 		}[sideParam];
-		const placement = align === "center" ? side : `${side}-${align}`;
+		const placementAlign = mountAlign || align;
+		const placement = placementAlign === "center" ? side : `${side}-${placementAlign}`;
 		let collisionPadding = collisionPaddingParam;
+		if (typeof collisionPadding === "number") collisionPadding = {
+			top: collisionPadding,
+			right: collisionPadding,
+			bottom: collisionPadding,
+			left: collisionPadding
+		};
+		else if (collisionPadding) collisionPadding = {
+			top: collisionPadding.top || 0,
+			right: collisionPadding.right || 0,
+			bottom: collisionPadding.bottom || 0,
+			left: collisionPadding.left || 0
+		};
 		const bias = 1;
 		const biasTop = sideParam === "bottom" ? bias : 0;
 		const biasBottom = sideParam === "top" ? bias : 0;
 		const biasLeft = sideParam === "right" ? bias : 0;
 		const biasRight = sideParam === "left" ? bias : 0;
-		if (typeof collisionPadding === "number") collisionPadding = {
-			top: collisionPadding + biasTop,
-			right: collisionPadding + biasRight,
-			bottom: collisionPadding + biasBottom,
-			left: collisionPadding + biasLeft
-		};
-		else if (collisionPadding) collisionPadding = {
-			top: (collisionPadding.top || 0) + biasTop,
-			right: (collisionPadding.right || 0) + biasRight,
-			bottom: (collisionPadding.bottom || 0) + biasBottom,
-			left: (collisionPadding.left || 0) + biasLeft
-		};
 		const commonCollisionProps = {
 			boundary: collisionBoundary === "clipping-ancestors" ? "clippingAncestors" : collisionBoundary,
 			padding: collisionPadding
@@ -23294,89 +23133,76 @@ var SniffyProfiler = (function(exports) {
 		const flipMiddleware = collisionAvoidanceSide === "none" ? null : flip({
 			...commonCollisionProps,
 			padding: {
-				top: collisionPadding.top + bias,
-				right: collisionPadding.right + bias,
-				bottom: collisionPadding.bottom + bias,
-				left: collisionPadding.left + bias
+				top: collisionPadding.top + bias + biasTop,
+				right: collisionPadding.right + bias + biasRight,
+				bottom: collisionPadding.bottom + bias + biasBottom,
+				left: collisionPadding.left + bias + biasLeft
 			},
 			mainAxis: !shiftCrossAxis && collisionAvoidanceSide === "flip",
 			crossAxis: collisionAvoidanceAlign === "flip" ? "alignment" : false,
 			fallbackAxisSideDirection: collisionAvoidanceFallbackAxisSide
 		});
-		const shiftMiddleware = shiftDisabled ? null : shift((data) => {
-			const html = ownerDocument(data.elements.floating).documentElement;
-			return {
-				...commonCollisionProps,
-				rootBoundary: shiftCrossAxis ? {
-					x: 0,
-					y: 0,
-					width: html.clientWidth,
-					height: html.clientHeight
-				} : void 0,
-				mainAxis: collisionAvoidanceAlign !== "none",
-				crossAxis: crossAxisShiftEnabled,
-				limiter: sticky || shiftCrossAxis ? void 0 : limitShift((limitData) => {
-					if (!arrowRef.current) return {};
-					const { width, height } = arrowRef.current.getBoundingClientRect();
-					const sideAxis = getSideAxis(getSide(limitData.placement));
-					const arrowSize = sideAxis === "y" ? width : height;
-					const offsetAmount = sideAxis === "y" ? collisionPadding.left + collisionPadding.right : collisionPadding.top + collisionPadding.bottom;
-					return { offset: arrowSize / 2 + offsetAmount / 2 };
-				})
-			};
+		const shiftMiddleware = shiftDisabled ? null : shift({
+			...commonCollisionProps,
+			rootBoundary: shiftRootBoundary,
+			mainAxis: collisionAvoidanceAlign !== "none",
+			crossAxis: crossAxisShiftEnabled,
+			limiter: sticky || shiftCrossAxis ? void 0 : limitShift((limitData) => {
+				if (!arrowRef.current) return {};
+				const { width, height } = arrowRef.current.getBoundingClientRect();
+				const sideAxis = getSideAxis(getSide(limitData.placement));
+				const arrowSize = sideAxis === "y" ? width : height;
+				const offsetAmount = sideAxis === "y" ? collisionPadding.left + collisionPadding.right : collisionPadding.top + collisionPadding.bottom;
+				return { offset: arrowSize / 2 + offsetAmount / 2 };
+			})
 		}, [
 			commonCollisionProps,
 			sticky,
 			shiftCrossAxis,
+			shiftRootBoundary,
 			collisionPadding,
 			collisionAvoidanceAlign
 		]);
-		if (collisionAvoidanceSide === "shift" || collisionAvoidanceAlign === "shift" || align === "center") middleware.push(shiftMiddleware, flipMiddleware);
+		if (collisionAvoidanceSide === "shift" || collisionAvoidanceAlign === "shift" || placementAlign === "center") middleware.push(shiftMiddleware, flipMiddleware);
 		else middleware.push(flipMiddleware, shiftMiddleware);
 		middleware.push(size({
 			...commonCollisionProps,
 			apply({ elements: { floating }, availableWidth, availableHeight, rects }) {
 				if (!mountedRef.current) return;
 				const floatingStyle = floating.style;
-				floatingStyle.setProperty("--available-width", `${availableWidth}px`);
-				floatingStyle.setProperty("--available-height", `${availableHeight}px`);
+				floatingStyle.setProperty(AVAILABLE_WIDTH_VAR, `${availableWidth}px`);
+				floatingStyle.setProperty(AVAILABLE_HEIGHT_VAR, `${availableHeight}px`);
 				const dpr = getWindow(floating).devicePixelRatio || 1;
 				const { x, y, width, height } = rects.reference;
-				const anchorWidth = (Math.round((x + width) * dpr) - Math.round(x * dpr)) / dpr;
-				const anchorHeight = (Math.round((y + height) * dpr) - Math.round(y * dpr)) / dpr;
-				floatingStyle.setProperty("--anchor-width", `${anchorWidth}px`);
-				floatingStyle.setProperty("--anchor-height", `${anchorHeight}px`);
+				const anchorWidth$1 = (Math.round((x + width) * dpr) - Math.round(x * dpr)) / dpr;
+				const anchorHeight$1 = (Math.round((y + height) * dpr) - Math.round(y * dpr)) / dpr;
+				floatingStyle.setProperty(anchorWidth, `${anchorWidth$1}px`);
+				floatingStyle.setProperty(anchorHeight, `${anchorHeight$1}px`);
 			}
 		}), arrow((state) => ({
 			element: arrowRef.current || ownerDocument(state.elements.floating).createElement("div"),
-			padding: arrowPadding,
-			offsetParent: "floating"
+			padding: arrowRef.current ? arrowPadding : 0
 		}), [arrowPadding]), {
 			name: "transformOrigin",
 			fn(state) {
-				var _middlewareData$arrow, _middlewareData$arrow2, _middlewareData$shift;
-				const { elements, middlewareData, placement: renderedPlacement, rects, y } = state;
-				const currentRenderedSide = getSide(renderedPlacement);
-				const currentRenderedAxis = getSideAxis(currentRenderedSide);
+				var _middlewareData$shift, _middlewareData$shift2, _middlewareData$shift3;
+				const { elements: { floating }, middlewareData, placement: renderedPlacement, platform, rects, y } = state;
+				const renderedSide = getSide(renderedPlacement);
+				const renderedAlign = getAlignment(renderedPlacement);
+				const isVertical = getSideAxis(renderedSide) === "y";
 				const arrowEl = arrowRef.current;
-				const arrowX = ((_middlewareData$arrow = middlewareData.arrow) === null || _middlewareData$arrow === void 0 ? void 0 : _middlewareData$arrow.x) || 0;
-				const arrowY = ((_middlewareData$arrow2 = middlewareData.arrow) === null || _middlewareData$arrow2 === void 0 ? void 0 : _middlewareData$arrow2.y) || 0;
-				const arrowWidth = (arrowEl === null || arrowEl === void 0 ? void 0 : arrowEl.clientWidth) || 0;
-				const arrowHeight = (arrowEl === null || arrowEl === void 0 ? void 0 : arrowEl.clientHeight) || 0;
-				const transformX = arrowX + arrowWidth / 2;
-				const transformY = arrowY + arrowHeight / 2;
-				const shiftY = Math.abs(((_middlewareData$shift = middlewareData.shift) === null || _middlewareData$shift === void 0 ? void 0 : _middlewareData$shift.y) || 0);
-				const halfAnchorHeight = rects.reference.height / 2;
 				const sideOffsetValue = typeof sideOffset === "function" ? sideOffset(getOffsetData(state, sideParam, isRtl)) : sideOffset;
-				const isOverlappingAnchor = shiftY > sideOffsetValue;
-				const adjacentTransformOrigin = {
-					top: `${transformX}px calc(100% + ${sideOffsetValue}px)`,
-					bottom: `${transformX}px ${-sideOffsetValue}px`,
-					left: `calc(100% + ${sideOffsetValue}px) ${transformY}px`,
-					right: `${-sideOffsetValue}px ${transformY}px`
-				}[currentRenderedSide];
-				const overlapTransformOrigin = `${transformX}px ${rects.reference.y + halfAnchorHeight - y}px`;
-				elements.floating.style.setProperty("--transform-origin", crossAxisShiftEnabled && currentRenderedAxis === "y" && isOverlappingAnchor ? overlapTransformOrigin : adjacentTransformOrigin);
+				let crossOrigin;
+				if (!arrowEl && renderedAlign && Math.abs(isVertical ? ((_middlewareData$shift = middlewareData.shift) === null || _middlewareData$shift === void 0 ? void 0 : _middlewareData$shift.x) || 0 : ((_middlewareData$shift2 = middlewareData.shift) === null || _middlewareData$shift2 === void 0 ? void 0 : _middlewareData$shift2.y) || 0) <= 1) {
+					var _platform$isRTL;
+					crossOrigin = renderedAlign === "start" === (isVertical && ((_platform$isRTL = platform.isRTL) === null || _platform$isRTL === void 0 ? void 0 : _platform$isRTL.call(platform, floating)) === true) ? "100%" : "0%";
+				} else {
+					var _middlewareData$arrow, _middlewareData$arrow2;
+					crossOrigin = `${(isVertical ? ((_middlewareData$arrow = middlewareData.arrow) === null || _middlewareData$arrow === void 0 ? void 0 : _middlewareData$arrow.x) || 0 : ((_middlewareData$arrow2 = middlewareData.arrow) === null || _middlewareData$arrow2 === void 0 ? void 0 : _middlewareData$arrow2.y) || 0) + (isVertical ? (arrowEl === null || arrowEl === void 0 ? void 0 : arrowEl.clientWidth) || 0 : (arrowEl === null || arrowEl === void 0 ? void 0 : arrowEl.clientHeight) || 0) / 2}px`;
+				}
+				let sideOrigin = renderedSide === "top" || renderedSide === "left" ? `calc(100% + ${sideOffsetValue}px)` : `${-sideOffsetValue}px`;
+				if (crossAxisShiftEnabled && isVertical && Math.abs(((_middlewareData$shift3 = middlewareData.shift) === null || _middlewareData$shift3 === void 0 ? void 0 : _middlewareData$shift3.y) || 0) > sideOffsetValue) sideOrigin = `${rects.reference.y + rects.reference.height / 2 - y}px`;
+				floating.style.setProperty(transformOrigin, isVertical ? `${crossOrigin} ${sideOrigin}` : `${sideOrigin} ${crossOrigin}`);
 				return {};
 			}
 		}, hide, adaptiveOrigin);
@@ -23389,10 +23215,11 @@ var SniffyProfiler = (function(exports) {
 			});
 		}, [mounted, floatingRootContext]);
 		const autoUpdateOptions = import_react.useMemo(() => ({
+			ancestorScroll: !disableAnchorTracking,
 			elementResize: !disableAnchorTracking && typeof ResizeObserver !== "undefined",
 			layoutShift: !disableAnchorTracking && typeof IntersectionObserver !== "undefined"
 		}), [disableAnchorTracking]);
-		const { refs, elements, x, y, middlewareData, update, placement: renderedPlacement, context, isPositioned, floatingStyles: originalFloatingStyles } = useFloating({
+		const { refs, elements, x, y, middlewareData, update, placement: renderedPlacement, context, isPositioned, floatingStyles: originalFloatingStyles } = useFloatingHook({
 			rootContext: floatingRootContext,
 			open: keepMounted ? mounted : void 0,
 			placement,
@@ -23405,14 +23232,23 @@ var SniffyProfiler = (function(exports) {
 		const { sideX, sideY } = middlewareData.adaptiveOrigin || DEFAULT_SIDES;
 		const resolvedPosition = isPositioned ? positionMethod : "fixed";
 		const floatingStyles = import_react.useMemo(() => {
-			const base = adaptiveOrigin ? {
+			let base;
+			if (!isPositioned) base = {
+				position: resolvedPosition,
+				top: 0,
+				left: 0
+			};
+			else if (adaptiveOrigin) base = {
 				position: resolvedPosition,
 				[sideX]: x,
 				[sideY]: y
-			} : {
-				position: resolvedPosition,
-				...originalFloatingStyles
 			};
+			else base = {
+				...originalFloatingStyles,
+				position: resolvedPosition
+			};
+			base[AVAILABLE_WIDTH_VAR] = "100vw";
+			base[AVAILABLE_HEIGHT_VAR] = "100vh";
 			if (!isPositioned) base.opacity = 0;
 			return base;
 		}, [
@@ -23469,12 +23305,17 @@ var SniffyProfiler = (function(exports) {
 		const renderedAlign = getAlignment(renderedPlacement) || "center";
 		const anchorHidden = Boolean((_middlewareData$hide = middlewareData.hide) === null || _middlewareData$hide === void 0 ? void 0 : _middlewareData$hide.referenceHidden);
 		useIsoLayoutEffect(() => {
-			if (lazyFlip && mounted && isPositioned) setMountSide(renderedSide);
+			if (lazyFlip && mounted && isPositioned && (renderedSide !== side || lockAlign && renderedAlign !== placementAlign)) setMountPlacement(renderedPlacement);
 		}, [
 			lazyFlip,
+			lockAlign,
 			mounted,
 			isPositioned,
-			renderedSide
+			renderedPlacement,
+			renderedSide,
+			renderedAlign,
+			side,
+			placementAlign
 		]);
 		const arrowStyles = import_react.useMemo(() => {
 			var _middlewareData$arrow3, _middlewareData$arrow4;
@@ -23516,13 +23357,11 @@ var SniffyProfiler = (function(exports) {
 	function isRef(param) {
 		return param != null && "current" in param;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/getDisabledMountTransitionStyles.mjs
+	// node_modules/@base-ui/react/internals/getDisabledMountTransitionStyles.mjs
 	function getDisabledMountTransitionStyles(transitionStatus) {
 		return transitionStatus === "starting" ? DISABLED_TRANSITIONS_STYLE : EMPTY_OBJECT;
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/utils/usePositioner.mjs
+	// node_modules/@base-ui/react/utils/usePositioner.mjs
 	/**
 	* Renders the shared outer Positioner element used by popup components.
 	* Applies the common role, hidden state, transition styles, state attributes, and optional inert styling.
@@ -23545,8 +23384,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: popupStateMapping
 		});
 	}
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
+	// node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
 	/**
 	* Positions the tooltip against the trigger.
 	* Renders a `<div>` element.
@@ -23580,7 +23418,7 @@ var SniffyProfiler = (function(exports) {
 			disableAnchorTracking,
 			keepMounted,
 			collisionAvoidance,
-			adaptiveOrigin: store.useState("hasViewport") ? adaptiveOrigin : void 0
+			adaptiveOrigin: store.useState("adaptiveOrigin")
 		});
 		const element = usePositioner(componentProps, import_react.useMemo(() => ({
 			open,
@@ -23608,12 +23446,7 @@ var SniffyProfiler = (function(exports) {
 			children: element
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
-	var stateAttributesMapping = {
-		...popupStateMapping,
-		...transitionStatusMapping
-	};
+	// node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
 	/**
 	* A container for the tooltip contents.
 	* Renders a `<div>` element.
@@ -23660,15 +23493,15 @@ var SniffyProfiler = (function(exports) {
 				setPopupElement
 			],
 			props: [
+				FOCUSABLE_POPUP_PROPS,
 				popupProps,
 				getDisabledMountTransitionStyles(transitionStatus),
 				elementProps
 			],
-			stateAttributesMapping
+			stateAttributesMapping: popupTransitionStateMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/arrow/TooltipArrow.mjs
+	// node_modules/@base-ui/react/tooltip/arrow/TooltipArrow.mjs
 	/**
 	* Displays an element positioned against the tooltip anchor.
 	* Renders a `<div>` element.
@@ -23695,8 +23528,7 @@ var SniffyProfiler = (function(exports) {
 			stateAttributesMapping: popupStateMapping
 		});
 	});
-	//#endregion
-	//#region node_modules/@base-ui/react/tooltip/provider/TooltipProvider.mjs
+	// node_modules/@base-ui/react/tooltip/provider/TooltipProvider.mjs
 	/**
 	* Provides a shared delay for multiple tooltips. The grouping logic ensures that
 	* once a tooltip becomes visible, the adjacent tooltips will be shown instantly.
@@ -23705,16 +23537,12 @@ var SniffyProfiler = (function(exports) {
 	*/
 	var TooltipProvider = function TooltipProvider(props) {
 		const { delay, closeDelay, timeout = 400 } = props;
-		const contextValue = import_react.useMemo(() => ({
-			delay,
-			closeDelay
-		}), [delay, closeDelay]);
 		const delayValue = import_react.useMemo(() => ({
 			open: delay,
 			close: closeDelay
 		}), [delay, closeDelay]);
 		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipProviderContext.Provider, {
-			value: contextValue,
+			value: delay,
 			children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingDelayGroup, {
 				delay: delayValue,
 				timeoutMs: timeout,
@@ -23722,8 +23550,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	};
-	//#endregion
-	//#region packages/ui/src/primitives.tsx
+	// packages/ui/src/primitives.tsx
 	function cx(...values) {
 		return values.filter(Boolean).join(" ");
 	}
@@ -23875,8 +23702,7 @@ var SniffyProfiler = (function(exports) {
 			})
 		});
 	}
-	//#endregion
-	//#region packages/ui/src/registry.tsx
+	// packages/ui/src/registry.tsx
 	function statusDelay(status) {
 		return status >= 0 ? status : status === -1 ? 0 : -status;
 	}
@@ -23938,7 +23764,7 @@ var SniffyProfiler = (function(exports) {
 		const [enabled, setEnabled] = (0, import_react.useState)(item.status >= 0);
 		const [delay, setDelay] = (0, import_react.useState)(statusDelay(item.status));
 		const mutation = useQueuedMutation(save, reload);
-		(0, import_react.useEffect)(() => {
+		(0, import_react.useLayoutEffect)(() => {
 			setEnabled(item.status >= 0);
 			setDelay(statusDelay(item.status));
 		}, [item]);
@@ -24132,8 +23958,7 @@ var SniffyProfiler = (function(exports) {
 			]
 		});
 	}
-	//#endregion
-	//#region apps/profiler/src/app.tsx
+	// apps/profiler/src/app.tsx
 	core_default.registerLanguage("sql", sql);
 	core_default.registerLanguage("java", java);
 	function requestNetworkBytes(stats) {
@@ -24162,11 +23987,12 @@ var SniffyProfiler = (function(exports) {
 		}
 	}
 	function HighlightedCode({ code, language }) {
+		const html = (0, import_react.useMemo)(() => core_default.highlight(code, { language }).value, [code, language]);
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 			className: "overflow-auto whitespace-pre-wrap rounded-md bg-canvas p-3 font-mono text-xs",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 				className: "hljs",
-				dangerouslySetInnerHTML: { __html: (0, import_react.useMemo)(() => core_default.highlight(code, { language }).value, [code, language]) }
+				dangerouslySetInnerHTML: { __html: html }
 			})
 		});
 	}
@@ -24888,8 +24714,7 @@ var SniffyProfiler = (function(exports) {
 			})]
 		});
 	}
-	//#endregion
-	//#region apps/profiler/src/runtime.ts
+	// apps/profiler/src/runtime.ts
 	var interceptorKey = Symbol.for("io.sniffy.xhr-interceptor");
 	function discoverBaseUrl(script) {
 		return new URL(".", script.src).href;
@@ -24943,8 +24768,7 @@ var SniffyProfiler = (function(exports) {
 		};
 		prototype[interceptorKey] = { listeners };
 	}
-	//#endregion
-	//#region apps/profiler/src/index.tsx
+	// apps/profiler/src/index.tsx
 	var RequestChannel = class {
 		constructor() {
 			_defineProperty(this, "listeners", /* @__PURE__ */ new Set());
@@ -24996,7 +24820,6 @@ var SniffyProfiler = (function(exports) {
 	installXhrInterceptor((request) => channel.publish(request));
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => initializeProfiler(), { once: true });
 	else initializeProfiler();
-	//#endregion
 	exports.initializeProfiler = initializeProfiler;
 	return exports;
 })({});
