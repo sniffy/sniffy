@@ -2,6 +2,12 @@
 
 After a successful first-attempt **Check Pull Request** run, this workflow automatically stages the Website artifact for a public same-repository PR targeting `develop`. Native Cloudflare Worker Previews give each PR a stable URL and each deployment its own retained URL. A single marked GitHub Actions bot comment records both URLs, the exact PR head and the successful CI run. The existing production cutover decision in [#669](https://github.com/sniffy/sniffy/issues/669) is separate.
 
+### Find preview links
+
+- Open the marked PR comment or the **Summary** tab of the successful **Preview website PR** run. The `publish (PR number)` job summary shows the PR number, full head SHA and both verified links. **Latest PR preview** follows subsequent publications for the PR. **Exact deployment** pins that version while Cloudflare retains it.
+- GitHub also attaches **Exact deployment** as the native Environment URL for the `website-preview` deployment. Find it in the workflow graph or the repository's Deployments page. Runs that only clean up, stage or skip publication have no preview URL to attach. GitHub documents its native PR timeline deployment button for workflows triggered directly by a PR. [GitHub deployment links](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/deploy-to-environment)
+- From a stock GitHub deployment notification in Slack, follow the Actions job link to its parent run's **Summary**. GitHub documents subscriptions and filters for the Slack app. Its notification settings provide no template fields for adding both preview links. [GitHub for Slack notifications](https://docs.github.com/en/integrations/how-tos/slack/customize-notifications)
+
 ### Owner setup and activation
 
 1. Keep the dedicated **Workers Free** account with its own `workers.dev` subdomain and no production resources. Reserve `sniffy-site-preview`; keep an empty Preview base configuration, no custom domains, secrets, storage or service bindings, and Workers Builds disconnected. Confirm Free limits: 20,000 files and 25 MiB per file, 100 Previews per Worker and 100 deployments per Preview. Static asset requests are free. The ZIP and unpacked data each have a 128 MiB limit. Old deployments may expire. [Cloudflare configuration](https://developers.cloudflare.com/workers/previews/configuration/) · [Limits](https://developers.cloudflare.com/workers/previews/)

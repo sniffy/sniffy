@@ -98,7 +98,12 @@ test("publication and reconciliation share one per-PR job lock", async () => {
     job.strategy.matrix.pr,
     /needs.inventory.outputs.prs.*needs.prepare.outputs.prs/,
   );
-  assert.equal(job.environment, "website-preview");
+  assert.equal(job.environment.name, "website-preview");
+  assert.deepEqual(job.permissions, {
+    contents: "read",
+    actions: "read",
+    "pull-requests": "write",
+  });
   const steps = job.steps.filter((s) => s.run).map((s) => s.run);
   const order = [
     "reconcile-one",
@@ -141,4 +146,67 @@ test("publication and reconciliation share one per-PR job lock", async () => {
       s.run?.includes("node --test .github/site-preview/*.test.mjs"),
     ),
   );
+});
+
+test("native Environment URL uses only the successful guarded announcement", async () => {
+  const { publish } = (await previewWorkflow()).jobs;
+  const announcement = publish.steps.find((step) => step.id === "announce");
+  assert.match(announcement.run, /lifecycle\.mjs comment/);
+  assert.equal(announcement.env.STABLE, "${{ steps.urls.outputs.stable }}");
+  assert.equal(announcement.env.EXACT, "${{ steps.urls.outputs.exact }}");
+
+  const cancelled = {
+    name: "cancelled",
+    minArgs: 0,
+    maxArgs: 0,
+    call: () => new data.BooleanData(false),
+  };
+  const functions = new Map([[cancelled.name, cancelled]]);
+  function evaluate(source, context) {
+    const expression = new Parser(
+      new Lexer(source.replace(/^\$\{\{|\}\}$/g, "")).lex().tokens,
+      Object.keys(context),
+      [cancelled],
+    ).parse();
+    return new Evaluator(
+      expression,
+      JSON.parse(JSON.stringify(context), data.reviver),
+      functions,
+    )
+      .evaluate()
+      .coerceString();
+  }
+  const exact = "https://abc-sniffy-site-preview.fixture.workers.dev";
+  const urls = { outputs: { exact } };
+  assert.equal(evaluate(announcement.if, { steps: { urls } }), "true");
+  assert.equal(
+    evaluate(announcement.if, { steps: { urls: { outputs: {} } } }),
+    "false",
+  );
+
+  const nativeUrl = (announce, status = "success") =>
+    evaluate(publish.environment.url, {
+      job: { status },
+      steps: { urls, announce },
+    });
+  const success = { outcome: "success", outputs: { exact } };
+  assert.equal(nativeUrl(success), exact);
+  assert.equal(nativeUrl(undefined), "");
+  assert.equal(nativeUrl({ outcome: "skipped", outputs: {} }), "");
+  assert.equal(nativeUrl({ ...success, outcome: "failure" }), "");
+  assert.equal(nativeUrl(success, "cancelled"), "");
+  assert.equal(nativeUrl(success, "failure"), "");
+
+  const manualJob = (preparedMode, mode) =>
+    evaluate(publish.if, {
+      github: { event_name: "workflow_dispatch" },
+      inputs: { mode },
+      needs: {
+        prepare: { result: "success", outputs: { mode: preparedMode } },
+        inventory: { result: "success", outputs: { prs: '["7"]' } },
+      },
+    });
+  assert.equal(manualJob("publish", "publish"), "true");
+  assert.equal(manualJob("dry-run", "dry-run"), "false");
+  assert.equal(manualJob("reconcile", "inventory"), "false");
 });
