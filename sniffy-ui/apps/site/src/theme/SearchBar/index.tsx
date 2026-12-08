@@ -55,7 +55,6 @@ export default function SearchBar({ handleSearchBarToggle }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const indexesRef = useRef<Awaited<ReturnType<typeof loadSearchIndexes>>>([]);
   const previousRouteRef = useRef(`${location.pathname}${location.search}${location.hash}`);
-  const restoreFocusOnCloseRef = useRef(true);
   const [activeResult, setActiveResult] = useState(-1);
   const [indexState, setIndexState] = useState<IndexState>('idle');
   const [isMac, setIsMac] = useState(false);
@@ -72,33 +71,22 @@ export default function SearchBar({ handleSearchBarToggle }: SearchBarProps) {
 
   const closeSearch = useCallback(
     (restoreFocus = true) => {
-      restoreFocusOnCloseRef.current = restoreFocus;
       resetSearch();
 
       const dialog = dialogRef.current;
       if (dialog?.open || dialog?.hasAttribute('open')) {
         dialog.close();
-      }
-      if (!restoreFocus) {
-        triggerRef.current?.blur();
+        if (restoreFocus) {
+          triggerRef.current?.focus();
+        } else {
+          triggerRef.current?.blur();
+        }
       }
     },
     [resetSearch],
   );
 
-  const finishClose = useCallback(() => {
-    const restoreFocus = restoreFocusOnCloseRef.current;
-    restoreFocusOnCloseRef.current = true;
-    resetSearch();
-    if (restoreFocus) {
-      requestAnimationFrame(() => triggerRef.current?.focus());
-    } else {
-      requestAnimationFrame(() => triggerRef.current?.blur());
-    }
-  }, [resetSearch]);
-
   const openSearch = useCallback(() => {
-    restoreFocusOnCloseRef.current = true;
     setQuery('');
     setResults([]);
     setActiveResult(-1);
@@ -234,7 +222,6 @@ export default function SearchBar({ handleSearchBarToggle }: SearchBarProps) {
           event.preventDefault();
           closeSearch();
         }}
-        onClose={finishClose}
         ref={dialogRef}
       >
         <div className={styles.header}>

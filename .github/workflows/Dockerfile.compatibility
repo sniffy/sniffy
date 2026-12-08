@@ -1,0 +1,10 @@
+FROM adoptopenjdk:11-jdk-hotspot@sha256:0f081fe6de07a0a97d74768f512e2a2f2493cb5f383d7d4fa9f46a6d689b6850
+
+COPY --from=maven / /opt/maven/
+COPY --from=repository / /root/.m2/repository/
+WORKDIR /usr/src/sniffy
+COPY .mvn/maven.config .mvn/maven.config
+COPY sniffy-compatibility-tests/ sniffy-compatibility-tests/
+
+RUN /opt/maven/bin/mvn --version && \
+    /opt/maven/bin/mvn -B -f sniffy-compatibility-tests/pom.xml -P qemu test
