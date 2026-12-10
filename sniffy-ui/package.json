@@ -43,14 +43,14 @@
     "@storybook/addon-vitest": "11.0.2",
     "@storybook/react-vite": "11.0.2",
     "@tailwindcss/vite": "4.3.3",
-    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.2",
     "@types/node": "26.1.2",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.4",
-    "@vitest/browser-playwright": "4.1.11",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.2",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
@@ -64,7 +64,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.66.0",
     "vite": "8.4.1",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "msw": {
     "workerDirectory": [

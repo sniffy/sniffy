@@ -155,7 +155,9 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment: website-preview
+    environment:
+      name: website-preview
+      url: ${{ job.status == 'success' && steps.announce.outcome == 'success' && steps.announce.outputs.exact || '' }}
     permissions:
       contents: read
       actions: read
@@ -277,6 +279,7 @@ jobs:
           PREVIEW_INDEX: ${{ runner.temp }}/preview/public/index.html
         run: node .github/site-preview/lifecycle.mjs urls "$PR"
       - name: Upsert verified Preview links
+        id: announce
         if: steps.urls.outputs.exact != ''
         env:
           GH_TOKEN: ${{ github.token }}

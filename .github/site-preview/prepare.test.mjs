@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   mkdtemp,
   mkdir,
@@ -720,6 +720,171 @@ test("links bind exact expected Worker and account hosts", () => {
       validateUrls({ ...result, deployment_urls: [url] }, "7", "example"),
     );
   }
+});
+
+test("publish CLI advertises both HTTP-verified links only after the guarded comment upsert", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "preview-publication-cli-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const stable = "https://pr-7-sniffy-site-preview.fixture.workers.dev";
+  const exact = "https://abc-sniffy-site-preview.fixture.workers.dev";
+  const fixture = join(dir, "responses.json");
+  const commentWrite = join(dir, "comment");
+  const summary = join(dir, "summary");
+  const verified = join(dir, "verified");
+  const published = join(dir, "published");
+  const index = join(dir, "index.html");
+  const wrangler = join(dir, "wrangler.ndjson");
+  const fetchFixture = join(dir, "fetch.mjs");
+  await writeFile(index, "<h1>Fixture</h1>");
+  await writeFile(
+    wrangler,
+    JSON.stringify({
+      type: "preview",
+      worker_name: "sniffy-site-preview",
+      preview_name: "pr-7",
+      preview_urls: [stable],
+      deployment_urls: [exact],
+    }),
+  );
+  await writeFile(
+    fetchFixture,
+    `globalThis.fetch = async (url, { redirect }) => {
+  if (redirect !== 'error' || ![${JSON.stringify(stable)}, ${JSON.stringify(exact)}].includes(url)) throw Error('unexpected fixture request');
+  const wrong = process.env.FIXTURE_WRONG_BYTES && url === ${JSON.stringify(exact)};
+  return new Response(wrong ? 'wrong bytes' : '<h1>Fixture</h1>', { headers: { 'x-robots-tag': 'noindex' } });
+};`,
+  );
+  await writeFile(
+    join(dir, "gh"),
+    `#!${process.execPath}
+const fs = require('node:fs');
+const [, , command, ...args] = process.argv;
+if (command !== 'api') process.exit(1);
+if (args[0] === '-X') {
+  if (process.env.FIXTURE_COMMENT_FAILURE) process.exit(1);
+  const body = JSON.parse(fs.readFileSync(0, 'utf8')).body;
+  fs.writeFileSync(${JSON.stringify(commentWrite)}, JSON.stringify({ args, body }), { flag: 'wx' });
+} else {
+  const response = JSON.parse(fs.readFileSync(${JSON.stringify(fixture)}, 'utf8'))[args[0].replace(/^repos\\/sniffy\\/sniffy\\//, '')];
+  if (response === undefined) process.exit(1);
+  process.stdout.write(JSON.stringify(response));
+}`,
+    { mode: 0o700 },
+  );
+  const env = {
+    PATH: dir,
+    CF_PREVIEW_SUBDOMAIN: "fixture",
+    PREVIEW_INDEX: index,
+    WRANGLER_OUTPUT_FILE_PATH: wrangler,
+    GITHUB_STEP_SUMMARY: summary,
+  };
+  const lifecycle = join(import.meta.dirname, "lifecycle.mjs");
+  const verifyUrls = (overrides) =>
+    spawnSync(
+      process.execPath,
+      ["--import", fetchFixture, lifecycle, "urls", "7"],
+      {
+        env: { ...env, GITHUB_OUTPUT: verified, ...overrides },
+        encoding: "utf8",
+      },
+    );
+  const badBytes = verifyUrls({ FIXTURE_WRONG_BYTES: "1" });
+  assert.equal(badBytes.status, 1);
+  assert.match(badBytes.stderr, /Preview returned different homepage bytes/);
+  await assert.rejects(readFile(verified), { code: "ENOENT" });
+  const verifiedResult = verifyUrls();
+  assert.equal(verifiedResult.status, 0, verifiedResult.stderr);
+  const verifiedLinks = await readFile(verified, "utf8");
+  assert.equal(verifiedLinks, `stable=${stable}\nexact=${exact}\n`);
+  const urls = Object.fromEntries(
+    verifiedLinks
+      .trimEnd()
+      .split("\n")
+      .map((line) => line.split("=")),
+  );
+  const announce = (overrides) =>
+    spawnSync(
+      process.execPath,
+      [lifecycle, "comment", "7", "9", sha, trusted],
+      {
+        env: {
+          ...env,
+          GITHUB_OUTPUT: published,
+          STABLE: urls.stable,
+          EXACT: urls.exact,
+          EXPECTED_ARTIFACT: String(artifact.id),
+          EXPECTED_DIGEST: artifact.digest,
+          ...overrides,
+        },
+        encoding: "utf8",
+      },
+    );
+  const current = responses();
+  current["issues/7/comments?per_page=100&page=1"] = [oldMarked];
+  for (const [state, overrides, error] of [
+    [
+      { ...current, "pulls/7": { ...current["pulls/7"], state: "closed" } },
+      {},
+      /Open PR targeting develop required/,
+    ],
+    [
+      {
+        ...current,
+        "pulls/7": {
+          ...current["pulls/7"],
+          head: { repo: { full_name: "fork/sniffy" }, sha },
+        },
+      },
+      {},
+      /Public same-repository PR required/,
+    ],
+    [
+      current,
+      { EXPECTED_ARTIFACT: "99" },
+      /Artifact changed after publication/,
+    ],
+    [
+      current,
+      { EXACT: "https://abc-sniffy-site-preview.other.workers.dev" },
+      /Unexpected deployment host/,
+    ],
+    [
+      current,
+      { FIXTURE_COMMENT_FAILURE: "1" },
+      /Could not update preview comment/,
+    ],
+  ]) {
+    await writeFile(fixture, JSON.stringify(state));
+    const result = announce(overrides);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, error);
+    for (const file of [commentWrite, summary, published]) {
+      await assert.rejects(readFile(file), { code: "ENOENT" });
+    }
+  }
+  const result = announce();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, "");
+  const write = JSON.parse(await readFile(commentWrite, "utf8"));
+  assert.deepEqual(write.args, [
+    "-X",
+    "PATCH",
+    "repos/sniffy/sniffy/issues/comments/12",
+    "--input",
+    "-",
+  ]);
+  assert.match(
+    write.body,
+    /^<!-- sniffy-website-preview -->\nWebsite preview for /,
+  );
+  const links = `- [Latest PR preview](${stable})\n- [Exact deployment](${exact})`;
+  assert(write.body.includes(links));
+  const markdown = await readFile(summary, "utf8");
+  assert(
+    markdown.includes(`## Website preview for PR #7\n\nPR head \`${sha}\``),
+  );
+  assert(markdown.includes(links));
+  assert.equal(await readFile(published, "utf8"), `exact=${exact}\n`);
 });
 
 test("comment upsert ignores human lookalikes, updates one bot comment and guards races", () => {
