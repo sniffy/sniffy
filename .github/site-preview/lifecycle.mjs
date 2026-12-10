@@ -748,6 +748,7 @@ export function comment(
     }),
     "Could not update preview comment",
   );
+  return true;
 }
 
 const retiredMessage =
@@ -895,19 +896,18 @@ if (import.meta.main) {
       pr,
       process.env.CF_PREVIEW_SUBDOMAIN,
     );
+    const links = `- [Latest PR preview](${stable})\n- [Exact deployment](${exact})`;
     const body =
       "Website preview for " +
       sha +
-      "\n\n- [Latest PR preview](" +
-      stable +
-      ")\n- [Exact deployment](" +
-      exact +
-      ")\n- [Validated CI run](https://github.com/" +
+      "\n\n" +
+      links +
+      "\n- [Validated CI run](https://github.com/" +
       repo +
       "/actions/runs/" +
       run +
       ") (tested proposed merge result)\n\nPublic links; older deployments may expire.";
-    comment(pr, body, () => {
+    const updated = comment(pr, body, () => {
       const artifact = verifyCurrent(pr, run, sha, trusted);
       assert(
         String(artifact.id) === process.env.EXPECTED_ARTIFACT &&
@@ -916,6 +916,13 @@ if (import.meta.main) {
       );
       return true;
     });
+    if (updated) {
+      output({ exact });
+      appendFileSync(
+        process.env.GITHUB_STEP_SUMMARY,
+        `## Website preview for PR #${pr}\n\nPR head \`${sha}\`\n\n${links}\n\nThe latest PR preview follows updates. The exact deployment pins this version while retained.\n`,
+      );
+    }
   } else if (command === "retire-comment") {
     // Deletion already succeeded. Even if reopened mid-delete, retire the dead links.
     // Publication cannot run concurrently with this comment job.
