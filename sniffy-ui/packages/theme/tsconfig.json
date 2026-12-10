@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
-    "types": ["node", "vitest/globals", "@testing-library/jest-dom", "vite/client"]
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom/vitest", "vite/client"]
   },
   "include": ["src"]
 }
