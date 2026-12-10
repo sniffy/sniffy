@@ -5,7 +5,6 @@ import { AgentApp } from './app';
 export default {
   title: 'Products/Agent',
   component: AgentApp,
-  parameters: { viewport: { defaultViewport: 'responsive' } },
 } satisfies Meta<typeof AgentApp>;
 export const Desktop: StoryObj<typeof AgentApp> = {
   args: { baseUrl: 'http://localhost:3000/' },
@@ -26,7 +25,7 @@ export const Desktop: StoryObj<typeof AgentApp> = {
 };
 export const Narrow: StoryObj<typeof AgentApp> = {
   args: { baseUrl: 'http://localhost:3000/' },
-  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
 };
 
 export const Empty: StoryObj<typeof AgentApp> = {
