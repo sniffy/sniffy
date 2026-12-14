@@ -1,1 +1,7 @@
 /* Runtime GitHub data has focused asserted baselines; shell DOM is neutralized by shell-visual.ts. */
+
+/* Full-page baselines used Liberation Mono after Chromium 151's first capture.
+   Viewport-only search dialogs retain the browser's normal fallback. */
+:root:has(.sniffy-home, .sniffy-use-case):not(:has(dialog[open])) {
+  --sniffy-font-mono: 'Liberation Mono', monospace;
+}
