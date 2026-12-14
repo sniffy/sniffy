@@ -163,7 +163,39 @@ jobs:
         run: npm run verify:site-search-index
 
       - name: Test desktop and mobile website navigation
-        run: npm test --workspace @sniffy/site
+        env:
+          SNIFFY_SITE_DIAGNOSTICS: "1"
+          PLAYWRIGHT_HTML_OUTPUT_DIR: ../../playwright-report/site
+          PLAYWRIGHT_HTML_OPEN: never
+        run: npm test --workspace @sniffy/site -- --reporter=list,html
+
+      - name: Record website rendering environment
+        if: always()
+        run: |
+          mkdir -p test-results/site
+          {
+            cat /etc/os-release
+            uname -sm
+            node --version
+            npm --version
+            npm ls --depth=0 @playwright/test playwright
+            dpkg-query -W 'fonts-*' 'libfontconfig*' 'libfreetype*' 'libharfbuzz*'
+            fc-list | sort
+            for family in system-ui sans-serif ui-monospace monospace 'Liberation Mono'; do
+              echo "$family -> $(fc-match "$family")"
+            done
+            find /usr/share/fonts -type f -print0 | sort -z | xargs -0 sha256sum
+          } > test-results/site/environment.txt
+
+      - name: Upload website browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-browser-results
+          path: |
+            sniffy-ui/test-results/site/
+            sniffy-ui/playwright-report/site/
+          retention-days: 7
 
       - name: Package reviewable website artifact
         run: npm run package:site-artifact
