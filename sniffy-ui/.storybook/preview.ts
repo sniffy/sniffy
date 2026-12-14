@@ -17,7 +17,9 @@ const preview: Preview = {
   ],
   parameters: {
     a11y: { test: 'error' },
-    backgrounds: { default: 'sniffy', values: [{ name: 'sniffy', value: '#090e17' }] },
+    backgrounds: {
+      options: { sniffy: { name: 'sniffy', value: '#090e17' } },
+    },
     layout: 'padded',
     msw: { handlers: mswHandlers },
   },
